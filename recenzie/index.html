@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lasă o recenzie | USL Media</title>
+<!-- Pagină de trimis clienților pe link (www.uslmedia.ro/recenzie/) ca să
+     lase o recenzie. Același formular ca fereastra „Lasă o recenzie” de pe
+     site: pleacă pe email prin Formspree, cardul în „Ce spun clienții”
+     se adaugă manual după verificare. Nu se indexează. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Cum a fost colaborarea cu USL Media?">
+<meta property="og:description" content="Câteva rânduri sunt de ajuns. Mulțumesc!">
+<meta property="og:image" content="https://www.uslmedia.ro/assets/icoane/sigla-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icoane/sigla-32.png">
+<link rel="apple-touch-icon" href="/assets/icoane/sigla-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap">
+<style>
+  :root {
+    --black: #000000;
+    --white: #eef2f8;
+    --accent: #2563eb;
+    --accent-glow: #1d4ed8;
+    --grey: #101624;
+    --text-dim: #6b7a99;
+    --border: #1e2d4a;
+    --error: #f87171;
+    --green: #34d399;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* Logo-ul e link spre pagina principală; sub el, poza lui Andrei
+     (aceeași ca în secțiunea Despre), rotundă. */
+  .logo-link { display: block; width: 130px; margin: 0 auto 20px; }
+  .logo {
+    display: block;
+    width: 130px;
+    height: auto;
+  }
+  .poza {
+    display: block;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    border: 2px solid var(--accent);
+    margin: 0 auto 28px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.15;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .sub {
+    color: var(--text-dim);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  input, textarea {
+    width: 100%;
+    background: var(--grey);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 16px; /* sub 16px, iOS face zoom pe câmp */
+    padding: 15px 16px;
+    margin-bottom: 18px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  /* Câmpul „despre afacere”: trei rânduri, se poate mări doar pe verticală. */
+  textarea { resize: vertical; min-height: 96px; line-height: 1.4; }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  input.invalid, textarea.invalid { border-color: var(--error); }
+
+  button {
+    width: 100%;
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 17px;
+    margin-top: 6px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  button:hover { background: var(--accent-glow); }
+  button:disabled { opacity: .6; cursor: default; }
+
+  .err {
+    display: none;
+    color: var(--error);
+    font-size: 14px;
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  .done {
+    display: none;
+    text-align: center;
+  }
+  .done .check {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 2px solid var(--green);
+    color: var(--green);
+    font-size: 30px;
+    line-height: 60px;
+    margin: 0 auto 20px;
+  }
+
+
+  .opt { color: #3d4a66; font-weight: 400; }
+
+  /* Stelele: mari, ușor de apăsat cu degetul. */
+  .stele { display: flex; justify-content: center; gap: 6px; margin-bottom: 24px; }
+  .stea {
+    width: auto; background: none; border: none; padding: 0 2px; margin: 0;
+    font-size: 40px; line-height: 1; color: #24304a; cursor: pointer;
+    transition: color .15s, transform .15s;
+  }
+  .stea:hover { background: none; transform: scale(1.12); }
+  .stea.on { color: var(--accent); }
+
+  .gotcha { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .gdpr { color: var(--text-dim); font-size: 12px; line-height: 1.5; text-align: center; margin-top: 12px; }
+
+  .site {
+    display: block; background: var(--accent); border-radius: 12px; color: #fff;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px;
+    padding: 17px; margin-top: 24px; text-decoration: none; transition: background .2s;
+  }
+  .site:hover { background: var(--accent-glow); }
+
+  .sent form, .sent .intro { display: none; }
+  .sent .done { display: block; }
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <a class="logo-link" href="/" aria-label="USL Media — pagina principală">
+    <img class="logo" src="/assets/icoane/logo-usl-media.png" alt="USL Media" width="150" height="85">
+  </a>
+  <img class="poza" src="/portofoliu%20site/poza%20eu.png" alt="Andrei Ușurelu, fondator USL Media" width="415" height="421">
+
+  <div class="intro">
+    <h1>Cum a fost colaborarea?</h1>
+    <p class="sub">Câteva rânduri sunt de ajuns. Recenzia ajunge la mine și o public pe site după ce o citesc.</p>
+  </div>
+
+  <form id="form" novalidate>
+    <div class="stele" id="stele" role="group" aria-label="Notă de la 1 la 5 stele">
+      <button type="button" class="stea on" data-val="1" aria-label="1 stea">★</button>
+      <button type="button" class="stea on" data-val="2" aria-label="2 stele">★</button>
+      <button type="button" class="stea on" data-val="3" aria-label="3 stele">★</button>
+      <button type="button" class="stea on" data-val="4" aria-label="4 stele">★</button>
+      <button type="button" class="stea on" data-val="5" aria-label="5 stele">★</button>
+    </div>
+
+    <label for="nume">Nume</label>
+    <input id="nume" name="nume" type="text" autocomplete="name" placeholder="Ion Popescu" required>
+
+    <label for="business">Afacerea sau rolul tău <span class="opt">(opțional)</span></label>
+    <input id="business" name="business" type="text" autocomplete="organization" placeholder="Cafenea, București">
+
+    <label for="email">Email <span class="opt">(opțional)</span></label>
+    <input id="email" name="email" type="email" autocomplete="email" placeholder="ion@afacere.ro">
+
+    <label for="text">Recenzia</label>
+    <textarea id="text" name="text" rows="5" required
+              placeholder="Cum a decurs colaborarea, ce ți-a plăcut, ce rezultate ai avut…"></textarea>
+
+    <!-- Capcană pentru roboți; Formspree aruncă trimiterile cu _gotcha completat. -->
+    <input class="gotcha" type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <button type="submit" id="btn">Trimite recenzia</button>
+    <p class="err" id="err">Nu s-a putut trimite. Încearcă din nou.</p>
+    <p class="gdpr">Prin trimitere ești de acord să public recenzia pe site, cu numele și afacerea scrise mai sus. Emailul rămâne la mine.</p>
+  </form>
+
+  <div class="done">
+    <div class="check">✓</div>
+    <h1>Mulțumesc!</h1>
+    <p class="sub">Am primit recenzia. O public pe site după ce o citesc.</p>
+    <a class="site" href="/">Vezi site-ul USL Media</a>
+  </div>
+</main>
+
+<script>
+  // Același endpoint Formspree ca fereastra de recenzie din assets/app.js.
+  var nota = 5;
+  var stele = document.querySelectorAll('#stele .stea');
+  stele.forEach(function (s) {
+    s.addEventListener('click', function () {
+      nota = Number(s.getAttribute('data-val'));
+      stele.forEach(function (x) { x.classList.toggle('on', Number(x.getAttribute('data-val')) <= nota); });
+    });
+  });
+
+  var form = document.getElementById('form');
+  var btn  = document.getElementById('btn');
+  var err  = document.getElementById('err');
+  var val  = function (id) { return document.getElementById(id).value.trim(); };
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    err.style.display = 'none';
+
+    var numeEl = document.getElementById('nume');
+    var textEl = document.getElementById('text');
+    numeEl.classList.toggle('invalid', !val('nume'));
+    textEl.classList.toggle('invalid', val('text').length < 20);
+    if (!val('nume')) { numeEl.focus(); return; }
+    if (val('text').length < 20) {
+      err.textContent = 'Mai scrie câteva cuvinte (minim 20 de caractere).';
+      err.style.display = 'block';
+      textEl.focus();
+      return;
+    }
+
+    // Bot: ne prefacem că am trimis.
+    if (val('gotcha')) { document.getElementById('card').classList.add('sent'); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Se trimite...';
+    fetch('https://formspree.io/f/xlgyglbo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        tip: 'Recenzie (link /recenzie/)',
+        name: val('nume'),
+        business: val('business') || '—',
+        email: val('email') || '—',
+        nota: nota + '/5',
+        recenzie: val('text')
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      document.getElementById('card').classList.add('sent');
+      window.scrollTo(0, 0);
+    }).catch(function (e) {
+      console.error(e);
+      btn.disabled = false;
+      btn.textContent = 'Trimite recenzia';
+      err.textContent = 'Nu s-a putut trimite. Încearcă din nou.';
+      err.style.display = 'block';
+    });
+  });
+
+  document.querySelectorAll('input, textarea').forEach(function (i) {
+    i.addEventListener('input', function () { i.classList.remove('invalid'); });
+  });
+</script>
+</body>
+</html>
