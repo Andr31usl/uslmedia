@@ -50,3 +50,19 @@ la WhatsApp: pregătește imaginea + textul, iar trimiterea o face omul.
    scurtă”); rândul de încheiere; linkul `hertabioapicole.ro` pe ultimul rând.
 3. Livrarea către utilizator: imaginea ca fișier (SendUserFile) + textul într-un
    bloc de copiat, ca să-l poată lipi direct în chatul cu Cosmin.
+
+### Clipuri Herța Bio
+
+Aceeași regulă și pentru clipuri (Reels/TikTok): se livrează gata de trimis lui
+Cosmin pe WhatsApp, cu același tip de text.
+
+1. **Clipul**: vertical 9:16, MP4 (H.264 + AAC), sub ~16 MB / ~90 s ca să
+   meargă trimis direct pe WhatsApp fără recomprimare urâtă; dacă e mai mare,
+   se trimite ca document. Identitate vizuală ca la imagini: negru + auriu,
+   faguri, titlu serif crem/auriu; finalul cu „HERȚA BIO APICOLE” și
+   hertabioapicole.ro.
+2. **Textul**: exact structura de la postări (titlu cu punct, un rând pe
+   produs/idee, rând de încheiere, `hertabioapicole.ro` ultimul), fără emoji
+   și fără markdown.
+3. **Livrarea**: clipul ca fișier (SendUserFile, display „attach”) + textul
+   într-un bloc de copiat, pus ca descriere la clip în același mesaj.
