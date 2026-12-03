@@ -3442,6 +3442,39 @@ body.modal-open .site-floaters {
   body.mobile-form-lock {
     overflow: hidden !important;
   }
+
+  /* Folderul unui client din Portofoliu: pe telefon e ecran separat, ca
+     formularele — ocupă tot ecranul, se derulează doar el, iar restul
+     site-ului e blocat dedesubt până apeși „Toți clienții”. */
+  #page-portofoliu.client-open .client-detail:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    background: var(--black);
+    padding: 1rem 1.25rem 3rem;
+  }
+  #page-portofoliu .client-detail-back {
+    display: inline-flex !important;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0 0 1.25rem;
+    padding: 0.6rem 1rem;
+    border-radius: 100px;
+    background: rgba(10,12,24,0.92);
+    border: 1px solid var(--border);
+  }
+  body.client-lock {
+    overflow: hidden !important;
+  }
+  /* .page-wrapper are propriul z-index, deci bara de sus (z-index 1000)
+     ar rămâne peste folder și ar acoperi „Toți clienții”. Cât e deschis
+     folderul, bara dispare: ieșirea e butonul. */
+  body.client-lock nav { display: none !important; }
+  body.client-lock .site-floaters { display: none; }
 }
 
 /* ===== OBIECTE PLUTITOARE PE TOT SITE-UL =====

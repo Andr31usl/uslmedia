@@ -624,9 +624,16 @@
     currentClient = id;
     if (!keepHash) setClientHash(id);
 
-    const wrap = page.querySelector('.porto-wrap');
-    (wrap || detail).scrollIntoView({ block: 'start' });
-    page.scrollTop = 0;
+    if (isMobileNav()) {
+      // Pe telefon folderul e ecran separat (fix, peste site): blocăm
+      // scroll-ul paginii de dedesubt și pornim folderul de sus.
+      document.body.classList.add('client-lock');
+      detail.scrollTop = 0;
+    } else {
+      const wrap = page.querySelector('.porto-wrap');
+      (wrap || detail).scrollIntoView({ block: 'start' });
+      page.scrollTop = 0;
+    }
     refreshReveals();
     return true;
   }
@@ -638,6 +645,7 @@
     const folder = page.querySelector('.client-folder[data-client="' + currentClient + '"]');
     if (detail) { stopMediaIn(detail); detail.hidden = true; }
     page.classList.remove('client-open');
+    document.body.classList.remove('client-lock');
     currentClient = '';
     setClientHash('');
     if (!silent && folder) {
