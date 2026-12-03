@@ -663,9 +663,14 @@ a.nav-cta {
   flex-direction: column;
   min-height: 100%;
 }
-/* Paginile inactive stau doar ascunse (visibility), nu scoase din randare:
-   animațiile lor infinite se opresc, ca să nu consume degeaba. */
-.page:not(.active) * { animation-play-state: paused !important; }
+/* Pe desktop paginile inactive stau doar ascunse (visibility), nu scoase
+   din randare: animațiile lor infinite se opresc, ca să nu consume degeaba.
+   DOAR pe desktop: pe telefon toate secțiunile sunt afișate una sub alta și
+   doar una are .active — acolo regula oprea animația de apariție
+   (data-reveal) și lăsa invizibil conținutul celorlalte secțiuni. */
+@media (min-width: 769px) {
+  .page:not(.active) * { animation-play-state: paused !important; }
+}
 
 .page.active {
   opacity: 1;
