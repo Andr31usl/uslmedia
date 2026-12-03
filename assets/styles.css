@@ -320,9 +320,6 @@
 }
 
 /* Orb 1 — gradient glow */
-.orb-1 {
-  background: radial-gradient(ellipse, rgba(37,99,235,0.18) 0%, rgba(37,99,235,0.10) 60%, transparent 100%) !important;
-}
 
 /* Scrollbar thumb gradient */
 .page::-webkit-scrollbar-thumb {
@@ -491,14 +488,17 @@ body::before {
 
 /* ORB */
 .orb {
+  /* Fără filter: blur(140px). Un blur atât de mare pe un strat fix, animat
+     și cu scale, se rerandează pe GPU continuu și dădea lag pe desktop.
+     Același halou moale vine dintr-un radial-gradient, desenat o dată. */
   position: fixed;
   border-radius: 50%;
-  filter: blur(140px);
   pointer-events: none;
   z-index: 0;
+  will-change: transform;
 }
-.orb-1 { width: 600px; height: 600px; background: rgba(37,99,235,0.15); top: -200px; right: -150px; animation: orbFloat1 16s ease-in-out infinite; }
-.orb-2 { width: 400px; height: 400px; background: rgba(37,99,235,0.12); bottom: -100px; left: -100px; animation: orbFloat2 20s ease-in-out infinite; }
+.orb-1 { width: 1000px; height: 1000px; background: radial-gradient(closest-side, rgba(37,99,235,0.18), rgba(37,99,235,0.08) 40%, transparent); top: -400px; right: -350px; animation: orbFloat1 16s ease-in-out infinite; }
+.orb-2 { width: 760px; height: 760px; background: radial-gradient(closest-side, rgba(37,99,235,0.12), rgba(37,99,235,0.05) 40%, transparent); bottom: -280px; left: -280px; animation: orbFloat2 20s ease-in-out infinite; }
 
 @keyframes orbFloat1 {
   0%, 100% { transform: translate(0, 0) scale(1); }
@@ -528,9 +528,9 @@ nav {
               backdrop-filter 300ms ease, box-shadow 300ms ease;
 }
 nav.is-scrolled {
-  background: rgba(6,6,8,0.80);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  /* Fără backdrop-filter: blurul refăcut la fiecare cadru de scroll era
+     scump; un fundal aproape opac arată la fel peste fundalul închis. */
+  background: rgba(6,6,8,0.94);
   border-bottom-color: var(--border);
   box-shadow: 0 10px 30px rgba(0,0,0,0.35);
 }
@@ -670,6 +670,10 @@ a.nav-cta {
   flex-direction: column;
   min-height: 100%;
 }
+/* Paginile inactive stau doar ascunse (visibility), nu scoase din randare:
+   animațiile lor infinite se opresc, ca să nu consume degeaba. */
+.page:not(.active) * { animation-play-state: paused !important; }
+
 .page.active {
   opacity: 1;
   visibility: visible;
@@ -2679,8 +2683,6 @@ html {
 /* ===== CUSTOM PACKAGE CARD ===== */
 .pkg.custom {
   background: linear-gradient(145deg, rgba(6,8,22,0.96), rgba(4,6,18,0.99));
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
   border: 1px solid rgba(37,99,235,0.32);
   position: relative;
   overflow: hidden;
@@ -3538,20 +3540,22 @@ body.modal-open .site-floaters {
 }
 
 .hf-glow {
+  /* Gradientele sunt deja moi; filter: blur(70px) peste ele, animat, costa
+     mult și nu se vedea diferența. */
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
+  will-change: transform;
 }
 .hf-glow-1 {
-  width: 380px; height: 380px;
-  top: -150px; left: -180px;
-  background: radial-gradient(circle, rgba(37,99,235,0.40), transparent 70%);
+  width: 560px; height: 560px;
+  top: -240px; left: -270px;
+  background: radial-gradient(closest-side, rgba(37,99,235,0.40), rgba(37,99,235,0.18) 45%, transparent);
   animation: hfDrift1 22s ease-in-out infinite alternate;
 }
 .hf-glow-2 {
-  width: 320px; height: 320px;
-  bottom: -150px; right: -160px;
-  background: radial-gradient(circle, rgba(0,0,153,0.55), transparent 70%);
+  width: 500px; height: 500px;
+  bottom: -240px; right: -250px;
+  background: radial-gradient(closest-side, rgba(0,0,153,0.55), rgba(0,0,153,0.24) 45%, transparent);
   animation: hfDrift2 27s ease-in-out infinite alternate;
 }
 
