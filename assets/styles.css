@@ -3388,7 +3388,19 @@ body.modal-open .site-floaters {
     overflow: visible;
     padding-top: 84px;
     z-index: 1;
+    /* Ordinea pe telefon diferă de cea din HTML: după Despre vin direct
+       Portofoliul și Rezultatele, apoi Serviciile și Pachetele. Desktopul
+       nu e afectat (acolo paginile sunt suprapuse, se comută din meniu). */
+    display: flex;
+    flex-direction: column;
   }
+  #page-home       { order: 1; }
+  #page-despre     { order: 2; }
+  #page-portofoliu { order: 3; }
+  #page-rezultate  { order: 4; }
+  #page-servicii   { order: 5; }
+  #page-preturi    { order: 6; }
+  #page-contact    { order: 7; }
   .page {
     position: relative !important;
     opacity: 1 !important;
@@ -3819,8 +3831,13 @@ html.js [data-reveal].in-view {
   /* Banda de clienți rămâne în mișcare, doar mai lent: multe telefoane au
      „reducere animații” pornită din economisirea bateriei, iar o bandă oprită
      pare stricată. Glisarea lentă și liniară nu e genul de mișcare care
-     deranjează. */
-  .clients-group { animation-duration: 90s; }
+     deranjează. !important e obligatoriu: regula globală de mai sus pune
+     iteration-count: 1 și duration 0.01ms cu !important, deci altfel banda
+     stătea pe loc. */
+  .clients-group {
+    animation-duration: 90s !important;
+    animation-iteration-count: infinite !important;
+  }
 
   /* Fără salturi la hover — culorile și bordurile rămân. */
   .btn-primary:hover, .nav-cta:hover, .colab-btn:hover, .cnf-btn:hover,
