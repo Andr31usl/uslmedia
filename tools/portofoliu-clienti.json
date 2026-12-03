@@ -128,16 +128,24 @@
       ]
     },
     {
-      "id": "cupa-lazar-ioanid",
-      "nume": "Cupa LazarxIoanid",
+      "id": "fotbal",
+      "nume": "Fotbal",
       "cat": "evenimente",
-      "descriere": "Aftermovie de la turneul de fotbal.",
+      "descriere": "Aftermovie de la Cupa LazarxIoanid și montaje de la meciuri.",
       "clipuri": [
         {
           "slug": "cupa-lazar-x-ioanid",
           "titlu": "Cupa LazarxIoanid",
           "src": "/portofoliu%20site/1.mp4",
           "poster": "/assets/postere/cupa-lazar-ioanid.jpg"
+        },
+        {
+          "slug": "fotbal-montaj-1",
+          "titlu": "Montaj meci 1"
+        },
+        {
+          "slug": "fotbal-montaj-2",
+          "titlu": "Montaj meci 2"
         }
       ]
     },
@@ -285,16 +293,52 @@
           "titlu": "Cristalizarea mierii"
         },
         {
-          "slug": "herta-bio-apicole-miere-de-tei",
-          "titlu": "Mierea de tei"
+          "slug": "herta-bio-apicole-an-la-an",
+          "titlu": "Mierea diferă de la an la an"
         },
         {
           "slug": "herta-bio-apicole-plasticul",
           "titlu": "De ce nu folosim plasticul"
         },
         {
+          "slug": "herta-bio-apicole-propolis-alcool",
+          "titlu": "Țuică sau alcool ecologic în propolis?"
+        },
+        {
+          "slug": "herta-bio-apicole-cand-dauneaza",
+          "titlu": "Când consumul de miere dăunează"
+        },
+        {
+          "slug": "herta-bio-apicole-miere-de-mana",
+          "titlu": "Proprietăți miere de mană"
+        },
+        {
+          "slug": "herta-bio-apicole-miere-de-tei",
+          "titlu": "Proprietăți miere de tei"
+        },
+        {
+          "slug": "herta-bio-apicole-flora-salbatica",
+          "titlu": "Proprietăți miere de floră sălbatică"
+        },
+        {
+          "slug": "herta-bio-apicole-miere-de-salcam",
+          "titlu": "Proprietăți miere de salcâm"
+        },
+        {
+          "slug": "herta-bio-apicole-ecologic",
+          "titlu": "Ce înseamnă ecologic în apicultură"
+        },
+        {
+          "slug": "herta-bio-apicole-polenul",
+          "titlu": "Știi că polenul se mănâncă?"
+        },
+        {
           "slug": "herta-bio-apicole-pastura",
           "titlu": "Știi ce-i păstura?"
+        },
+        {
+          "slug": "herta-bio-apicole-saliva-de-albine",
+          "titlu": "Știi că ai mâncat salivă de albine?"
         },
         {
           "slug": "herta-bio-apicole-mierea-expira",
@@ -307,24 +351,60 @@
           "titlu": "Povestea noastră"
         },
         {
+          "id": "02-patru-sortimente",
+          "titlu": "Patru sortimente"
+        },
+        {
           "id": "03-premii",
           "titlu": "Premii"
+        },
+        {
+          "id": "04-certificat-ecologic",
+          "titlu": "Certificat ecologic"
         },
         {
           "id": "05-miere-de-salcam",
           "titlu": "Miere de salcâm"
         },
         {
+          "id": "06-miere-de-mana",
+          "titlu": "Miere de mană"
+        },
+        {
+          "id": "07-miere-de-tei",
+          "titlu": "Miere de tei"
+        },
+        {
+          "id": "08-flora-salbatica",
+          "titlu": "Floră sălbatică"
+        },
+        {
           "id": "09-cristalizarea",
           "titlu": "Cristalizarea"
+        },
+        {
+          "id": "10-din-stup",
+          "titlu": "Din stup"
         },
         {
           "id": "11-propolis",
           "titlu": "Propolis"
         },
         {
+          "id": "12-complexe-apicole",
+          "titlu": "Complexe apicole"
+        },
+        {
+          "id": "13-siropuri",
+          "titlu": "Siropuri"
+        },
+        {
           "id": "14-ce-borcan-alegi",
           "titlu": "Ce borcan alegi"
+        },
+        {
+          "id": "15-pana-la-vatican",
+          "titlu": "Până la Vatican"
         }
       ]
     },
@@ -337,27 +417,51 @@
       "clipuri": [
         {
           "slug": "la-rosa-reel-02",
-          "titlu": "Reel 1"
-        },
-        {
-          "slug": "la-rosa-reel-03",
           "titlu": "Reel 2"
         },
         {
-          "slug": "la-rosa-reel-05",
+          "slug": "la-rosa-reel-03",
           "titlu": "Reel 3"
         },
         {
-          "slug": "la-rosa-reel-07",
+          "slug": "la-rosa-reel-04",
           "titlu": "Reel 4"
         },
         {
-          "slug": "la-rosa-reel-10",
+          "slug": "la-rosa-reel-05",
           "titlu": "Reel 5"
         },
         {
-          "slug": "la-rosa-reel-12",
+          "slug": "la-rosa-reel-06",
           "titlu": "Reel 6"
+        },
+        {
+          "slug": "la-rosa-reel-07",
+          "titlu": "Reel 7"
+        },
+        {
+          "slug": "la-rosa-reel-08",
+          "titlu": "Reel 8"
+        },
+        {
+          "slug": "la-rosa-reel-09",
+          "titlu": "Reel 9"
+        },
+        {
+          "slug": "la-rosa-reel-10",
+          "titlu": "Reel 10"
+        },
+        {
+          "slug": "la-rosa-reel-11",
+          "titlu": "Reel 11"
+        },
+        {
+          "slug": "la-rosa-reel-12",
+          "titlu": "Reel 12"
+        },
+        {
+          "slug": "la-rosa-final-cu-poze",
+          "titlu": "Clip cu produsele"
         }
       ],
       "carusele": [
@@ -366,24 +470,60 @@
           "titlu": "Povestea noastră"
         },
         {
+          "id": "02-oferta-4-sapunuri-carbune",
+          "titlu": "Ofertă 4 săpunuri cu cărbune"
+        },
+        {
           "id": "03-rosa-derm",
           "titlu": "Rosa Derm"
+        },
+        {
+          "id": "04-oferta-rosa-derm-1-1",
+          "titlu": "Ofertă Rosa Derm 1+1"
+        },
+        {
+          "id": "05-sapun-carbune-activ",
+          "titlu": "Săpun cu cărbune activ"
         },
         {
           "id": "06-lavanda-si-rozmarin",
           "titlu": "Lavandă și rozmarin"
         },
         {
+          "id": "07-zmeura-si-lavanda",
+          "titlu": "Zmeură și lavandă"
+        },
+        {
           "id": "08-sapun-cu-citrice",
           "titlu": "Săpun cu citrice"
+        },
+        {
+          "id": "09-sapun-cu-ghimbir",
+          "titlu": "Săpun cu ghimbir"
         },
         {
           "id": "10-set-3-sapunuri",
           "titlu": "Set 3 săpunuri"
         },
         {
+          "id": "11-balsam-de-buze-capsuni",
+          "titlu": "Balsam de buze cu căpșuni"
+        },
+        {
+          "id": "12-set-esenta-naturii",
+          "titlu": "Set Esența Naturii"
+        },
+        {
+          "id": "13-set-el-si-ea",
+          "titlu": "Set El și Ea"
+        },
+        {
           "id": "14-saponificare-la-rece",
           "titlu": "Saponificare la rece"
+        },
+        {
+          "id": "15-ce-sapun-alegi",
+          "titlu": "Ce săpun alegi"
         }
       ]
     },
@@ -392,22 +532,14 @@
       "nume": "Renovision Design",
       "cat": "imobiliare",
       "logo": "/assets/clienti/renovision.png",
-      "descriere": "Prezentarea unui apartament renovat.",
+      "descriere": "Prezentarea unui apartament renovat, plus prezentări și teasere pentru proprietăți.",
       "clipuri": [
         {
           "slug": "apartament-renovision-design",
           "titlu": "Apartament renovat",
           "src": "/portofoliu%20site/video%20renovari.mp4.mov",
           "poster": "/assets/postere/renovari.jpg"
-        }
-      ]
-    },
-    {
-      "id": "imobiliare",
-      "nume": "Proiecte imobiliare",
-      "cat": "imobiliare",
-      "descriere": "Prezentări și teasere pentru proprietăți.",
-      "clipuri": [
+        },
         {
           "slug": "real-estate",
           "titlu": "Real estate",
