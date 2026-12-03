@@ -4873,3 +4873,85 @@ html.js [data-reveal].in-view {
 }
 /* Cu folderul deschis, „Toți clienții” ține locul butonului „Înapoi”. */
 #page-portofoliu.client-open .porto-wrap > .back-btn { display: none !important; }
+
+
+/* ===== ACCENT: „REZULTATE REALE” + BUTOANE MAI VIZIBILE ===== */
+/* „Rezultate reale” devine titlu de secțiune ca „Businessuri cu care am
+   colaborat” / „Ce spun clienții” (nu etichetă mică), iar studiul de caz
+   stă într-un panou evidențiat, cu contur și halou albastru. */
+.home-rez-label {
+  display: block;
+  text-align: center;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-transform: none;
+  color: var(--white);
+  margin-bottom: 2.2rem;
+}
+.home-rez-label::before { display: none; }
+.home-rez-label span { color: var(--blue-glow); }
+
+.home-rez-grid {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(37,99,235,0.16), transparent 55%),
+    linear-gradient(160deg, rgba(10,14,34,0.92), rgba(5,7,18,0.92));
+  border: 1px solid rgba(37,99,235,0.45);
+  border-radius: 28px;
+  padding: 2.4rem;
+  box-shadow: 0 0 90px rgba(37,99,235,0.14), 0 30px 70px rgba(0,0,0,0.45);
+}
+.home-rez-stat { border-color: rgba(37,99,235,0.35); }
+.home-rez-num { color: var(--white); }
+/* Panoul ia din lățime: cifrele mari („26.860”) trebuie să încapă în căsuță. */
+@media (min-width: 769px) {
+  .home-rez-num { font-size: clamp(1.15rem, 1.55vw, 1.5rem); }
+  .home-rez-stat { padding: 1.1rem 0.85rem 1rem; }
+}
+
+/* Butonul secundar („Vezi pachetele”, pe tot site-ul): umplere albastră
+   transparentă + contur plin, ca să se vadă clar lângă butonul principal. */
+.btn-ghost {
+  background: rgba(37,99,235,0.34) !important;
+  border: 1.5px solid #3B82F6 !important;
+  color: var(--white) !important;
+  padding: calc(1rem - 1.5px) 2.2rem;
+  box-shadow: 0 0 22px rgba(37,99,235,0.22);
+  font-weight: 600;
+}
+.btn-ghost:hover {
+  background: rgba(37,99,235,0.50) !important;
+  border-color: #60A5FA !important;
+}
+
+/* „Vreau și eu” nu mai e doar text: același stil de buton secundar. */
+.home-rez-btns .btn-link {
+  color: var(--white);
+  background: rgba(37,99,235,0.34);
+  border: 1.5px solid #3B82F6;
+  border-radius: 100px;
+  padding: calc(1rem - 1.5px) 2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 0 22px rgba(37,99,235,0.22);
+  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease, gap 0.3s;
+}
+.home-rez-btns .btn-link:hover {
+  background: rgba(37,99,235,0.50);
+  border-color: #3B82F6;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(37,99,235,0.28);
+}
+.home-rez-btns { gap: 1rem; }
+
+@media (max-width: 768px) {
+  .home-rez-label { font-size: 1.5rem; margin-bottom: 1.5rem; }
+  .home-rez-grid { padding: 1.4rem 0.85rem; border-radius: 22px; }
+  .home-rez-stats { gap: 0.4rem; }
+  .home-rez-stat { padding: 0.85rem 0.45rem 0.75rem; }
+  .home-rez-num { font-size: clamp(0.92rem, 4.1vw, 1.2rem); }
+  .home-rez-btns .btn-link { padding: calc(0.9rem - 1.5px) 1.6rem; }
+}
