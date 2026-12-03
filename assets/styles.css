@@ -2940,10 +2940,6 @@ html {
   from { transform: translateX(0); }
   to   { transform: translateX(-100%); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .clients-group { animation: none; }
-  .clients-marquee { overflow-x: auto; }
-}
 @media (max-width: 768px) {
   .clients-strip { padding: 2rem 1.25rem 0; }
   /* Ecran îngust, deci se vede o bucată mică din bandă: mai repede, ca să nu
@@ -3777,10 +3773,14 @@ html.js [data-reveal].in-view {
   /* Fără plutire, puls sau glow care respiră. */
   .hero-dot, .orb, .hf-glow, .sf, .sf-dot,
   .eyebrow-dot, .clients-label::before, .testimoniale-label::before,
-  .video-play-btn::before, .pkg.custom::after, .pkg-btn-custom,
-  .clients-group {
+  .video-play-btn::before, .pkg.custom::after, .pkg-btn-custom {
     animation: none !important;
   }
+  /* Banda de clienți rămâne în mișcare, doar mai lent: multe telefoane au
+     „reducere animații” pornită din economisirea bateriei, iar o bandă oprită
+     pare stricată. Glisarea lentă și liniară nu e genul de mișcare care
+     deranjează. */
+  .clients-group { animation-duration: 90s; }
 
   /* Fără salturi la hover — culorile și bordurile rămân. */
   .btn-primary:hover, .nav-cta:hover, .colab-btn:hover, .cnf-btn:hover,
