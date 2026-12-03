@@ -3139,8 +3139,19 @@ html {
   width: 64px; height: 64px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #2563EB, #1A3FBF 60%, #0c1f6e);
-  box-shadow: 0 0 0 0 rgba(37,99,235,0.5), 0 8px 32px rgba(37,99,235,0.6);
-  animation: playPulse 2.2s ease-in-out infinite;
+  box-shadow: 0 8px 32px rgba(37,99,235,0.55);
+}
+/* Pulsul e un inel separat animat doar din transform + opacity (pe
+   compositor). Înainte se anima box-shadow pe fiecare buton, adică repaint
+   la fiecare cadru pentru toate clipurile din folderul unui client → lag. */
+.video-play-btn::after {
+  content: '';
+  position: absolute;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(37,99,235,0.55);
+  pointer-events: none;
+  animation: playPulse 2.2s ease-out infinite;
 }
 .video-play-btn svg {
   position: relative;
@@ -3149,8 +3160,9 @@ html {
   filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
 }
 @keyframes playPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(37,99,235,0.45), 0 8px 32px rgba(37,99,235,0.5); }
-  50%       { box-shadow: 0 0 0 14px rgba(37,99,235,0.0), 0 8px 40px rgba(37,99,235,0.7); }
+  0%   { transform: scale(1);    opacity: 0.9; }
+  70%  { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
 }
 .video-card:hover .video-play-btn { background: rgba(0,0,0,0.18); }
 .video-card:hover .video-play-btn::before {

@@ -166,6 +166,18 @@
       window.location.href = pathFor(page);
       return;
     }
+    // Portofoliu din meniu, cu folderul unui client deschis, duce înapoi la
+    // grila cu toți clienții — altfel, fiind deja pe Portofoliu, click-ul
+    // nu făcea nimic și rămâneai în folder.
+    if (page === 'portofoliu' && !isBack && currentClient) {
+      closeClientFolder(true);
+      const porto = document.getElementById('page-portofoliu');
+      if (porto) porto.scrollTop = 0;
+      if (currentPage === 'portofoliu') {
+        if (isMobileNav()) scrollToPageMobile(page);
+        return;
+      }
+    }
     if (isMobileNav()) {
       if (isMobileFormPage(page) || isMobileFormPage(currentPage)) {
         mobileFormNavigate(page, isBack);
