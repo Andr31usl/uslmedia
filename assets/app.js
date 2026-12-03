@@ -557,19 +557,24 @@
     });
   }
 
+  // Portofoliul e împărțit pe clienți: grila arată câte un folder pe client
+  // (.client-folder, cu data-cat), iar clipurile și caruselele lui stau în
+  // .client-detail, ascunse până se deschide folderul. Filtrele lucrează pe
+  // foldere; numărul de pe fiecare buton se calculează din DOM.
+  function stopMediaIn(root) {
+    root.querySelectorAll('video').forEach(function (v) { v.pause(); v.currentTime = 0; });
+    pauseVimeo(root);
+  }
+
   function filterPortfolio(cat, btn) {
-    const cards = document.querySelectorAll('#page-portofoliu .video-card');
+    closeClientFolder(true);
+    const folders = document.querySelectorAll('#page-portofoliu .client-folder');
     let shown = 0;
 
-    cards.forEach(function (card) {
-      const match = cat === 'toate' || card.getAttribute('data-cat') === cat;
-      card.hidden = !match;
+    folders.forEach(function (f) {
+      const match = cat === 'toate' || f.getAttribute('data-cat') === cat;
+      f.hidden = !match;
       if (match) shown++;
-      // Un clip ascuns nu are voie să ruleze mai departe în fundal.
-      if (!match) {
-        card.querySelectorAll('video').forEach(function (v) { v.pause(); v.currentTime = 0; });
-        pauseVimeo(card);
-      }
     });
 
     document.querySelectorAll('#page-portofoliu .porto-filter').forEach(function (b) {
@@ -585,18 +590,131 @@
   }
 
   (function initPortfolioCounts() {
-    const cards = document.querySelectorAll('#page-portofoliu .video-card');
-    if (!cards.length) return;
+    const folders = document.querySelectorAll('#page-portofoliu .client-folder');
+    if (!folders.length) return;
     document.querySelectorAll('#page-portofoliu .porto-filter-count').forEach(function (el) {
       const cat = el.getAttribute('data-count-for');
       const n = cat === 'toate'
-        ? cards.length
-        : document.querySelectorAll('#page-portofoliu .video-card[data-cat="' + cat + '"]').length;
+        ? folders.length
+        : document.querySelectorAll('#page-portofoliu .client-folder[data-cat="' + cat + '"]').length;
       el.textContent = n;
-      // Ascundem filtrele fără proiecte, ca să nu ducă spre o grilă goală.
+      // Ascundem filtrele fără clienți, ca să nu ducă spre o grilă goală.
       if (!n) el.closest('.porto-filter').hidden = true;
     });
   })();
+
+  // ===== PORTOFOLIU — FOLDERUL UNUI CLIENT =====
+  // Folderul deschis se ține în hash (#client=corks), ca linkul să poată fi
+  // trimis direct clientului. replaceState, ca Back să rămână pentru secțiuni.
+  let currentClient = '';
+
+  function setClientHash(id) {
+    const base = window.location.pathname + window.location.search;
+    try {
+      window.history.replaceState(window.history.state, '', id ? base + '#client=' + encodeURIComponent(id) : base);
+    } catch (e) {}
+  }
+
+  function clientFromHash(hash) {
+    const m = /(?:^|[#&])client=([^&]+)/.exec(String(hash || ''));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+
+  function openClientFolder(id, keepHash) {
+    const detail = document.getElementById('client-' + id);
+    if (!detail) return false;
+    const page = document.getElementById('page-portofoliu');
+
+    document.querySelectorAll('#page-portofoliu .client-detail').forEach(function (d) {
+      if (d !== detail && !d.hidden) { stopMediaIn(d); d.hidden = true; }
+    });
+    detail.hidden = false;
+    page.classList.add('client-open');
+    currentClient = id;
+    if (!keepHash) setClientHash(id);
+
+    const wrap = page.querySelector('.porto-wrap');
+    (wrap || detail).scrollIntoView({ block: 'start' });
+    page.scrollTop = 0;
+    refreshReveals();
+    return true;
+  }
+
+  function closeClientFolder(silent) {
+    const page = document.getElementById('page-portofoliu');
+    if (!page || !currentClient) return;
+    const detail = document.getElementById('client-' + currentClient);
+    const folder = page.querySelector('.client-folder[data-client="' + currentClient + '"]');
+    if (detail) { stopMediaIn(detail); detail.hidden = true; }
+    page.classList.remove('client-open');
+    currentClient = '';
+    setClientHash('');
+    if (!silent && folder) {
+      folder.scrollIntoView({ block: 'center' });
+      folder.focus({ preventScroll: true });
+    }
+    refreshReveals();
+  }
+
+  (function initClientFromHash() {
+    const id = clientFromHash(window.location.hash);
+    if (!id) return;
+    function open() {
+      if (currentPage !== 'portofoliu') navigateTo('portofoliu');
+      // navigateTo rescrie URL-ul; refacem hash-ul folderului după el.
+      setTimeout(function () { openClientFolder(id); }, currentPage === 'portofoliu' ? 0 : 100);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', open);
+    else open();
+  })();
+
+  // ===== PORTOFOLIU — CARUSELE =====
+  // Slide-urile unui carusel stau în data-slides (separate prin |) și se
+  // răsfoiesc în lightbox-ul de imagini, cu săgeți, tastatură sau swipe.
+  let carouselSlides = [];
+  let carouselIndex = 0;
+
+  function showCarouselSlide(i) {
+    if (!carouselSlides.length) return;
+    carouselIndex = (i + carouselSlides.length) % carouselSlides.length;
+    const pic = document.getElementById('imgModalPic');
+    pic.src = carouselSlides[carouselIndex];
+    const count = document.getElementById('imgModalCount');
+    if (count) count.textContent = (carouselIndex + 1) + ' / ' + carouselSlides.length;
+  }
+
+  function openCarousel(btn) {
+    carouselSlides = (btn.getAttribute('data-slides') || '').split('|').filter(Boolean);
+    if (!carouselSlides.length) return;
+    const img = btn.querySelector('img');
+    openImageModal(carouselSlides[0], img ? img.alt : '');
+    document.getElementById('imgModalOverlay').classList.add('is-carousel');
+    showCarouselSlide(0);
+  }
+
+  function carouselStep(d) {
+    if (carouselSlides.length) showCarouselSlide(carouselIndex + d);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    const overlay = document.getElementById('imgModalOverlay');
+    if (!overlay || !overlay.classList.contains('is-carousel') || !overlay.classList.contains('open')) return;
+    if (e.key === 'ArrowRight') carouselStep(1);
+    if (e.key === 'ArrowLeft') carouselStep(-1);
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const overlay = document.getElementById('imgModalOverlay');
+    if (!overlay) return;
+    let x0 = null;
+    overlay.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    overlay.addEventListener('touchend', function (e) {
+      if (x0 === null || !overlay.classList.contains('is-carousel')) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) carouselStep(dx < 0 ? 1 : -1);
+      x0 = null;
+    });
+  });
 
   // ===== PORTOFOLIU — CLIPURI GĂZDUITE PE VIMEO =====
   // Cardul trebuie să arate ca restul: un cadru fix, peste care stă butonul
@@ -752,7 +870,9 @@
       window.history.replaceState(
         window.history.state,
         '',
-        slug ? base + '#clip=' + encodeURIComponent(slug) : base
+        slug ? base + '#clip=' + encodeURIComponent(slug)
+             // La închiderea clipului rămânem pe folderul clientului deschis.
+             : (currentClient ? base + '#client=' + encodeURIComponent(currentClient) : base)
       );
     } catch (e) {}
   }
@@ -814,6 +934,8 @@
   function openClipFromSlug(slug) {
     const card = document.querySelector('.video-card[data-clip="' + slug + '"]');
     if (!card) return false;
+    const detail = card.closest('.client-detail');
+    if (detail && detail.hidden) openClientFolder(detail.getAttribute('data-client'), true);
     const titleEl = card.querySelector('.video-title');
     const title = titleEl ? titleEl.textContent : '';
 
@@ -856,6 +978,11 @@
     const slug = slugFromHash(window.location.hash);
     if (!slug) {
       if (currentClipSlug) closeVideoModal();
+      const client = clientFromHash(window.location.hash);
+      if (client && client !== currentClient) {
+        if (currentPage !== 'portofoliu') navigateTo('portofoliu');
+        openClientFolder(client);
+      }
       return;
     }
     if (slug !== currentClipSlug) openClipFromSlug(slug);
@@ -880,6 +1007,8 @@
     const pic = document.getElementById('imgModalPic');
     overlay.classList.remove('open');
     pic.src = '';
+    overlay.classList.remove('is-carousel');
+    carouselSlides = [];
     document.body.classList.remove('modal-open');
 
     const activePage = document.querySelector('.page.active');
@@ -1216,6 +1345,30 @@
       if (r.top < h * 0.92 && r.bottom > 0) runCounter(item);
     });
   }
+
+  // ===== EXPERIENȚĂ CARE SE ACTUALIZEAZĂ SINGURĂ =====
+  // Lunile se numără de la data din data-experienta-de-la, la fiecare
+  // vizită. Sub un an scrie „Luni de experiență”, de la 12 luni trece pe ani
+  // („1+ An”, „2+ Ani”). Rulează înainte de contoare, ca animația să urce
+  // până la cifra corectă.
+  document.querySelectorAll('[data-experienta-de-la]').forEach(function (box) {
+    var p = box.getAttribute('data-experienta-de-la').split('-');
+    var azi = new Date();
+    var luni = (azi.getFullYear() - +p[0]) * 12 + (azi.getMonth() + 1 - +p[1]);
+    if (azi.getDate() < +(p[2] || 1)) luni--;
+    if (!(luni > 0)) return;
+    var num = box.querySelector('.stat-num');
+    var lbl = box.querySelector('.stat-lbl');
+    if (!num || !num.firstChild || num.firstChild.nodeType !== 3) return;
+    if (luni < 12) {
+      num.firstChild.nodeValue = String(luni);
+      if (lbl) lbl.textContent = 'Luni de experiență';
+    } else {
+      var ani = Math.floor(luni / 12);
+      num.firstChild.nodeValue = String(ani);
+      if (lbl) lbl.textContent = (ani === 1 ? 'An' : 'Ani') + ' de experiență';
+    }
+  });
 
   (function initCounters() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

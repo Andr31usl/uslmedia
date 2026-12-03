@@ -16,6 +16,8 @@
  * și comite fișierele regenerate.
  */
 
+// Folderele de clienți din Portofoliu se regenerează întâi, ca paginile să le copieze.
+import './build-portofoliu.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';

@@ -197,7 +197,7 @@
          urmeaza sa intre animat, si o facem din primul cadru desenat, fara
          sa clipeasca. Fara JS pagina ramane vizibila ca pana acum. -->
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="/assets/styles.css?v=e831e221">
+    <link rel="stylesheet" href="/assets/styles.css?v=5004bcef">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -421,8 +421,8 @@
 
 </div>
 
-<script src="/assets/app.js?v=e831e221" defer></script>
-<script src="/assets/rezultate.js?v=e831e221" defer></script>
+<script src="/assets/app.js?v=5004bcef" defer></script>
+<script src="/assets/rezultate.js?v=5004bcef" defer></script>
 
 <!-- MODAL VIDEO – în afara page-wrapper, nu e afectat de blur -->
 <div class="video-modal-overlay" id="videoModalOverlay">
@@ -450,6 +450,9 @@
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
     <img id="imgModalPic" class="img-modal-pic" src="" alt="">
+    <button type="button" class="img-modal-nav prev" onclick="event.stopPropagation(); carouselStep(-1)" aria-label="Slide-ul anterior"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg></button>
+    <button type="button" class="img-modal-nav next" onclick="event.stopPropagation(); carouselStep(1)" aria-label="Slide-ul următor"><svg viewBox="0 0 16 16"><polyline points="6,3 11,8 6,13"/></svg></button>
+    <p class="img-modal-count" id="imgModalCount"></p>
   </div>
 </div>
 

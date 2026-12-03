@@ -1,0 +1,440 @@
+{
+  "categorii": [
+    {
+      "id": "evenimente",
+      "nume": "Evenimente & Business"
+    },
+    {
+      "id": "horeca",
+      "nume": "Restaurante & Cafenele"
+    },
+    {
+      "id": "produse",
+      "nume": "Produse & Branduri"
+    },
+    {
+      "id": "imobiliare",
+      "nume": "Imobiliare & Amenajări"
+    },
+    {
+      "id": "social",
+      "nume": "Reels & Social Media"
+    }
+  ],
+  "clienti": [
+    {
+      "id": "bt-stup",
+      "nume": "BT Stup",
+      "cat": "evenimente",
+      "descriere": "Reels de la cursurile din BT Stup: speakerii, sala și ce se întâmplă la fiecare curs.",
+      "clipuri": [
+        {
+          "slug": "btstup-bogdan-vizitiu",
+          "titlu": "Bogdan Vizitiu",
+          "src": "/portofoliu%20site/btstup-bogdan-vizitiu.mp4",
+          "poster": "/assets/postere/btstup-bogdan-vizitiu.jpg"
+        },
+        {
+          "slug": "btstup-linda-rosetka",
+          "titlu": "Linda Rosetka",
+          "src": "/portofoliu%20site/btstup-linda-rosetka.mp4",
+          "poster": "/assets/postere/btstup-linda-rosetka.jpg"
+        },
+        {
+          "slug": "btstup-dragos-gavrilescu",
+          "titlu": "Dragoș Gavrilescu",
+          "src": "/portofoliu%20site/btstup-dragos-gavrilescu.mp4",
+          "poster": "/assets/postere/btstup-dragos-gavrilescu.jpg"
+        },
+        {
+          "slug": "btstup-raluca-dumitra",
+          "titlu": "Raluca Dumitra",
+          "src": "/portofoliu%20site/btstup-raluca-dumitra.mp4",
+          "poster": "/assets/postere/btstup-raluca-dumitra.jpg"
+        },
+        {
+          "slug": "btstup-silvia-palasca",
+          "titlu": "Silvia Palasca",
+          "src": "/portofoliu%20site/btstup-silvia-palasca.mp4",
+          "poster": "/assets/postere/btstup-silvia-palasca.jpg"
+        },
+        {
+          "slug": "btstup-catalin-stancu",
+          "titlu": "Cătălin Stancu",
+          "src": "/portofoliu%20site/btstup-catalin-stancu.mp4",
+          "poster": "/assets/postere/btstup-catalin-stancu.jpg"
+        }
+      ]
+    },
+    {
+      "id": "sfera-business",
+      "nume": "Sfera Business",
+      "cat": "evenimente",
+      "logo": "/assets/clienti/sfera-business.png",
+      "descriere": "Câte un reel pe zi la ediția 3, interviuri cu participanții și recap-ul Wolfpack Digital × Sfera.",
+      "clipuri": [
+        {
+          "slug": "sfera-business-ziua-2",
+          "titlu": "Ediția 3 · Ziua 2"
+        },
+        {
+          "slug": "sfera-business-ziua-3",
+          "titlu": "Ediția 3 · Ziua 3"
+        },
+        {
+          "slug": "sfera-business-ziua-4",
+          "titlu": "Ediția 3 · Ziua 4"
+        },
+        {
+          "slug": "sfera-business-ziua-5",
+          "titlu": "Ediția 3 · Ziua 5"
+        },
+        {
+          "slug": "sfera-business-recap-wolfpack",
+          "titlu": "Recap Wolfpack Digital × Sfera"
+        },
+        {
+          "slug": "sfera-business-interviu-robert",
+          "titlu": "Interviu · Robert"
+        },
+        {
+          "slug": "sfera-business-interviu-valentin",
+          "titlu": "Interviu · Valentin Trif"
+        },
+        {
+          "slug": "sfera-business-interviu-wolfpack",
+          "titlu": "Interviu · Wolfpack Digital"
+        }
+      ]
+    },
+    {
+      "id": "empretec",
+      "nume": "Empretec",
+      "cat": "evenimente",
+      "descriere": "Clipuri cu participanții, cu subtitrări și card final, livrate în 9:16, 4:5 și 16:9.",
+      "clipuri": [
+        {
+          "slug": "empretec-ferma-coada",
+          "titlu": "Ferma Coada"
+        },
+        {
+          "slug": "empretec-melania",
+          "titlu": "Melania"
+        },
+        {
+          "slug": "empretec-mix",
+          "titlu": "Participanții"
+        }
+      ]
+    },
+    {
+      "id": "cupa-lazar-ioanid",
+      "nume": "Cupa LazarxIoanid",
+      "cat": "evenimente",
+      "descriere": "Aftermovie de la turneul de fotbal.",
+      "clipuri": [
+        {
+          "slug": "cupa-lazar-x-ioanid",
+          "titlu": "Cupa LazarxIoanid",
+          "src": "/portofoliu%20site/1.mp4",
+          "poster": "/assets/postere/cupa-lazar-ioanid.jpg"
+        }
+      ]
+    },
+    {
+      "id": "corks",
+      "nume": "Corks Cozy Bar",
+      "cat": "horeca",
+      "logo": "/assets/clienti/corks.png",
+      "descriere": "Prezentarea barului, reels de la degustările de vin și serile tematice.",
+      "clipuri": [
+        {
+          "slug": "restaurant-corks",
+          "titlu": "Corks Cozy Bar",
+          "src": "/portofoliu%20site/Corks.mp4",
+          "poster": "/assets/postere/corks.jpg"
+        },
+        {
+          "slug": "corks-degustare-seara",
+          "titlu": "Degustare · Seara la Corks"
+        },
+        {
+          "slug": "corks-degustare-loureiro",
+          "titlu": "Degustare · Loureiro"
+        },
+        {
+          "slug": "corks-degustare-grillo",
+          "titlu": "Degustare · Tre Venti Grillo"
+        },
+        {
+          "slug": "corks-degustare-recap",
+          "titlu": "Degustare · Recap în 15 secunde"
+        },
+        {
+          "slug": "corks-black-pearls",
+          "titlu": "Black Pearls & Bubbles"
+        },
+        {
+          "slug": "corks-seara-greceasca",
+          "titlu": "Seară grecească live"
+        }
+      ]
+    },
+    {
+      "id": "lee-coffee",
+      "nume": "Lee Coffee",
+      "cat": "horeca",
+      "logo": "/assets/clienti/lee-coffee.png",
+      "descriere": "Cafeneaua, latte art și reels pentru Instagram.",
+      "clipuri": [
+        {
+          "slug": "cafenea-lee-coffee",
+          "titlu": "Cafeneaua",
+          "src": "/portofoliu%20site/Leecoffee%201.mp4",
+          "poster": "/assets/postere/leecoffee-1.jpg"
+        },
+        {
+          "slug": "latte-art-lee-coffee",
+          "titlu": "Latte Art",
+          "src": "/portofoliu%20site/Leecoffee%202.mp4",
+          "poster": "/assets/postere/leecoffee-2.jpg"
+        },
+        {
+          "slug": "reel-lee-coffee",
+          "titlu": "Reel",
+          "src": "/portofoliu%20site/Leecoffee%203.mp4",
+          "poster": "/assets/postere/leecoffee-3.jpg"
+        }
+      ]
+    },
+    {
+      "id": "la-paninoteca",
+      "nume": "La Paninoteca",
+      "cat": "horeca",
+      "logo": "/assets/clienti/la-paninoteca.png",
+      "descriere": "Reels cu sandwich-urile, cafeaua și clienții. Cifrele din primele 20 de zile sunt în studiul de caz.",
+      "link": {
+        "text": "Vezi studiul de caz",
+        "href": "/rezultate/",
+        "page": "rezultate"
+      },
+      "clipuri": [
+        {
+          "slug": "paninoteca-provocarea-20-secunde",
+          "titlu": "Provocarea de 20 de secunde",
+          "src": "/portofoliu%20site/paninoteca-provocarea-20-secunde.mp4",
+          "poster": "/assets/postere/paninoteca-provocarea-20-secunde.jpg"
+        },
+        {
+          "slug": "paninoteca-drumul-spre-paninoteca",
+          "titlu": "Drumul spre La Paninoteca",
+          "src": "/portofoliu%20site/paninoteca-drumul-spre-paninoteca.mp4",
+          "poster": "/assets/postere/paninoteca-drumul-spre-paninoteca.jpg"
+        },
+        {
+          "slug": "paninoteca-elevii-gusta",
+          "titlu": "Elevii gustă panini-ul",
+          "src": "/portofoliu%20site/paninoteca-elevii-gusta.mp4",
+          "poster": "/assets/postere/paninoteca-elevii-gusta.jpg"
+        },
+        {
+          "slug": "paninoteca-parerea-clientilor",
+          "titlu": "Părerea clienților",
+          "src": "/portofoliu%20site/paninoteca-parerea-clientilor.mp4",
+          "poster": "/assets/postere/paninoteca-parerea-clientilor.jpg"
+        },
+        {
+          "slug": "paninoteca-piadina-pregatita",
+          "titlu": "Piadina pregătită pe loc",
+          "src": "/portofoliu%20site/paninoteca-piadina-pregatita.mp4",
+          "poster": "/assets/postere/paninoteca-piadina-pregatita.jpg"
+        },
+        {
+          "slug": "paninoteca-piadina-caprese-scoala",
+          "titlu": "Piadina caprese pentru școală",
+          "src": "/portofoliu%20site/paninoteca-piadina-caprese-scoala.mp4",
+          "poster": "/assets/postere/paninoteca-piadina-caprese-scoala.jpg"
+        },
+        {
+          "slug": "paninoteca-cappuccino-latte-art",
+          "titlu": "Cappuccino cu latte art",
+          "src": "/portofoliu%20site/paninoteca-cappuccino-latte-art.mp4",
+          "poster": "/assets/postere/paninoteca-cappuccino-latte-art.jpg"
+        },
+        {
+          "slug": "paninoteca-vitrina",
+          "titlu": "Vitrina",
+          "src": "/portofoliu%20site/paninoteca-vitrina.mp4",
+          "poster": "/assets/postere/paninoteca-vitrina.jpg"
+        }
+      ]
+    },
+    {
+      "id": "herta-bio-apicole",
+      "nume": "Herța Bio Apicole",
+      "cat": "produse",
+      "logo": "/assets/clienti/herta-bioapicole.svg",
+      "descriere": "Serie de clipuri despre miere și carusele pentru Facebook și Instagram, programate lunar.",
+      "clipuri": [
+        {
+          "slug": "herta-bio-apicole-miere-falsa",
+          "titlu": "Cum descoperi mierea falsă"
+        },
+        {
+          "slug": "herta-bio-apicole-cristalizarea",
+          "titlu": "Cristalizarea mierii"
+        },
+        {
+          "slug": "herta-bio-apicole-miere-de-tei",
+          "titlu": "Mierea de tei"
+        },
+        {
+          "slug": "herta-bio-apicole-plasticul",
+          "titlu": "De ce nu folosim plasticul"
+        },
+        {
+          "slug": "herta-bio-apicole-pastura",
+          "titlu": "Știi ce-i păstura?"
+        },
+        {
+          "slug": "herta-bio-apicole-mierea-expira",
+          "titlu": "Mierea expiră?"
+        }
+      ],
+      "carusele": [
+        {
+          "id": "01-povestea-noastra",
+          "titlu": "Povestea noastră"
+        },
+        {
+          "id": "03-premii",
+          "titlu": "Premii"
+        },
+        {
+          "id": "05-miere-de-salcam",
+          "titlu": "Miere de salcâm"
+        },
+        {
+          "id": "09-cristalizarea",
+          "titlu": "Cristalizarea"
+        },
+        {
+          "id": "11-propolis",
+          "titlu": "Propolis"
+        },
+        {
+          "id": "14-ce-borcan-alegi",
+          "titlu": "Ce borcan alegi"
+        }
+      ]
+    },
+    {
+      "id": "la-rosa",
+      "nume": "La Rosa Natural Concept",
+      "cat": "produse",
+      "logo": "/assets/clienti/la-rosa.png",
+      "descriere": "Reels cu săpunurile și cremele naturale, plus carusele pentru Facebook și Instagram.",
+      "clipuri": [
+        {
+          "slug": "la-rosa-reel-02",
+          "titlu": "Reel 1"
+        },
+        {
+          "slug": "la-rosa-reel-03",
+          "titlu": "Reel 2"
+        },
+        {
+          "slug": "la-rosa-reel-05",
+          "titlu": "Reel 3"
+        },
+        {
+          "slug": "la-rosa-reel-07",
+          "titlu": "Reel 4"
+        },
+        {
+          "slug": "la-rosa-reel-10",
+          "titlu": "Reel 5"
+        },
+        {
+          "slug": "la-rosa-reel-12",
+          "titlu": "Reel 6"
+        }
+      ],
+      "carusele": [
+        {
+          "id": "01-povestea-noastra",
+          "titlu": "Povestea noastră"
+        },
+        {
+          "id": "03-rosa-derm",
+          "titlu": "Rosa Derm"
+        },
+        {
+          "id": "06-lavanda-si-rozmarin",
+          "titlu": "Lavandă și rozmarin"
+        },
+        {
+          "id": "08-sapun-cu-citrice",
+          "titlu": "Săpun cu citrice"
+        },
+        {
+          "id": "10-set-3-sapunuri",
+          "titlu": "Set 3 săpunuri"
+        },
+        {
+          "id": "14-saponificare-la-rece",
+          "titlu": "Saponificare la rece"
+        }
+      ]
+    },
+    {
+      "id": "renovision",
+      "nume": "Renovision Design",
+      "cat": "imobiliare",
+      "logo": "/assets/clienti/renovision.png",
+      "descriere": "Prezentarea unui apartament renovat.",
+      "clipuri": [
+        {
+          "slug": "apartament-renovision-design",
+          "titlu": "Apartament renovat",
+          "src": "/portofoliu%20site/video%20renovari.mp4.mov",
+          "poster": "/assets/postere/renovari.jpg"
+        }
+      ]
+    },
+    {
+      "id": "imobiliare",
+      "nume": "Proiecte imobiliare",
+      "cat": "imobiliare",
+      "descriere": "Prezentări și teasere pentru proprietăți.",
+      "clipuri": [
+        {
+          "slug": "real-estate",
+          "titlu": "Real estate",
+          "src": "/portofoliu%20site/real-estate.mp4",
+          "poster": "/assets/postere/real-estate.jpg"
+        },
+        {
+          "slug": "teaser-imobil",
+          "titlu": "Teaser imobil",
+          "src": "/portofoliu%20site/teaser-imobil.mp4",
+          "poster": "/assets/postere/teaser-imobil.jpg"
+        }
+      ]
+    },
+    {
+      "id": "alte-proiecte",
+      "nume": "Alte proiecte",
+      "cat": "social",
+      "descriere": "Reels dinamice pentru social media.",
+      "clipuri": [
+        {
+          "slug": "dynamic-reel",
+          "titlu": "Dynamic Reel",
+          "src": "/portofoliu%20site/3.mp4",
+          "poster": "/assets/postere/clip-3.jpg"
+        }
+      ]
+    }
+  ]
+}

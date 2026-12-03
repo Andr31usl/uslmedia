@@ -12,6 +12,9 @@ text, ca banda să nu aibă goluri.
 | `elixir.png`         | Elixir Imobiliare |
 | `rotary-cismigiu.png`| Rotary Cișmigiu   |
 | `r-evolve-eq.png`    | R-Evolve EQ       |
+| `la-rosa.png`        | La Rosa           |
+| `herta-bioapicole.svg`| Herța Bioapicole |
+| `la-paninoteca.png`  | La Paninoteca     |
 
 PNG cu fundal transparent, înălțime în jur de 200px. Numele fișierului
 contează — trebuie scris exact ca în tabel, cu literă mică.

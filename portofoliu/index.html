@@ -197,7 +197,7 @@
          urmeaza sa intre animat, si o facem din primul cadru desenat, fara
          sa clipeasca. Fara JS pagina ramane vizibila ca pana acum. -->
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="/assets/styles.css?v=e831e221">
+    <link rel="stylesheet" href="/assets/styles.css?v=5004bcef">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -288,340 +288,1106 @@
       <div class="porto-header">
         <div class="page-label anim anim-1">Munca vorbește</div>
         <h2 class="page-h1 anim anim-2" style="font-size:clamp(2.5rem,5vw,4rem);">Portofoliu</h2>
-        <p class="anim anim-3" style="color:var(--muted);font-weight:300;font-size:0.95rem;">Proiecte reale, rezultate reale. Fiecare videoclip are un scop — să crești.</p>
+        <p class="anim anim-3" style="color:var(--muted);font-weight:300;font-size:0.95rem;">Proiecte reale, rezultate reale. Alege un client și vezi tot ce am făcut pentru el.</p>
       </div>
-      <div class="porto-filters anim anim-4" role="group" aria-label="Filtrează portofoliul pe categorii">
-        <button type="button" class="porto-filter" data-filter="toate" aria-pressed="true" onclick="filterPortfolio('toate', this)">Toate <span class="porto-filter-count" data-count-for="toate"></span></button>
-        <button type="button" class="porto-filter" data-filter="evenimente" aria-pressed="false" onclick="filterPortfolio('evenimente', this)">Evenimente <span class="porto-filter-count" data-count-for="evenimente"></span></button>
-        <button type="button" class="porto-filter" data-filter="imobiliare" aria-pressed="false" onclick="filterPortfolio('imobiliare', this)">Imobiliare & Amenajări <span class="porto-filter-count" data-count-for="imobiliare"></span></button>
+      <!-- PORTOFOLIU:START — generat de tools/build-portofoliu.mjs din tools/portofoliu-clienti.json; nu edita aici -->
+      <div class="porto-filters anim anim-4" id="portoFilters" role="group" aria-label="Filtrează clienții pe categorii">
+        <button type="button" class="porto-filter" data-filter="toate" aria-pressed="true" onclick="filterPortfolio('toate', this)">Toți clienții <span class="porto-filter-count" data-count-for="toate"></span></button>
+        <button type="button" class="porto-filter" data-filter="evenimente" aria-pressed="false" onclick="filterPortfolio('evenimente', this)">Evenimente &amp; Business <span class="porto-filter-count" data-count-for="evenimente"></span></button>
         <button type="button" class="porto-filter" data-filter="horeca" aria-pressed="false" onclick="filterPortfolio('horeca', this)">Restaurante &amp; Cafenele <span class="porto-filter-count" data-count-for="horeca"></span></button>
-        <button type="button" class="porto-filter" data-filter="social" aria-pressed="false" onclick="filterPortfolio('social', this)">Reels & Social Media <span class="porto-filter-count" data-count-for="social"></span></button>
+        <button type="button" class="porto-filter" data-filter="produse" aria-pressed="false" onclick="filterPortfolio('produse', this)">Produse &amp; Branduri <span class="porto-filter-count" data-count-for="produse"></span></button>
+        <button type="button" class="porto-filter" data-filter="imobiliare" aria-pressed="false" onclick="filterPortfolio('imobiliare', this)">Imobiliare &amp; Amenajări <span class="porto-filter-count" data-count-for="imobiliare"></span></button>
+        <button type="button" class="porto-filter" data-filter="social" aria-pressed="false" onclick="filterPortfolio('social', this)">Reels &amp; Social Media <span class="porto-filter-count" data-count-for="social"></span></button>
       </div>
-      <div class="video-grid">
-        <div class="video-card" data-cat="evenimente" data-clip="btstup-bogdan-vizitiu" onclick="openVideoModal('/portofoliu%20site/btstup-bogdan-vizitiu.mp4', 'BtStup-Bogdan Vizitiu', 'btstup-bogdan-vizitiu')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/btstup-bogdan-vizitiu.jpg">
-              <source src="/portofoliu%20site/btstup-bogdan-vizitiu.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">BtStup-Bogdan Vizitiu</p>
-            <p class="video-tag">Evenimente</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="evenimente" data-clip="btstup-linda-rosetka" onclick="openVideoModal('/portofoliu%20site/btstup-linda-rosetka.mp4', 'BtStup-Linda Rosetka', 'btstup-linda-rosetka')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/btstup-linda-rosetka.jpg">
-              <source src="/portofoliu%20site/btstup-linda-rosetka.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">BtStup-Linda Rosetka</p>
-            <p class="video-tag">Evenimente</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="evenimente" data-clip="btstup-dragos-gavrilescu" onclick="openVideoModal('/portofoliu%20site/btstup-dragos-gavrilescu.mp4', 'BtStup-Dragos Gavrilescu', 'btstup-dragos-gavrilescu')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/btstup-dragos-gavrilescu.jpg">
-              <source src="/portofoliu%20site/btstup-dragos-gavrilescu.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">BtStup-Dragos Gavrilescu</p>
-            <p class="video-tag">Evenimente</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="evenimente" data-clip="btstup-raluca-dumitra" onclick="openVideoModal('/portofoliu%20site/btstup-raluca-dumitra.mp4', 'BtStup-Raluca Dumitra', 'btstup-raluca-dumitra')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/btstup-raluca-dumitra.jpg">
-              <source src="/portofoliu%20site/btstup-raluca-dumitra.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">BtStup-Raluca Dumitra</p>
-            <p class="video-tag">Evenimente</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="evenimente" data-clip="btstup-silvia-palasca" onclick="openVideoModal('/portofoliu%20site/btstup-silvia-palasca.mp4', 'BtStup-Silvia Palasca', 'btstup-silvia-palasca')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/btstup-silvia-palasca.jpg">
-              <source src="/portofoliu%20site/btstup-silvia-palasca.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">BtStup-Silvia Palasca</p>
-            <p class="video-tag">Evenimente</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="evenimente" data-clip="btstup-catalin-stancu" onclick="openVideoModal('/portofoliu%20site/btstup-catalin-stancu.mp4', 'BtStup-Catalin Stancu', 'btstup-catalin-stancu')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/btstup-catalin-stancu.jpg">
-              <source src="/portofoliu%20site/btstup-catalin-stancu.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">BtStup-Catalin Stancu</p>
-            <p class="video-tag">Evenimente</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="evenimente" data-clip="cupa-lazar-x-ioanid" onclick="openVideoModal('/portofoliu%20site/1.mp4', 'Cupa LazarxIoanid', 'cupa-lazar-x-ioanid')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/cupa-lazar-ioanid.jpg">
-              <source src="/portofoliu%20site/1.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Cupa LazarxIoanid</p>
-            <p class="video-tag">Evenimente</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="imobiliare" data-clip="apartament-renovision-design" onclick="openVideoModal('/portofoliu%20site/video%20renovari.mp4.mov', 'Apartament-Renovision Design', 'apartament-renovision-design')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/renovari.jpg">
-              <source src="/portofoliu%20site/video%20renovari.mp4.mov" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Apartament-Renovision Design</p>
-            <p class="video-tag">Imobiliare & Amenajări</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="imobiliare" data-clip="real-estate" onclick="openVideoModal('/portofoliu%20site/real-estate.mp4', 'Real estate', 'real-estate')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/real-estate.jpg">
-              <source src="/portofoliu%20site/real-estate.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Real estate</p>
-            <p class="video-tag">Imobiliare &amp; Amenajări</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="imobiliare" data-clip="teaser-imobil" onclick="openVideoModal('/portofoliu%20site/teaser-imobil.mp4', 'Teaser imobil', 'teaser-imobil')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/teaser-imobil.jpg">
-              <source src="/portofoliu%20site/teaser-imobil.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Teaser imobil</p>
-            <p class="video-tag">Imobiliare &amp; Amenajări</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="social" data-clip="dynamic-reel" onclick="openVideoModal('/portofoliu%20site/3.mp4', 'Dynamic Reel', 'dynamic-reel')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/clip-3.jpg">
-              <source src="/portofoliu%20site/3.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Dynamic Reel</p>
-            <p class="video-tag">Reels & Social Media</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="horeca" data-clip="paninoteca-provocarea-20-secunde" onclick="openVideoModal('/portofoliu%20site/paninoteca-provocarea-20-secunde.mp4', 'Provocarea de 20 de secunde-La Paninoteca', 'paninoteca-provocarea-20-secunde')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/paninoteca-provocarea-20-secunde.jpg">
-              <source src="/portofoliu%20site/paninoteca-provocarea-20-secunde.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Provocarea de 20 de secunde-La Paninoteca</p>
-            <p class="video-tag">Restaurante & Cafenele</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="horeca" data-clip="paninoteca-drumul-spre-paninoteca" onclick="openVideoModal('/portofoliu%20site/paninoteca-drumul-spre-paninoteca.mp4', 'Drumul spre La Paninoteca', 'paninoteca-drumul-spre-paninoteca')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/paninoteca-drumul-spre-paninoteca.jpg">
-              <source src="/portofoliu%20site/paninoteca-drumul-spre-paninoteca.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Drumul spre La Paninoteca</p>
-            <p class="video-tag">Restaurante & Cafenele</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="horeca" data-clip="paninoteca-elevii-gusta" onclick="openVideoModal('/portofoliu%20site/paninoteca-elevii-gusta.mp4', 'Elevii gustă panini-ul-La Paninoteca', 'paninoteca-elevii-gusta')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/paninoteca-elevii-gusta.jpg">
-              <source src="/portofoliu%20site/paninoteca-elevii-gusta.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Elevii gustă panini-ul-La Paninoteca</p>
-            <p class="video-tag">Restaurante & Cafenele</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="horeca" data-clip="paninoteca-parerea-clientilor" onclick="openVideoModal('/portofoliu%20site/paninoteca-parerea-clientilor.mp4', 'Părerea clienților-La Paninoteca', 'paninoteca-parerea-clientilor')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/paninoteca-parerea-clientilor.jpg">
-              <source src="/portofoliu%20site/paninoteca-parerea-clientilor.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Părerea clienților-La Paninoteca</p>
-            <p class="video-tag">Restaurante & Cafenele</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="horeca" data-clip="paninoteca-piadina-pregatita" onclick="openVideoModal('/portofoliu%20site/paninoteca-piadina-pregatita.mp4', 'Piadina pregătită pe loc-La Paninoteca', 'paninoteca-piadina-pregatita')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/paninoteca-piadina-pregatita.jpg">
-              <source src="/portofoliu%20site/paninoteca-piadina-pregatita.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Piadina pregătită pe loc-La Paninoteca</p>
-            <p class="video-tag">Restaurante & Cafenele</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="horeca" data-clip="paninoteca-piadina-caprese-scoala" onclick="openVideoModal('/portofoliu%20site/paninoteca-piadina-caprese-scoala.mp4', 'Piadina caprese pentru școală-La Paninoteca', 'paninoteca-piadina-caprese-scoala')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/paninoteca-piadina-caprese-scoala.jpg">
-              <source src="/portofoliu%20site/paninoteca-piadina-caprese-scoala.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Piadina caprese pentru școală-La Paninoteca</p>
-            <p class="video-tag">Restaurante & Cafenele</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="horeca" data-clip="paninoteca-cappuccino-latte-art" onclick="openVideoModal('/portofoliu%20site/paninoteca-cappuccino-latte-art.mp4', 'Cappuccino cu latte art-La Paninoteca', 'paninoteca-cappuccino-latte-art')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/paninoteca-cappuccino-latte-art.jpg">
-              <source src="/portofoliu%20site/paninoteca-cappuccino-latte-art.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Cappuccino cu latte art-La Paninoteca</p>
-            <p class="video-tag">Restaurante & Cafenele</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="horeca" data-clip="paninoteca-vitrina" onclick="openVideoModal('/portofoliu%20site/paninoteca-vitrina.mp4', 'Vitrina-La Paninoteca', 'paninoteca-vitrina')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/paninoteca-vitrina.jpg">
-              <source src="/portofoliu%20site/paninoteca-vitrina.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Vitrina-La Paninoteca</p>
-            <p class="video-tag">Restaurante & Cafenele</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="horeca" data-clip="restaurant-corks" onclick="openVideoModal('/portofoliu%20site/Corks.mp4', 'Restaurant-Corks', 'restaurant-corks')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/corks.jpg">
-              <source src="/portofoliu%20site/Corks.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Restaurant-Corks</p>
-            <p class="video-tag">Restaurante & Cafenele</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="horeca" data-clip="cafenea-lee-coffee" onclick="openVideoModal('/portofoliu%20site/Leecoffee%201.mp4', 'Cafenea-Lee Coffee', 'cafenea-lee-coffee')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/leecoffee-1.jpg">
-              <source src="/portofoliu%20site/Leecoffee%201.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Cafenea-Lee Coffee</p>
-            <p class="video-tag">Restaurante & Cafenele</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="horeca" data-clip="latte-art-lee-coffee" onclick="openVideoModal('/portofoliu%20site/Leecoffee%202.mp4', 'Latte Art-Lee Coffee', 'latte-art-lee-coffee')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/leecoffee-2.jpg">
-              <source src="/portofoliu%20site/Leecoffee%202.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Latte Art-Lee Coffee</p>
-            <p class="video-tag">Restaurante & Cafenele</p>
-          </div>
-        </div>
-        <div class="video-card" data-cat="horeca" data-clip="reel-lee-coffee" onclick="openVideoModal('/portofoliu%20site/Leecoffee%203.mp4', 'Reel-Lee Coffee', 'reel-lee-coffee')">
-          <div class="video-wrap">
-            <video preload="none" playsinline poster="/assets/postere/leecoffee-3.jpg">
-              <source src="/portofoliu%20site/Leecoffee%203.mp4" type="video/mp4">
-            </video>
-            <div class="video-play-btn">
-              <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
-            </div>
-          </div>
-          <div class="video-info">
-            <p class="video-title">Reel-Lee Coffee</p>
-            <p class="video-tag">Restaurante & Cafenele</p>
-          </div>
-        </div>
+      <div class="client-grid" id="clientGrid">
+        <button type="button" class="client-folder" data-cat="evenimente" data-client="bt-stup" onclick="openClientFolder('bt-stup')" aria-label="Deschide folderul BT Stup">
+          <span class="client-folder-back"></span>
+          <span class="client-folder-sheets"><img class="client-folder-sheet s1" src="/assets/postere/btstup-bogdan-vizitiu.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s2" src="/assets/postere/btstup-linda-rosetka.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s3" src="/assets/postere/btstup-dragos-gavrilescu.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-folder-front">
+            <span class="client-folder-logo"><span>BS</span></span>
+            <span class="client-folder-text">
+              <span class="client-folder-name">BT Stup</span>
+              <span class="client-folder-meta">6 clipuri</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="client-folder" data-cat="evenimente" data-client="sfera-business" onclick="openClientFolder('sfera-business')" aria-label="Deschide folderul Sfera Business">
+          <span class="client-folder-back"></span>
+          <span class="client-folder-sheets"><img class="client-folder-sheet s1" src="/assets/postere/clienti/sfera-business/ziua-2.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s2" src="/assets/postere/clienti/sfera-business/ziua-3.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s3" src="/assets/postere/clienti/sfera-business/ziua-4.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-folder-front">
+            <span class="client-folder-logo"><img src="/assets/clienti/sfera-business.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>SB</span></span>
+            <span class="client-folder-text">
+              <span class="client-folder-name">Sfera Business</span>
+              <span class="client-folder-meta">8 clipuri</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="client-folder" data-cat="evenimente" data-client="empretec" onclick="openClientFolder('empretec')" aria-label="Deschide folderul Empretec">
+          <span class="client-folder-back"></span>
+          <span class="client-folder-sheets"><img class="client-folder-sheet s1" src="/assets/postere/clienti/empretec/ferma-coada.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s2" src="/assets/postere/clienti/empretec/melania.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s3" src="/assets/postere/clienti/empretec/mix.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-folder-front">
+            <span class="client-folder-logo"><span>E</span></span>
+            <span class="client-folder-text">
+              <span class="client-folder-name">Empretec</span>
+              <span class="client-folder-meta">3 clipuri</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="client-folder" data-cat="evenimente" data-client="cupa-lazar-ioanid" onclick="openClientFolder('cupa-lazar-ioanid')" aria-label="Deschide folderul Cupa LazarxIoanid">
+          <span class="client-folder-back"></span>
+          <span class="client-folder-sheets"><img class="client-folder-sheet s1" src="/assets/postere/cupa-lazar-ioanid.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-folder-front">
+            <span class="client-folder-logo"><span>CL</span></span>
+            <span class="client-folder-text">
+              <span class="client-folder-name">Cupa LazarxIoanid</span>
+              <span class="client-folder-meta">1 clip</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="client-folder" data-cat="horeca" data-client="corks" onclick="openClientFolder('corks')" aria-label="Deschide folderul Corks Cozy Bar">
+          <span class="client-folder-back"></span>
+          <span class="client-folder-sheets"><img class="client-folder-sheet s1" src="/assets/postere/corks.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s2" src="/assets/postere/clienti/corks/degustare-seara.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s3" src="/assets/postere/clienti/corks/degustare-loureiro.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-folder-front">
+            <span class="client-folder-logo"><img src="/assets/clienti/corks.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>CC</span></span>
+            <span class="client-folder-text">
+              <span class="client-folder-name">Corks Cozy Bar</span>
+              <span class="client-folder-meta">7 clipuri</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="client-folder" data-cat="horeca" data-client="lee-coffee" onclick="openClientFolder('lee-coffee')" aria-label="Deschide folderul Lee Coffee">
+          <span class="client-folder-back"></span>
+          <span class="client-folder-sheets"><img class="client-folder-sheet s1" src="/assets/postere/leecoffee-1.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s2" src="/assets/postere/leecoffee-2.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s3" src="/assets/postere/leecoffee-3.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-folder-front">
+            <span class="client-folder-logo"><img src="/assets/clienti/lee-coffee.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>LC</span></span>
+            <span class="client-folder-text">
+              <span class="client-folder-name">Lee Coffee</span>
+              <span class="client-folder-meta">3 clipuri</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="client-folder" data-cat="horeca" data-client="la-paninoteca" onclick="openClientFolder('la-paninoteca')" aria-label="Deschide folderul La Paninoteca">
+          <span class="client-folder-back"></span>
+          <span class="client-folder-sheets"><img class="client-folder-sheet s1" src="/assets/postere/paninoteca-provocarea-20-secunde.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s2" src="/assets/postere/paninoteca-drumul-spre-paninoteca.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s3" src="/assets/postere/paninoteca-elevii-gusta.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-folder-front">
+            <span class="client-folder-logo"><img src="/assets/clienti/la-paninoteca.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>LP</span></span>
+            <span class="client-folder-text">
+              <span class="client-folder-name">La Paninoteca</span>
+              <span class="client-folder-meta">8 clipuri</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="client-folder" data-cat="produse" data-client="herta-bio-apicole" onclick="openClientFolder('herta-bio-apicole')" aria-label="Deschide folderul Herța Bio Apicole">
+          <span class="client-folder-back"></span>
+          <span class="client-folder-sheets"><img class="client-folder-sheet s1" src="/assets/postere/clienti/herta-bio-apicole/miere-falsa.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s2" src="/assets/postere/clienti/herta-bio-apicole/cristalizarea.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s3" src="/assets/postere/clienti/herta-bio-apicole/miere-de-tei.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-folder-front">
+            <span class="client-folder-logo"><img src="/assets/clienti/herta-bioapicole.svg" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>HB</span></span>
+            <span class="client-folder-text">
+              <span class="client-folder-name">Herța Bio Apicole</span>
+              <span class="client-folder-meta">6 clipuri · 6 carusele</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="client-folder" data-cat="produse" data-client="la-rosa" onclick="openClientFolder('la-rosa')" aria-label="Deschide folderul La Rosa Natural Concept">
+          <span class="client-folder-back"></span>
+          <span class="client-folder-sheets"><img class="client-folder-sheet s1" src="/assets/postere/clienti/la-rosa/reel-02.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s2" src="/assets/postere/clienti/la-rosa/reel-03.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s3" src="/assets/postere/clienti/la-rosa/reel-05.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-folder-front">
+            <span class="client-folder-logo"><img src="/assets/clienti/la-rosa.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>LR</span></span>
+            <span class="client-folder-text">
+              <span class="client-folder-name">La Rosa Natural Concept</span>
+              <span class="client-folder-meta">6 clipuri · 6 carusele</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="client-folder" data-cat="imobiliare" data-client="renovision" onclick="openClientFolder('renovision')" aria-label="Deschide folderul Renovision Design">
+          <span class="client-folder-back"></span>
+          <span class="client-folder-sheets"><img class="client-folder-sheet s1" src="/assets/postere/renovari.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-folder-front">
+            <span class="client-folder-logo"><img src="/assets/clienti/renovision.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>RD</span></span>
+            <span class="client-folder-text">
+              <span class="client-folder-name">Renovision Design</span>
+              <span class="client-folder-meta">1 clip</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="client-folder" data-cat="imobiliare" data-client="imobiliare" onclick="openClientFolder('imobiliare')" aria-label="Deschide folderul Proiecte imobiliare">
+          <span class="client-folder-back"></span>
+          <span class="client-folder-sheets"><img class="client-folder-sheet s1" src="/assets/postere/real-estate.jpg" alt="" loading="lazy" decoding="async"><img class="client-folder-sheet s2" src="/assets/postere/teaser-imobil.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-folder-front">
+            <span class="client-folder-logo"><span>PI</span></span>
+            <span class="client-folder-text">
+              <span class="client-folder-name">Proiecte imobiliare</span>
+              <span class="client-folder-meta">2 clipuri</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="client-folder" data-cat="social" data-client="alte-proiecte" onclick="openClientFolder('alte-proiecte')" aria-label="Deschide folderul Alte proiecte">
+          <span class="client-folder-back"></span>
+          <span class="client-folder-sheets"><img class="client-folder-sheet s1" src="/assets/postere/clip-3.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-folder-front">
+            <span class="client-folder-logo"><span>AP</span></span>
+            <span class="client-folder-text">
+              <span class="client-folder-name">Alte proiecte</span>
+              <span class="client-folder-meta">1 clip</span>
+            </span>
+          </span>
+        </button>
       </div>
       <p class="porto-empty" id="portoEmpty">Nu există proiecte în această categorie deocamdată.</p>
+      <div class="client-details">
+        <section class="client-detail" id="client-bt-stup" data-client="bt-stup" hidden aria-labelledby="client-bt-stup-title">
+          <button type="button" class="back-btn client-detail-back" onclick="closeClientFolder()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg> Toți clienții</button>
+          <div class="client-detail-head">
+            <span class="client-detail-logo"><span>BS</span></span>
+            <div>
+              <p class="client-detail-cat">Evenimente &amp; Business</p>
+              <h2 class="client-detail-title" id="client-bt-stup-title">BT Stup</h2>
+              <p class="client-detail-desc">Reels de la cursurile din BT Stup: speakerii, sala și ce se întâmplă la fiecare curs.</p>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Clipuri</h3>
+          <div class="video-grid">
+            <div class="video-card" data-cat="evenimente" data-clip="btstup-bogdan-vizitiu" onclick="openVideoModal('/portofoliu%20site/btstup-bogdan-vizitiu.mp4', 'BT Stup · Bogdan Vizitiu', 'btstup-bogdan-vizitiu')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/btstup-bogdan-vizitiu.jpg">
+                  <source src="/portofoliu%20site/btstup-bogdan-vizitiu.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Bogdan Vizitiu</p>
+                <p class="video-tag">BT Stup</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="btstup-linda-rosetka" onclick="openVideoModal('/portofoliu%20site/btstup-linda-rosetka.mp4', 'BT Stup · Linda Rosetka', 'btstup-linda-rosetka')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/btstup-linda-rosetka.jpg">
+                  <source src="/portofoliu%20site/btstup-linda-rosetka.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Linda Rosetka</p>
+                <p class="video-tag">BT Stup</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="btstup-dragos-gavrilescu" onclick="openVideoModal('/portofoliu%20site/btstup-dragos-gavrilescu.mp4', 'BT Stup · Dragoș Gavrilescu', 'btstup-dragos-gavrilescu')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/btstup-dragos-gavrilescu.jpg">
+                  <source src="/portofoliu%20site/btstup-dragos-gavrilescu.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Dragoș Gavrilescu</p>
+                <p class="video-tag">BT Stup</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="btstup-raluca-dumitra" onclick="openVideoModal('/portofoliu%20site/btstup-raluca-dumitra.mp4', 'BT Stup · Raluca Dumitra', 'btstup-raluca-dumitra')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/btstup-raluca-dumitra.jpg">
+                  <source src="/portofoliu%20site/btstup-raluca-dumitra.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Raluca Dumitra</p>
+                <p class="video-tag">BT Stup</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="btstup-silvia-palasca" onclick="openVideoModal('/portofoliu%20site/btstup-silvia-palasca.mp4', 'BT Stup · Silvia Palasca', 'btstup-silvia-palasca')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/btstup-silvia-palasca.jpg">
+                  <source src="/portofoliu%20site/btstup-silvia-palasca.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Silvia Palasca</p>
+                <p class="video-tag">BT Stup</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="btstup-catalin-stancu" onclick="openVideoModal('/portofoliu%20site/btstup-catalin-stancu.mp4', 'BT Stup · Cătălin Stancu', 'btstup-catalin-stancu')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/btstup-catalin-stancu.jpg">
+                  <source src="/portofoliu%20site/btstup-catalin-stancu.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Cătălin Stancu</p>
+                <p class="video-tag">BT Stup</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="client-detail" id="client-sfera-business" data-client="sfera-business" hidden aria-labelledby="client-sfera-business-title">
+          <button type="button" class="back-btn client-detail-back" onclick="closeClientFolder()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg> Toți clienții</button>
+          <div class="client-detail-head">
+            <span class="client-detail-logo"><img src="/assets/clienti/sfera-business.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>SB</span></span>
+            <div>
+              <p class="client-detail-cat">Evenimente &amp; Business</p>
+              <h2 class="client-detail-title" id="client-sfera-business-title">Sfera Business</h2>
+              <p class="client-detail-desc">Câte un reel pe zi la ediția 3, interviuri cu participanții și recap-ul Wolfpack Digital × Sfera.</p>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Clipuri</h3>
+          <div class="video-grid">
+            <div class="video-card" data-cat="evenimente" data-clip="sfera-business-ziua-2" onclick="openVideoModal('/portofoliu%20site/clienti/sfera-business/ziua-2.mp4', 'Sfera Business · Ediția 3 · Ziua 2', 'sfera-business-ziua-2')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/sfera-business/ziua-2.jpg">
+                  <source src="/portofoliu%20site/clienti/sfera-business/ziua-2.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Ediția 3 · Ziua 2</p>
+                <p class="video-tag">Sfera Business</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="sfera-business-ziua-3" onclick="openVideoModal('/portofoliu%20site/clienti/sfera-business/ziua-3.mp4', 'Sfera Business · Ediția 3 · Ziua 3', 'sfera-business-ziua-3')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/sfera-business/ziua-3.jpg">
+                  <source src="/portofoliu%20site/clienti/sfera-business/ziua-3.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Ediția 3 · Ziua 3</p>
+                <p class="video-tag">Sfera Business</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="sfera-business-ziua-4" onclick="openVideoModal('/portofoliu%20site/clienti/sfera-business/ziua-4.mp4', 'Sfera Business · Ediția 3 · Ziua 4', 'sfera-business-ziua-4')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/sfera-business/ziua-4.jpg">
+                  <source src="/portofoliu%20site/clienti/sfera-business/ziua-4.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Ediția 3 · Ziua 4</p>
+                <p class="video-tag">Sfera Business</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="sfera-business-ziua-5" onclick="openVideoModal('/portofoliu%20site/clienti/sfera-business/ziua-5.mp4', 'Sfera Business · Ediția 3 · Ziua 5', 'sfera-business-ziua-5')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/sfera-business/ziua-5.jpg">
+                  <source src="/portofoliu%20site/clienti/sfera-business/ziua-5.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Ediția 3 · Ziua 5</p>
+                <p class="video-tag">Sfera Business</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="sfera-business-recap-wolfpack" onclick="openVideoModal('/portofoliu%20site/clienti/sfera-business/recap-wolfpack.mp4', 'Sfera Business · Recap Wolfpack Digital × Sfera', 'sfera-business-recap-wolfpack')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/sfera-business/recap-wolfpack.jpg">
+                  <source src="/portofoliu%20site/clienti/sfera-business/recap-wolfpack.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Recap Wolfpack Digital × Sfera</p>
+                <p class="video-tag">Sfera Business</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="sfera-business-interviu-robert" onclick="openVideoModal('/portofoliu%20site/clienti/sfera-business/interviu-robert.mp4', 'Sfera Business · Interviu · Robert', 'sfera-business-interviu-robert')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/sfera-business/interviu-robert.jpg">
+                  <source src="/portofoliu%20site/clienti/sfera-business/interviu-robert.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Interviu · Robert</p>
+                <p class="video-tag">Sfera Business</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="sfera-business-interviu-valentin" onclick="openVideoModal('/portofoliu%20site/clienti/sfera-business/interviu-valentin.mp4', 'Sfera Business · Interviu · Valentin Trif', 'sfera-business-interviu-valentin')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/sfera-business/interviu-valentin.jpg">
+                  <source src="/portofoliu%20site/clienti/sfera-business/interviu-valentin.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Interviu · Valentin Trif</p>
+                <p class="video-tag">Sfera Business</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="sfera-business-interviu-wolfpack" onclick="openVideoModal('/portofoliu%20site/clienti/sfera-business/interviu-wolfpack.mp4', 'Sfera Business · Interviu · Wolfpack Digital', 'sfera-business-interviu-wolfpack')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/sfera-business/interviu-wolfpack.jpg">
+                  <source src="/portofoliu%20site/clienti/sfera-business/interviu-wolfpack.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Interviu · Wolfpack Digital</p>
+                <p class="video-tag">Sfera Business</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="client-detail" id="client-empretec" data-client="empretec" hidden aria-labelledby="client-empretec-title">
+          <button type="button" class="back-btn client-detail-back" onclick="closeClientFolder()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg> Toți clienții</button>
+          <div class="client-detail-head">
+            <span class="client-detail-logo"><span>E</span></span>
+            <div>
+              <p class="client-detail-cat">Evenimente &amp; Business</p>
+              <h2 class="client-detail-title" id="client-empretec-title">Empretec</h2>
+              <p class="client-detail-desc">Clipuri cu participanții, cu subtitrări și card final, livrate în 9:16, 4:5 și 16:9.</p>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Clipuri</h3>
+          <div class="video-grid">
+            <div class="video-card" data-cat="evenimente" data-clip="empretec-ferma-coada" onclick="openVideoModal('/portofoliu%20site/clienti/empretec/ferma-coada.mp4', 'Empretec · Ferma Coada', 'empretec-ferma-coada')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/empretec/ferma-coada.jpg">
+                  <source src="/portofoliu%20site/clienti/empretec/ferma-coada.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Ferma Coada</p>
+                <p class="video-tag">Empretec</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="empretec-melania" onclick="openVideoModal('/portofoliu%20site/clienti/empretec/melania.mp4', 'Empretec · Melania', 'empretec-melania')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/empretec/melania.jpg">
+                  <source src="/portofoliu%20site/clienti/empretec/melania.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Melania</p>
+                <p class="video-tag">Empretec</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="evenimente" data-clip="empretec-mix" onclick="openVideoModal('/portofoliu%20site/clienti/empretec/mix.mp4', 'Empretec · Participanții', 'empretec-mix')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/empretec/mix.jpg">
+                  <source src="/portofoliu%20site/clienti/empretec/mix.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Participanții</p>
+                <p class="video-tag">Empretec</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="client-detail" id="client-cupa-lazar-ioanid" data-client="cupa-lazar-ioanid" hidden aria-labelledby="client-cupa-lazar-ioanid-title">
+          <button type="button" class="back-btn client-detail-back" onclick="closeClientFolder()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg> Toți clienții</button>
+          <div class="client-detail-head">
+            <span class="client-detail-logo"><span>CL</span></span>
+            <div>
+              <p class="client-detail-cat">Evenimente &amp; Business</p>
+              <h2 class="client-detail-title" id="client-cupa-lazar-ioanid-title">Cupa LazarxIoanid</h2>
+              <p class="client-detail-desc">Aftermovie de la turneul de fotbal.</p>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Clipuri</h3>
+          <div class="video-grid">
+            <div class="video-card" data-cat="evenimente" data-clip="cupa-lazar-x-ioanid" onclick="openVideoModal('/portofoliu%20site/1.mp4', 'Cupa LazarxIoanid · Cupa LazarxIoanid', 'cupa-lazar-x-ioanid')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/cupa-lazar-ioanid.jpg">
+                  <source src="/portofoliu%20site/1.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Cupa LazarxIoanid</p>
+                <p class="video-tag">Cupa LazarxIoanid</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="client-detail" id="client-corks" data-client="corks" hidden aria-labelledby="client-corks-title">
+          <button type="button" class="back-btn client-detail-back" onclick="closeClientFolder()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg> Toți clienții</button>
+          <div class="client-detail-head">
+            <span class="client-detail-logo"><img src="/assets/clienti/corks.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>CC</span></span>
+            <div>
+              <p class="client-detail-cat">Restaurante &amp; Cafenele</p>
+              <h2 class="client-detail-title" id="client-corks-title">Corks Cozy Bar</h2>
+              <p class="client-detail-desc">Prezentarea barului, reels de la degustările de vin și serile tematice.</p>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Clipuri</h3>
+          <div class="video-grid">
+            <div class="video-card" data-cat="horeca" data-clip="restaurant-corks" onclick="openVideoModal('/portofoliu%20site/Corks.mp4', 'Corks Cozy Bar · Corks Cozy Bar', 'restaurant-corks')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/corks.jpg">
+                  <source src="/portofoliu%20site/Corks.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Corks Cozy Bar</p>
+                <p class="video-tag">Corks Cozy Bar</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="corks-degustare-seara" onclick="openVideoModal('/portofoliu%20site/clienti/corks/degustare-seara.mp4', 'Corks Cozy Bar · Degustare · Seara la Corks', 'corks-degustare-seara')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/corks/degustare-seara.jpg">
+                  <source src="/portofoliu%20site/clienti/corks/degustare-seara.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Degustare · Seara la Corks</p>
+                <p class="video-tag">Corks Cozy Bar</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="corks-degustare-loureiro" onclick="openVideoModal('/portofoliu%20site/clienti/corks/degustare-loureiro.mp4', 'Corks Cozy Bar · Degustare · Loureiro', 'corks-degustare-loureiro')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/corks/degustare-loureiro.jpg">
+                  <source src="/portofoliu%20site/clienti/corks/degustare-loureiro.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Degustare · Loureiro</p>
+                <p class="video-tag">Corks Cozy Bar</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="corks-degustare-grillo" onclick="openVideoModal('/portofoliu%20site/clienti/corks/degustare-grillo.mp4', 'Corks Cozy Bar · Degustare · Tre Venti Grillo', 'corks-degustare-grillo')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/corks/degustare-grillo.jpg">
+                  <source src="/portofoliu%20site/clienti/corks/degustare-grillo.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Degustare · Tre Venti Grillo</p>
+                <p class="video-tag">Corks Cozy Bar</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="corks-degustare-recap" onclick="openVideoModal('/portofoliu%20site/clienti/corks/degustare-recap.mp4', 'Corks Cozy Bar · Degustare · Recap în 15 secunde', 'corks-degustare-recap')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/corks/degustare-recap.jpg">
+                  <source src="/portofoliu%20site/clienti/corks/degustare-recap.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Degustare · Recap în 15 secunde</p>
+                <p class="video-tag">Corks Cozy Bar</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="corks-black-pearls" onclick="openVideoModal('/portofoliu%20site/clienti/corks/black-pearls.mp4', 'Corks Cozy Bar · Black Pearls &amp; Bubbles', 'corks-black-pearls')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/corks/black-pearls.jpg">
+                  <source src="/portofoliu%20site/clienti/corks/black-pearls.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Black Pearls &amp; Bubbles</p>
+                <p class="video-tag">Corks Cozy Bar</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="corks-seara-greceasca" onclick="openVideoModal('/portofoliu%20site/clienti/corks/seara-greceasca.mp4', 'Corks Cozy Bar · Seară grecească live', 'corks-seara-greceasca')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/corks/seara-greceasca.jpg">
+                  <source src="/portofoliu%20site/clienti/corks/seara-greceasca.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Seară grecească live</p>
+                <p class="video-tag">Corks Cozy Bar</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="client-detail" id="client-lee-coffee" data-client="lee-coffee" hidden aria-labelledby="client-lee-coffee-title">
+          <button type="button" class="back-btn client-detail-back" onclick="closeClientFolder()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg> Toți clienții</button>
+          <div class="client-detail-head">
+            <span class="client-detail-logo"><img src="/assets/clienti/lee-coffee.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>LC</span></span>
+            <div>
+              <p class="client-detail-cat">Restaurante &amp; Cafenele</p>
+              <h2 class="client-detail-title" id="client-lee-coffee-title">Lee Coffee</h2>
+              <p class="client-detail-desc">Cafeneaua, latte art și reels pentru Instagram.</p>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Clipuri</h3>
+          <div class="video-grid">
+            <div class="video-card" data-cat="horeca" data-clip="cafenea-lee-coffee" onclick="openVideoModal('/portofoliu%20site/Leecoffee%201.mp4', 'Lee Coffee · Cafeneaua', 'cafenea-lee-coffee')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/leecoffee-1.jpg">
+                  <source src="/portofoliu%20site/Leecoffee%201.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Cafeneaua</p>
+                <p class="video-tag">Lee Coffee</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="latte-art-lee-coffee" onclick="openVideoModal('/portofoliu%20site/Leecoffee%202.mp4', 'Lee Coffee · Latte Art', 'latte-art-lee-coffee')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/leecoffee-2.jpg">
+                  <source src="/portofoliu%20site/Leecoffee%202.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Latte Art</p>
+                <p class="video-tag">Lee Coffee</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="reel-lee-coffee" onclick="openVideoModal('/portofoliu%20site/Leecoffee%203.mp4', 'Lee Coffee · Reel', 'reel-lee-coffee')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/leecoffee-3.jpg">
+                  <source src="/portofoliu%20site/Leecoffee%203.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Reel</p>
+                <p class="video-tag">Lee Coffee</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="client-detail" id="client-la-paninoteca" data-client="la-paninoteca" hidden aria-labelledby="client-la-paninoteca-title">
+          <button type="button" class="back-btn client-detail-back" onclick="closeClientFolder()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg> Toți clienții</button>
+          <div class="client-detail-head">
+            <span class="client-detail-logo"><img src="/assets/clienti/la-paninoteca.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>LP</span></span>
+            <div>
+              <p class="client-detail-cat">Restaurante &amp; Cafenele</p>
+              <h2 class="client-detail-title" id="client-la-paninoteca-title">La Paninoteca</h2>
+              <p class="client-detail-desc">Reels cu sandwich-urile, cafeaua și clienții. Cifrele din primele 20 de zile sunt în studiul de caz.</p>
+              <a class="client-detail-link" href="/rezultate/" onclick="navigateTo('rezultate'); return false;">Vezi studiul de caz →</a>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Clipuri</h3>
+          <div class="video-grid">
+            <div class="video-card" data-cat="horeca" data-clip="paninoteca-provocarea-20-secunde" onclick="openVideoModal('/portofoliu%20site/paninoteca-provocarea-20-secunde.mp4', 'La Paninoteca · Provocarea de 20 de secunde', 'paninoteca-provocarea-20-secunde')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/paninoteca-provocarea-20-secunde.jpg">
+                  <source src="/portofoliu%20site/paninoteca-provocarea-20-secunde.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Provocarea de 20 de secunde</p>
+                <p class="video-tag">La Paninoteca</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="paninoteca-drumul-spre-paninoteca" onclick="openVideoModal('/portofoliu%20site/paninoteca-drumul-spre-paninoteca.mp4', 'La Paninoteca · Drumul spre La Paninoteca', 'paninoteca-drumul-spre-paninoteca')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/paninoteca-drumul-spre-paninoteca.jpg">
+                  <source src="/portofoliu%20site/paninoteca-drumul-spre-paninoteca.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Drumul spre La Paninoteca</p>
+                <p class="video-tag">La Paninoteca</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="paninoteca-elevii-gusta" onclick="openVideoModal('/portofoliu%20site/paninoteca-elevii-gusta.mp4', 'La Paninoteca · Elevii gustă panini-ul', 'paninoteca-elevii-gusta')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/paninoteca-elevii-gusta.jpg">
+                  <source src="/portofoliu%20site/paninoteca-elevii-gusta.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Elevii gustă panini-ul</p>
+                <p class="video-tag">La Paninoteca</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="paninoteca-parerea-clientilor" onclick="openVideoModal('/portofoliu%20site/paninoteca-parerea-clientilor.mp4', 'La Paninoteca · Părerea clienților', 'paninoteca-parerea-clientilor')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/paninoteca-parerea-clientilor.jpg">
+                  <source src="/portofoliu%20site/paninoteca-parerea-clientilor.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Părerea clienților</p>
+                <p class="video-tag">La Paninoteca</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="paninoteca-piadina-pregatita" onclick="openVideoModal('/portofoliu%20site/paninoteca-piadina-pregatita.mp4', 'La Paninoteca · Piadina pregătită pe loc', 'paninoteca-piadina-pregatita')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/paninoteca-piadina-pregatita.jpg">
+                  <source src="/portofoliu%20site/paninoteca-piadina-pregatita.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Piadina pregătită pe loc</p>
+                <p class="video-tag">La Paninoteca</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="paninoteca-piadina-caprese-scoala" onclick="openVideoModal('/portofoliu%20site/paninoteca-piadina-caprese-scoala.mp4', 'La Paninoteca · Piadina caprese pentru școală', 'paninoteca-piadina-caprese-scoala')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/paninoteca-piadina-caprese-scoala.jpg">
+                  <source src="/portofoliu%20site/paninoteca-piadina-caprese-scoala.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Piadina caprese pentru școală</p>
+                <p class="video-tag">La Paninoteca</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="paninoteca-cappuccino-latte-art" onclick="openVideoModal('/portofoliu%20site/paninoteca-cappuccino-latte-art.mp4', 'La Paninoteca · Cappuccino cu latte art', 'paninoteca-cappuccino-latte-art')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/paninoteca-cappuccino-latte-art.jpg">
+                  <source src="/portofoliu%20site/paninoteca-cappuccino-latte-art.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Cappuccino cu latte art</p>
+                <p class="video-tag">La Paninoteca</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="horeca" data-clip="paninoteca-vitrina" onclick="openVideoModal('/portofoliu%20site/paninoteca-vitrina.mp4', 'La Paninoteca · Vitrina', 'paninoteca-vitrina')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/paninoteca-vitrina.jpg">
+                  <source src="/portofoliu%20site/paninoteca-vitrina.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Vitrina</p>
+                <p class="video-tag">La Paninoteca</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="client-detail" id="client-herta-bio-apicole" data-client="herta-bio-apicole" hidden aria-labelledby="client-herta-bio-apicole-title">
+          <button type="button" class="back-btn client-detail-back" onclick="closeClientFolder()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg> Toți clienții</button>
+          <div class="client-detail-head">
+            <span class="client-detail-logo"><img src="/assets/clienti/herta-bioapicole.svg" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>HB</span></span>
+            <div>
+              <p class="client-detail-cat">Produse &amp; Branduri</p>
+              <h2 class="client-detail-title" id="client-herta-bio-apicole-title">Herța Bio Apicole</h2>
+              <p class="client-detail-desc">Serie de clipuri despre miere și carusele pentru Facebook și Instagram, programate lunar.</p>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Clipuri</h3>
+          <div class="video-grid">
+            <div class="video-card" data-cat="produse" data-clip="herta-bio-apicole-miere-falsa" onclick="openVideoModal('/portofoliu%20site/clienti/herta-bio-apicole/miere-falsa.mp4', 'Herța Bio Apicole · Cum descoperi mierea falsă', 'herta-bio-apicole-miere-falsa')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/herta-bio-apicole/miere-falsa.jpg">
+                  <source src="/portofoliu%20site/clienti/herta-bio-apicole/miere-falsa.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Cum descoperi mierea falsă</p>
+                <p class="video-tag">Herța Bio Apicole</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="produse" data-clip="herta-bio-apicole-cristalizarea" onclick="openVideoModal('/portofoliu%20site/clienti/herta-bio-apicole/cristalizarea.mp4', 'Herța Bio Apicole · Cristalizarea mierii', 'herta-bio-apicole-cristalizarea')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/herta-bio-apicole/cristalizarea.jpg">
+                  <source src="/portofoliu%20site/clienti/herta-bio-apicole/cristalizarea.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Cristalizarea mierii</p>
+                <p class="video-tag">Herța Bio Apicole</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="produse" data-clip="herta-bio-apicole-miere-de-tei" onclick="openVideoModal('/portofoliu%20site/clienti/herta-bio-apicole/miere-de-tei.mp4', 'Herța Bio Apicole · Mierea de tei', 'herta-bio-apicole-miere-de-tei')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/herta-bio-apicole/miere-de-tei.jpg">
+                  <source src="/portofoliu%20site/clienti/herta-bio-apicole/miere-de-tei.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Mierea de tei</p>
+                <p class="video-tag">Herța Bio Apicole</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="produse" data-clip="herta-bio-apicole-plasticul" onclick="openVideoModal('/portofoliu%20site/clienti/herta-bio-apicole/plasticul.mp4', 'Herța Bio Apicole · De ce nu folosim plasticul', 'herta-bio-apicole-plasticul')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/herta-bio-apicole/plasticul.jpg">
+                  <source src="/portofoliu%20site/clienti/herta-bio-apicole/plasticul.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">De ce nu folosim plasticul</p>
+                <p class="video-tag">Herța Bio Apicole</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="produse" data-clip="herta-bio-apicole-pastura" onclick="openVideoModal('/portofoliu%20site/clienti/herta-bio-apicole/pastura.mp4', 'Herța Bio Apicole · Știi ce-i păstura?', 'herta-bio-apicole-pastura')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/herta-bio-apicole/pastura.jpg">
+                  <source src="/portofoliu%20site/clienti/herta-bio-apicole/pastura.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Știi ce-i păstura?</p>
+                <p class="video-tag">Herța Bio Apicole</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="produse" data-clip="herta-bio-apicole-mierea-expira" onclick="openVideoModal('/portofoliu%20site/clienti/herta-bio-apicole/mierea-expira.mp4', 'Herța Bio Apicole · Mierea expiră?', 'herta-bio-apicole-mierea-expira')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/herta-bio-apicole/mierea-expira.jpg">
+                  <source src="/portofoliu%20site/clienti/herta-bio-apicole/mierea-expira.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Mierea expiră?</p>
+                <p class="video-tag">Herța Bio Apicole</p>
+              </div>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Carusele</h3>
+          <div class="carousel-grid">
+            <button type="button" class="carousel-card" data-slides="/assets/portofoliu/herta-bio-apicole/01-povestea-noastra-1.jpg|/assets/portofoliu/herta-bio-apicole/01-povestea-noastra-2.jpg|/assets/portofoliu/herta-bio-apicole/01-povestea-noastra-3.jpg|/assets/portofoliu/herta-bio-apicole/01-povestea-noastra-4.jpg|/assets/portofoliu/herta-bio-apicole/01-povestea-noastra-5.jpg" onclick="openCarousel(this)" aria-label="Deschide caruselul Povestea noastră">
+              <span class="carousel-card-img"><img src="/assets/portofoliu/herta-bio-apicole/01-povestea-noastra-1.jpg" alt="Herța Bio Apicole — carusel: Povestea noastră" loading="lazy" decoding="async"><span class="carousel-card-count">5 slide-uri</span></span>
+              <span class="carousel-card-title">Povestea noastră</span>
+            </button>
+            <button type="button" class="carousel-card" data-slides="/assets/portofoliu/herta-bio-apicole/03-premii-1.jpg|/assets/portofoliu/herta-bio-apicole/03-premii-2.jpg|/assets/portofoliu/herta-bio-apicole/03-premii-3.jpg|/assets/portofoliu/herta-bio-apicole/03-premii-4.jpg|/assets/portofoliu/herta-bio-apicole/03-premii-5.jpg|/assets/portofoliu/herta-bio-apicole/03-premii-6.jpg" onclick="openCarousel(this)" aria-label="Deschide caruselul Premii">
+              <span class="carousel-card-img"><img src="/assets/portofoliu/herta-bio-apicole/03-premii-1.jpg" alt="Herța Bio Apicole — carusel: Premii" loading="lazy" decoding="async"><span class="carousel-card-count">6 slide-uri</span></span>
+              <span class="carousel-card-title">Premii</span>
+            </button>
+            <button type="button" class="carousel-card" data-slides="/assets/portofoliu/herta-bio-apicole/05-miere-de-salcam-1.jpg|/assets/portofoliu/herta-bio-apicole/05-miere-de-salcam-2.jpg|/assets/portofoliu/herta-bio-apicole/05-miere-de-salcam-3.jpg|/assets/portofoliu/herta-bio-apicole/05-miere-de-salcam-4.jpg|/assets/portofoliu/herta-bio-apicole/05-miere-de-salcam-5.jpg|/assets/portofoliu/herta-bio-apicole/05-miere-de-salcam-6.jpg" onclick="openCarousel(this)" aria-label="Deschide caruselul Miere de salcâm">
+              <span class="carousel-card-img"><img src="/assets/portofoliu/herta-bio-apicole/05-miere-de-salcam-1.jpg" alt="Herța Bio Apicole — carusel: Miere de salcâm" loading="lazy" decoding="async"><span class="carousel-card-count">6 slide-uri</span></span>
+              <span class="carousel-card-title">Miere de salcâm</span>
+            </button>
+            <button type="button" class="carousel-card" data-slides="/assets/portofoliu/herta-bio-apicole/09-cristalizarea-1.jpg|/assets/portofoliu/herta-bio-apicole/09-cristalizarea-2.jpg|/assets/portofoliu/herta-bio-apicole/09-cristalizarea-3.jpg|/assets/portofoliu/herta-bio-apicole/09-cristalizarea-4.jpg|/assets/portofoliu/herta-bio-apicole/09-cristalizarea-5.jpg|/assets/portofoliu/herta-bio-apicole/09-cristalizarea-6.jpg" onclick="openCarousel(this)" aria-label="Deschide caruselul Cristalizarea">
+              <span class="carousel-card-img"><img src="/assets/portofoliu/herta-bio-apicole/09-cristalizarea-1.jpg" alt="Herța Bio Apicole — carusel: Cristalizarea" loading="lazy" decoding="async"><span class="carousel-card-count">6 slide-uri</span></span>
+              <span class="carousel-card-title">Cristalizarea</span>
+            </button>
+            <button type="button" class="carousel-card" data-slides="/assets/portofoliu/herta-bio-apicole/11-propolis-1.jpg|/assets/portofoliu/herta-bio-apicole/11-propolis-2.jpg|/assets/portofoliu/herta-bio-apicole/11-propolis-3.jpg|/assets/portofoliu/herta-bio-apicole/11-propolis-4.jpg|/assets/portofoliu/herta-bio-apicole/11-propolis-5.jpg" onclick="openCarousel(this)" aria-label="Deschide caruselul Propolis">
+              <span class="carousel-card-img"><img src="/assets/portofoliu/herta-bio-apicole/11-propolis-1.jpg" alt="Herța Bio Apicole — carusel: Propolis" loading="lazy" decoding="async"><span class="carousel-card-count">5 slide-uri</span></span>
+              <span class="carousel-card-title">Propolis</span>
+            </button>
+            <button type="button" class="carousel-card" data-slides="/assets/portofoliu/herta-bio-apicole/14-ce-borcan-alegi-1.jpg|/assets/portofoliu/herta-bio-apicole/14-ce-borcan-alegi-2.jpg|/assets/portofoliu/herta-bio-apicole/14-ce-borcan-alegi-3.jpg|/assets/portofoliu/herta-bio-apicole/14-ce-borcan-alegi-4.jpg|/assets/portofoliu/herta-bio-apicole/14-ce-borcan-alegi-5.jpg|/assets/portofoliu/herta-bio-apicole/14-ce-borcan-alegi-6.jpg" onclick="openCarousel(this)" aria-label="Deschide caruselul Ce borcan alegi">
+              <span class="carousel-card-img"><img src="/assets/portofoliu/herta-bio-apicole/14-ce-borcan-alegi-1.jpg" alt="Herța Bio Apicole — carusel: Ce borcan alegi" loading="lazy" decoding="async"><span class="carousel-card-count">6 slide-uri</span></span>
+              <span class="carousel-card-title">Ce borcan alegi</span>
+            </button>
+          </div>
+        </section>
+        <section class="client-detail" id="client-la-rosa" data-client="la-rosa" hidden aria-labelledby="client-la-rosa-title">
+          <button type="button" class="back-btn client-detail-back" onclick="closeClientFolder()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg> Toți clienții</button>
+          <div class="client-detail-head">
+            <span class="client-detail-logo"><img src="/assets/clienti/la-rosa.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>LR</span></span>
+            <div>
+              <p class="client-detail-cat">Produse &amp; Branduri</p>
+              <h2 class="client-detail-title" id="client-la-rosa-title">La Rosa Natural Concept</h2>
+              <p class="client-detail-desc">Reels cu săpunurile și cremele naturale, plus carusele pentru Facebook și Instagram.</p>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Clipuri</h3>
+          <div class="video-grid">
+            <div class="video-card" data-cat="produse" data-clip="la-rosa-reel-02" onclick="openVideoModal('/portofoliu%20site/clienti/la-rosa/reel-02.mp4', 'La Rosa Natural Concept · Reel 1', 'la-rosa-reel-02')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/la-rosa/reel-02.jpg">
+                  <source src="/portofoliu%20site/clienti/la-rosa/reel-02.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Reel 1</p>
+                <p class="video-tag">La Rosa Natural Concept</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="produse" data-clip="la-rosa-reel-03" onclick="openVideoModal('/portofoliu%20site/clienti/la-rosa/reel-03.mp4', 'La Rosa Natural Concept · Reel 2', 'la-rosa-reel-03')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/la-rosa/reel-03.jpg">
+                  <source src="/portofoliu%20site/clienti/la-rosa/reel-03.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Reel 2</p>
+                <p class="video-tag">La Rosa Natural Concept</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="produse" data-clip="la-rosa-reel-05" onclick="openVideoModal('/portofoliu%20site/clienti/la-rosa/reel-05.mp4', 'La Rosa Natural Concept · Reel 3', 'la-rosa-reel-05')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/la-rosa/reel-05.jpg">
+                  <source src="/portofoliu%20site/clienti/la-rosa/reel-05.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Reel 3</p>
+                <p class="video-tag">La Rosa Natural Concept</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="produse" data-clip="la-rosa-reel-07" onclick="openVideoModal('/portofoliu%20site/clienti/la-rosa/reel-07.mp4', 'La Rosa Natural Concept · Reel 4', 'la-rosa-reel-07')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/la-rosa/reel-07.jpg">
+                  <source src="/portofoliu%20site/clienti/la-rosa/reel-07.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Reel 4</p>
+                <p class="video-tag">La Rosa Natural Concept</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="produse" data-clip="la-rosa-reel-10" onclick="openVideoModal('/portofoliu%20site/clienti/la-rosa/reel-10.mp4', 'La Rosa Natural Concept · Reel 5', 'la-rosa-reel-10')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/la-rosa/reel-10.jpg">
+                  <source src="/portofoliu%20site/clienti/la-rosa/reel-10.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Reel 5</p>
+                <p class="video-tag">La Rosa Natural Concept</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="produse" data-clip="la-rosa-reel-12" onclick="openVideoModal('/portofoliu%20site/clienti/la-rosa/reel-12.mp4', 'La Rosa Natural Concept · Reel 6', 'la-rosa-reel-12')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clienti/la-rosa/reel-12.jpg">
+                  <source src="/portofoliu%20site/clienti/la-rosa/reel-12.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Reel 6</p>
+                <p class="video-tag">La Rosa Natural Concept</p>
+              </div>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Carusele</h3>
+          <div class="carousel-grid">
+            <button type="button" class="carousel-card" data-slides="/assets/portofoliu/la-rosa/01-povestea-noastra-1.jpg|/assets/portofoliu/la-rosa/01-povestea-noastra-2.jpg|/assets/portofoliu/la-rosa/01-povestea-noastra-3.jpg|/assets/portofoliu/la-rosa/01-povestea-noastra-4.jpg|/assets/portofoliu/la-rosa/01-povestea-noastra-5.jpg" onclick="openCarousel(this)" aria-label="Deschide caruselul Povestea noastră">
+              <span class="carousel-card-img"><img src="/assets/portofoliu/la-rosa/01-povestea-noastra-1.jpg" alt="La Rosa Natural Concept — carusel: Povestea noastră" loading="lazy" decoding="async"><span class="carousel-card-count">5 slide-uri</span></span>
+              <span class="carousel-card-title">Povestea noastră</span>
+            </button>
+            <button type="button" class="carousel-card" data-slides="/assets/portofoliu/la-rosa/03-rosa-derm-1.jpg|/assets/portofoliu/la-rosa/03-rosa-derm-2.jpg|/assets/portofoliu/la-rosa/03-rosa-derm-3.jpg|/assets/portofoliu/la-rosa/03-rosa-derm-4.jpg|/assets/portofoliu/la-rosa/03-rosa-derm-5.jpg" onclick="openCarousel(this)" aria-label="Deschide caruselul Rosa Derm">
+              <span class="carousel-card-img"><img src="/assets/portofoliu/la-rosa/03-rosa-derm-1.jpg" alt="La Rosa Natural Concept — carusel: Rosa Derm" loading="lazy" decoding="async"><span class="carousel-card-count">5 slide-uri</span></span>
+              <span class="carousel-card-title">Rosa Derm</span>
+            </button>
+            <button type="button" class="carousel-card" data-slides="/assets/portofoliu/la-rosa/06-lavanda-si-rozmarin-1.jpg|/assets/portofoliu/la-rosa/06-lavanda-si-rozmarin-2.jpg|/assets/portofoliu/la-rosa/06-lavanda-si-rozmarin-3.jpg|/assets/portofoliu/la-rosa/06-lavanda-si-rozmarin-4.jpg|/assets/portofoliu/la-rosa/06-lavanda-si-rozmarin-5.jpg" onclick="openCarousel(this)" aria-label="Deschide caruselul Lavandă și rozmarin">
+              <span class="carousel-card-img"><img src="/assets/portofoliu/la-rosa/06-lavanda-si-rozmarin-1.jpg" alt="La Rosa Natural Concept — carusel: Lavandă și rozmarin" loading="lazy" decoding="async"><span class="carousel-card-count">5 slide-uri</span></span>
+              <span class="carousel-card-title">Lavandă și rozmarin</span>
+            </button>
+            <button type="button" class="carousel-card" data-slides="/assets/portofoliu/la-rosa/08-sapun-cu-citrice-1.jpg|/assets/portofoliu/la-rosa/08-sapun-cu-citrice-2.jpg|/assets/portofoliu/la-rosa/08-sapun-cu-citrice-3.jpg|/assets/portofoliu/la-rosa/08-sapun-cu-citrice-4.jpg|/assets/portofoliu/la-rosa/08-sapun-cu-citrice-5.jpg" onclick="openCarousel(this)" aria-label="Deschide caruselul Săpun cu citrice">
+              <span class="carousel-card-img"><img src="/assets/portofoliu/la-rosa/08-sapun-cu-citrice-1.jpg" alt="La Rosa Natural Concept — carusel: Săpun cu citrice" loading="lazy" decoding="async"><span class="carousel-card-count">5 slide-uri</span></span>
+              <span class="carousel-card-title">Săpun cu citrice</span>
+            </button>
+            <button type="button" class="carousel-card" data-slides="/assets/portofoliu/la-rosa/10-set-3-sapunuri-1.jpg|/assets/portofoliu/la-rosa/10-set-3-sapunuri-2.jpg|/assets/portofoliu/la-rosa/10-set-3-sapunuri-3.jpg|/assets/portofoliu/la-rosa/10-set-3-sapunuri-4.jpg|/assets/portofoliu/la-rosa/10-set-3-sapunuri-5.jpg" onclick="openCarousel(this)" aria-label="Deschide caruselul Set 3 săpunuri">
+              <span class="carousel-card-img"><img src="/assets/portofoliu/la-rosa/10-set-3-sapunuri-1.jpg" alt="La Rosa Natural Concept — carusel: Set 3 săpunuri" loading="lazy" decoding="async"><span class="carousel-card-count">5 slide-uri</span></span>
+              <span class="carousel-card-title">Set 3 săpunuri</span>
+            </button>
+            <button type="button" class="carousel-card" data-slides="/assets/portofoliu/la-rosa/14-saponificare-la-rece-1.jpg|/assets/portofoliu/la-rosa/14-saponificare-la-rece-2.jpg|/assets/portofoliu/la-rosa/14-saponificare-la-rece-3.jpg|/assets/portofoliu/la-rosa/14-saponificare-la-rece-4.jpg|/assets/portofoliu/la-rosa/14-saponificare-la-rece-5.jpg|/assets/portofoliu/la-rosa/14-saponificare-la-rece-6.jpg" onclick="openCarousel(this)" aria-label="Deschide caruselul Saponificare la rece">
+              <span class="carousel-card-img"><img src="/assets/portofoliu/la-rosa/14-saponificare-la-rece-1.jpg" alt="La Rosa Natural Concept — carusel: Saponificare la rece" loading="lazy" decoding="async"><span class="carousel-card-count">6 slide-uri</span></span>
+              <span class="carousel-card-title">Saponificare la rece</span>
+            </button>
+          </div>
+        </section>
+        <section class="client-detail" id="client-renovision" data-client="renovision" hidden aria-labelledby="client-renovision-title">
+          <button type="button" class="back-btn client-detail-back" onclick="closeClientFolder()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg> Toți clienții</button>
+          <div class="client-detail-head">
+            <span class="client-detail-logo"><img src="/assets/clienti/renovision.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>RD</span></span>
+            <div>
+              <p class="client-detail-cat">Imobiliare &amp; Amenajări</p>
+              <h2 class="client-detail-title" id="client-renovision-title">Renovision Design</h2>
+              <p class="client-detail-desc">Prezentarea unui apartament renovat.</p>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Clipuri</h3>
+          <div class="video-grid">
+            <div class="video-card" data-cat="imobiliare" data-clip="apartament-renovision-design" onclick="openVideoModal('/portofoliu%20site/video%20renovari.mp4.mov', 'Renovision Design · Apartament renovat', 'apartament-renovision-design')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/renovari.jpg">
+                  <source src="/portofoliu%20site/video%20renovari.mp4.mov" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Apartament renovat</p>
+                <p class="video-tag">Renovision Design</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="client-detail" id="client-imobiliare" data-client="imobiliare" hidden aria-labelledby="client-imobiliare-title">
+          <button type="button" class="back-btn client-detail-back" onclick="closeClientFolder()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg> Toți clienții</button>
+          <div class="client-detail-head">
+            <span class="client-detail-logo"><span>PI</span></span>
+            <div>
+              <p class="client-detail-cat">Imobiliare &amp; Amenajări</p>
+              <h2 class="client-detail-title" id="client-imobiliare-title">Proiecte imobiliare</h2>
+              <p class="client-detail-desc">Prezentări și teasere pentru proprietăți.</p>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Clipuri</h3>
+          <div class="video-grid">
+            <div class="video-card" data-cat="imobiliare" data-clip="real-estate" onclick="openVideoModal('/portofoliu%20site/real-estate.mp4', 'Proiecte imobiliare · Real estate', 'real-estate')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/real-estate.jpg">
+                  <source src="/portofoliu%20site/real-estate.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Real estate</p>
+                <p class="video-tag">Proiecte imobiliare</p>
+              </div>
+            </div>
+            <div class="video-card" data-cat="imobiliare" data-clip="teaser-imobil" onclick="openVideoModal('/portofoliu%20site/teaser-imobil.mp4', 'Proiecte imobiliare · Teaser imobil', 'teaser-imobil')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/teaser-imobil.jpg">
+                  <source src="/portofoliu%20site/teaser-imobil.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Teaser imobil</p>
+                <p class="video-tag">Proiecte imobiliare</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="client-detail" id="client-alte-proiecte" data-client="alte-proiecte" hidden aria-labelledby="client-alte-proiecte-title">
+          <button type="button" class="back-btn client-detail-back" onclick="closeClientFolder()"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg> Toți clienții</button>
+          <div class="client-detail-head">
+            <span class="client-detail-logo"><span>AP</span></span>
+            <div>
+              <p class="client-detail-cat">Reels &amp; Social Media</p>
+              <h2 class="client-detail-title" id="client-alte-proiecte-title">Alte proiecte</h2>
+              <p class="client-detail-desc">Reels dinamice pentru social media.</p>
+            </div>
+          </div>
+          <h3 class="client-detail-sub">Clipuri</h3>
+          <div class="video-grid">
+            <div class="video-card" data-cat="social" data-clip="dynamic-reel" onclick="openVideoModal('/portofoliu%20site/3.mp4', 'Alte proiecte · Dynamic Reel', 'dynamic-reel')">
+              <div class="video-wrap">
+                <video preload="none" playsinline poster="/assets/postere/clip-3.jpg">
+                  <source src="/portofoliu%20site/3.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">Dynamic Reel</p>
+                <p class="video-tag">Alte proiecte</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- PORTOFOLIU:END -->
 
 
     </div>
@@ -684,8 +1450,8 @@
 
 </div>
 
-<script src="/assets/app.js?v=e831e221" defer></script>
-<script src="/assets/rezultate.js?v=e831e221" defer></script>
+<script src="/assets/app.js?v=5004bcef" defer></script>
+<script src="/assets/rezultate.js?v=5004bcef" defer></script>
 
 <!-- MODAL VIDEO – în afara page-wrapper, nu e afectat de blur -->
 <div class="video-modal-overlay" id="videoModalOverlay">
@@ -713,6 +1479,9 @@
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
     <img id="imgModalPic" class="img-modal-pic" src="" alt="">
+    <button type="button" class="img-modal-nav prev" onclick="event.stopPropagation(); carouselStep(-1)" aria-label="Slide-ul anterior"><svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg></button>
+    <button type="button" class="img-modal-nav next" onclick="event.stopPropagation(); carouselStep(1)" aria-label="Slide-ul următor"><svg viewBox="0 0 16 16"><polyline points="6,3 11,8 6,13"/></svg></button>
+    <p class="img-modal-count" id="imgModalCount"></p>
   </div>
 </div>
 

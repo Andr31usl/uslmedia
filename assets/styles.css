@@ -229,6 +229,25 @@
   --gradient-hover: linear-gradient(135deg, #3B82F6 0%, #2563EB 60%, #1A3FBF 100%);
   --gradient-glow: 0 8px 28px rgba(37,99,235,0.40);
 }
+/* Pe ecrane late coloana se lărgește, ca să rămână mai puțin gol în lateral
+   (clientul a cerut un site care să pară „mai plin”). Sub 1280px nu se
+   schimbă nimic; formularul (--lat-ingust) rămâne îngust oricum. */
+@media (min-width: 1280px) {
+  :root {
+    --lat-lat: 1240px;
+    --lat-mediu: 1180px;
+    --lat-strans: 1120px;
+    --lat-text: 900px;
+  }
+}
+@media (min-width: 1600px) {
+  :root {
+    --lat-lat: 1380px;
+    --lat-mediu: 1320px;
+    --lat-strans: 1260px;
+    --lat-text: 960px;
+  }
+}
 
 /* ===== DRACULA GRADIENT SYSTEM ===== */
 .grad-text {
@@ -4515,3 +4534,299 @@ html.js [data-reveal].in-view {
   .home-rez-stat:hover { transform: none; }
   .home-rez-label::before { animation: none; }
 }
+
+
+/* ===== PORTOFOLIU — FOLDERE PE CLIENȚI =====
+   Grila arată câte un folder pe client: spatele cu „urechea” de folder,
+   primele trei postere ieșind ca niște foi și fața cu logo + nume. La click
+   grila se ascunde (.client-open pe pagină) și apare .client-detail. */
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.25rem 1.5rem;
+  padding-top: 1rem;
+}
+#page-portofoliu.client-open .client-grid,
+#page-portofoliu.client-open .porto-filters,
+#page-portofoliu.client-open .porto-empty,
+#page-portofoliu.client-open .porto-header { display: none !important; }
+
+.client-folder {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4.4;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.client-folder[hidden] { display: none; }
+.client-folder:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 6px; border-radius: 18px; }
+
+/* Spatele folderului, cu urechea în stânga sus */
+.client-folder-back {
+  position: absolute;
+  inset: 9% 0 0 0;
+  background: linear-gradient(160deg, #13235a 0%, #0b1433 100%);
+  border: 1px solid var(--border-blue);
+  border-radius: 6px 16px 16px 16px;
+}
+.client-folder-back::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  bottom: 100%;
+  width: 42%;
+  height: 11.5%;
+  min-height: 14px;
+  background: #13235a;
+  border: 1px solid var(--border-blue);
+  border-bottom: 0;
+  border-radius: 12px 14px 0 0;
+}
+
+/* Foile (posterele) care ies din folder */
+.client-folder-sheets {
+  position: absolute;
+  inset: 4% 8% 30% 8%;
+  pointer-events: none;
+}
+.client-folder-sheet {
+  position: absolute;
+  top: 0;
+  width: 38%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.9);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+  background: #000;
+  transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
+}
+.client-folder-sheet.s1 { left: 31%; z-index: 3; transform: translateY(6%); }
+.client-folder-sheet.s2 { left: 6%;  z-index: 2; transform: translateY(14%) rotate(-9deg); }
+.client-folder-sheet.s3 { left: 56%; z-index: 1; transform: translateY(14%) rotate(9deg); }
+.client-folder:hover .client-folder-sheet.s1,
+.client-folder:focus-visible .client-folder-sheet.s1 { transform: translateY(-6%); }
+.client-folder:hover .client-folder-sheet.s2,
+.client-folder:focus-visible .client-folder-sheet.s2 { transform: translate(-8%, 2%) rotate(-14deg); }
+.client-folder:hover .client-folder-sheet.s3,
+.client-folder:focus-visible .client-folder-sheet.s3 { transform: translate(8%, 2%) rotate(14deg); }
+
+/* Fața folderului */
+.client-folder-front {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 46%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0 1rem;
+  background: linear-gradient(135deg, rgba(37,99,235,0.92) 0%, rgba(26,63,191,0.95) 55%, rgba(0,0,153,0.97) 100%);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 14px 14px 16px 16px;
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.35);
+  transform-origin: bottom center;
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s;
+}
+.client-folder:hover .client-folder-front,
+.client-folder:focus-visible .client-folder-front {
+  transform: perspective(700px) rotateX(-12deg);
+  box-shadow: 0 -4px 40px rgba(37,99,235,0.45);
+}
+
+/* Logourile clienților sunt albe pe transparent, deci stau pe un cerc închis */
+.client-folder-logo, .client-detail-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #070d24;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+}
+.client-folder-logo img, .client-detail-logo img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}
+.client-folder-logo span, .client-detail-logo span {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+.client-folder-logo [hidden], .client-detail-logo [hidden] { display: none; }
+.client-folder-text { display: flex; flex-direction: column; min-width: 0; }
+.client-folder-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: #fff;
+}
+.client-folder-meta {
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.72);
+}
+
+/* Conținutul folderului deschis */
+.client-detail[hidden] { display: none; }
+.client-detail { animation: clientIn 0.4s cubic-bezier(0.22,1,0.36,1); }
+@keyframes clientIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.page .client-detail-back { display: inline-flex; margin-bottom: 1.75rem; }
+.client-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.client-detail-logo { width: 92px; height: 92px; }
+.client-detail-logo span { font-size: 1.6rem; }
+.client-detail-cat {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+.client-detail-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.client-detail-desc {
+  color: var(--muted);
+  font-weight: 300;
+  font-size: 0.95rem;
+  max-width: 60ch;
+}
+.client-detail-link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+  text-decoration: none;
+  border-bottom: 1px solid var(--blue-bright);
+}
+.client-detail-sub {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+.client-detail .carousel-grid + *,
+.client-detail .video-grid + .client-detail-sub { margin-top: 3rem; }
+
+.carousel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+.carousel-card {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.03);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: zoom-in;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.carousel-card:hover { border-color: var(--border-blue); transform: translateY(-4px); }
+.carousel-card-img { position: relative; display: block; aspect-ratio: 4 / 5; background: #000; }
+.carousel-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carousel-card-count {
+  position: absolute;
+  top: 10px; right: 10px;
+  padding: 0.25rem 0.6rem;
+  border-radius: 100px;
+  background: rgba(4,5,14,0.75);
+  font-size: 0.68rem;
+  color: #fff;
+}
+.carousel-card-title {
+  display: block;
+  padding: 0.75rem 1rem 0.9rem;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--white);
+}
+
+/* Săgețile și numărătoarea din lightbox apar doar pentru carusele */
+.img-modal-nav, .img-modal-count { display: none; }
+.is-carousel .img-modal-nav {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(4,5,14,0.6);
+  color: #fff;
+  cursor: pointer;
+  z-index: 2;
+}
+.is-carousel .img-modal-nav svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.is-carousel .img-modal-nav.prev { left: 3vw; }
+.is-carousel .img-modal-nav.next { right: 3vw; }
+.is-carousel .img-modal-count {
+  display: block;
+  position: absolute;
+  bottom: 3vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.8);
+}
+
+@media (max-width: 1024px) {
+  .client-grid { grid-template-columns: repeat(3, 1fr); }
+  .carousel-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .client-grid { grid-template-columns: repeat(2, 1fr); gap: 1.75rem 0.9rem; }
+  .carousel-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .client-folder-front { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.4rem; padding: 0.4rem 0.75rem; height: 56%; }
+  .client-folder-logo { width: 36px; height: 36px; }
+  .client-folder-logo span { font-size: 0.8rem; }
+  .client-folder-name { font-size: 0.85rem; }
+  .client-folder-meta { font-size: 0.6rem; }
+  .client-detail-head { gap: 1rem; align-items: flex-start; }
+  .client-detail-logo { width: 64px; height: 64px; }
+  .is-carousel .img-modal-nav { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .client-folder-sheet, .client-folder-front, .client-detail { transition: none; animation: none; }
+}
+/* Cu folderul deschis, „Toți clienții” ține locul butonului „Înapoi”. */
+#page-portofoliu.client-open .porto-wrap > .back-btn { display: none !important; }
