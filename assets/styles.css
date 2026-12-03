@@ -3813,7 +3813,7 @@ html.js [data-reveal].in-view {
   /* Fără plutire, puls sau glow care respiră. */
   .hero-dot, .orb, .hf-glow, .sf, .sf-dot,
   .eyebrow-dot, .clients-label::before, .testimoniale-label::before,
-  .video-play-btn::before, .pkg.custom::after, .pkg-btn-custom {
+  .video-play-btn::before, .video-play-btn::after, .pkg.custom::after, .pkg-btn-custom {
     animation: none !important;
   }
   /* Banda de clienți rămâne în mișcare, doar mai lent: multe telefoane au
