@@ -928,13 +928,14 @@ a.footer-cta {
 }
 
 .despre-photo {
+  /* rotund, ca poza de profil de pe Instagram */
   width: 100%;
-  border-radius: 22px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
   display: block;
   object-fit: cover;
-  object-position: top center;
-  max-height: 380px;
-  border: 1px solid var(--border);
+  object-position: center top;
+  border: 2px solid var(--accent);
 }
 
 .despre-text-col p {
@@ -981,9 +982,9 @@ a.footer-cta {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
-  .despre-photo {
-    max-height: 280px;
-    width: 100%;
+  .despre-photo-wrap {
+    width: 220px;
+    margin: 0 auto;
   }
   .despre-aside-inline {
     grid-template-columns: 1fr;
@@ -1101,7 +1102,9 @@ a.footer-cta {
 /* --- Despre: hero badge pe poză, lead paragraph --- */
 .despre-photo-badge {
   position: absolute;
-  left: 1rem; bottom: 1rem;
+  left: 50%; bottom: -0.6rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
   display: flex; align-items: center; gap: 0.5rem;
   background: rgba(4,5,10,0.72);
   backdrop-filter: blur(10px);
