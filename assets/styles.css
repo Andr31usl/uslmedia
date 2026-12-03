@@ -466,16 +466,9 @@ select,
 textarea {
   cursor: pointer !important;
 }
-/* NOISE OVERLAY */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 9990;
-  opacity: 0.4;
-}
+/* NOISE OVERLAY — scos. Era un strat fix pe tot ecranul, deasupra a tot
+   (z-index 9990), cu feTurbulence SVG la opacitate efectivă ~1% (0.03×0.4):
+   invizibil, dar compus peste fiecare cadru de scroll. */
 
 /* GRID PATTERN (dezactivat) */
 body::before {
@@ -2646,17 +2639,10 @@ html {
   scroll-padding-top: 100px;
 }
 
-.serv-card,
-.value-card,
-.video-card,
-.pkg,
-.aside-card,
-.btn-primary,
-.btn-ghost,
-.nav-links a,
-.nav-cta {
-  will-change: transform, opacity;
-}
+/* Aici era will-change: transform, opacity pe toate cardurile și butoanele
+   (~110 elemente, cu cele 69 de .video-card): fiecare devenea strat separat
+   pe GPU, permanent, și creștea costul fiecărui cadru. Hover-urile cu
+   transform merg la fel de fluid și fără el. */
 
 .page::-webkit-scrollbar-thumb:hover {
   background: rgba(59,114,245,0.75);
@@ -4066,8 +4052,8 @@ html.js [data-reveal].in-view {
   /* blur(140px) pe o pată de 600px e cel mai scump lucru de pe ecran.
      La dimensiunea telefonului, o pată mai mică și mai puțin difuză
      arată aproape la fel și costă de câteva ori mai puțin. */
-  .orb-1 { width: 320px; height: 320px; filter: blur(70px); top: -120px; right: -90px; }
-  .orb-2 { width: 240px; height: 240px; filter: blur(60px); bottom: -80px; left: -70px; }
+  .orb-1 { width: 560px; height: 560px; top: -240px; right: -210px; }
+  .orb-2 { width: 440px; height: 440px; bottom: -190px; left: -180px; }
 
   /* Bara e lipită sus, deci blurul din spatele ei se recalculează cât
      timp se scrollează. Îl scădem și compensăm cu un fundal mai opac —
