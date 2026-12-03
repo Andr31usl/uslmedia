@@ -238,6 +238,23 @@
 
   // Browser back/forward buttons
   window.addEventListener('popstate', (e) => {
+    // Pe telefon folderul unui client are propria intrare în istoric:
+    // Back-ul telefonului îl închide (sau Forward îl redeschide), fără să
+    // schimbe secțiunea.
+    // La fel clipul deschis: Back închide întâi clipul, apoi folderul.
+    const histClient = (e.state && e.state.client) || '';
+    const histClip = (e.state && e.state.clip) || '';
+    let handled = false;
+    if (isMobileNav() && currentClipSlug && !histClip) {
+      closeVideoModal();
+      handled = true;
+    }
+    if (histClient !== currentClient && (histClient || (currentClient && isMobileNav()))) {
+      if (histClient) openClientFolder(histClient, true);
+      else closeClientFolder(false, true);
+      return;
+    }
+    if (handled || (isMobileNav() && histClient)) return;
     // Intrările din istoric puse de noi au state.page; cele venite dintr-o
     // navigare "hard" (link deschis direct) nu au, așa că citim din URL.
     const target = (e.state && e.state.page) || pageFromPath(window.location.pathname);
@@ -622,7 +639,20 @@
     detail.hidden = false;
     page.classList.add('client-open');
     currentClient = id;
-    if (!keepHash) setClientHash(id);
+    if (!keepHash) {
+      if (isMobileNav()) {
+        // Pe telefon folderul e ecran separat, deci primește o intrare
+        // proprie în istoric: Back-ul telefonului îl închide.
+        const st = window.history.state || {};
+        const url = window.location.pathname + window.location.search + '#client=' + encodeURIComponent(id);
+        try {
+          if (st.client) window.history.replaceState(Object.assign({}, st, { client: id }), '', url);
+          else window.history.pushState(Object.assign({}, st, { page: 'portofoliu', client: id }), '', url);
+        } catch (e) { setClientHash(id); }
+      } else {
+        setClientHash(id);
+      }
+    }
 
     if (isMobileNav()) {
       // Pe telefon folderul e ecran separat (fix, peste site): blocăm
@@ -638,16 +668,23 @@
     return true;
   }
 
-  function closeClientFolder(silent) {
+  function closeClientFolder(silent, fromHistory) {
     const page = document.getElementById('page-portofoliu');
     if (!page || !currentClient) return;
+    // Folderul are intrarea lui în istoric (pe telefon): îl închidem cu
+    // history.back(), ca Back-ul de după să nu-l redeschidă; popstate
+    // ajunge înapoi aici cu fromHistory.
+    if (!fromHistory && window.history.state && window.history.state.client) {
+      window.history.back();
+      return;
+    }
     const detail = document.getElementById('client-' + currentClient);
     const folder = page.querySelector('.client-folder[data-client="' + currentClient + '"]');
     if (detail) { stopMediaIn(detail); detail.hidden = true; }
     page.classList.remove('client-open');
     document.body.classList.remove('client-lock');
     currentClient = '';
-    setClientHash('');
+    if (!fromHistory) setClientHash('');
     if (!silent && folder) {
       folder.scrollIntoView({ block: 'center' });
       folder.focus({ preventScroll: true });
@@ -865,6 +902,18 @@
   // navigarea între secțiuni, nu pentru deschis/închis modalul.
   function setClipHash(slug) {
     const base = window.location.pathname + window.location.search;
+    // Pe telefon clipul primește intrare proprie în istoric, ca Back-ul
+    // telefonului să-l închidă (și să rămâi în folderul clientului).
+    if (isMobileNav()) {
+      const st = window.history.state || {};
+      try {
+        if (slug && !st.clip) {
+          window.history.pushState(Object.assign({}, st, { clip: slug }), '', base + '#clip=' + encodeURIComponent(slug));
+          return;
+        }
+        if (!slug && st.clip) { window.history.back(); return; }
+      } catch (e) {}
+    }
     try {
       window.history.replaceState(
         window.history.state,
