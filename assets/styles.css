@@ -2474,23 +2474,49 @@ a.pkg-btn, a.pkg-btn-custom { text-decoration: none; }
 .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
 /* MOBILE DRAWER */
+/* padding-top = înălțimea barei de sus pe telefon (~110px cu logoul mare) +
+   spațiu: înainte era 5rem și „Home” ieșea sub logo. Fundal negru plin
+   (fără backdrop-filter: e opac oricum, iar blur-ul pe tot ecranul costă). */
 .mobile-drawer {
   display: none;
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
   z-index: 999;
-  background: rgba(4,8,22,0.98);
-  backdrop-filter: blur(20px);
+  background: #000;
   flex-direction: column;
-  padding: 5rem 2rem 2rem;
+  padding: 8rem 2rem 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   opacity: 0;
+  transform: translateY(-14px);
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22,1,0.36,1);
 }
 .mobile-drawer.open {
   opacity: 1;
+  transform: none;
   pointer-events: all;
 }
+/* Intrare eșalonată: linkurile, apoi butoanele, urcă unul după altul. */
+.mobile-drawer-links a,
+.mobile-drawer-btns > *,
+.mobile-drawer-contact {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1), color 0.2s;
+}
+.mobile-drawer.open .mobile-drawer-links a,
+.mobile-drawer.open .mobile-drawer-btns > *,
+.mobile-drawer.open .mobile-drawer-contact { opacity: 1; transform: none; }
+.mobile-drawer.open .mobile-drawer-links a:nth-child(1) { transition-delay: 0.05s; }
+.mobile-drawer.open .mobile-drawer-links a:nth-child(2) { transition-delay: 0.09s; }
+.mobile-drawer.open .mobile-drawer-links a:nth-child(3) { transition-delay: 0.13s; }
+.mobile-drawer.open .mobile-drawer-links a:nth-child(4) { transition-delay: 0.17s; }
+.mobile-drawer.open .mobile-drawer-links a:nth-child(5) { transition-delay: 0.21s; }
+.mobile-drawer.open .mobile-drawer-links a:nth-child(6) { transition-delay: 0.25s; }
+.mobile-drawer.open .mobile-drawer-btns > *:nth-child(1) { transition-delay: 0.30s; }
+.mobile-drawer.open .mobile-drawer-btns > *:nth-child(2) { transition-delay: 0.34s; }
+.mobile-drawer.open .mobile-drawer-contact { transition-delay: 0.38s; }
 .mobile-drawer-links {
   display: flex;
   flex-direction: column;
@@ -2505,7 +2531,6 @@ a.pkg-btn, a.pkg-btn-custom { text-decoration: none; }
   text-decoration: none;
   padding: 0.6rem 0;
   border-bottom: 1px solid rgba(255,255,255,0.05);
-  transition: color 0.2s;
   letter-spacing: -0.02em;
 }
 .mobile-drawer-links a:hover,
