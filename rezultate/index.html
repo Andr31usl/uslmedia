@@ -197,12 +197,6 @@
          urmeaza sa intre animat, si o facem din primul cadru desenat, fara
          sa clipeasca. Fara JS pagina ramane vizibila ca pana acum. -->
     <script>document.documentElement.classList.add('js');</script>
-    <!-- Pe calculator refresh-ul te lasă pe pagina pe care erai (cerut de
-         Andrei). Pe telefon refresh = înapoi pe prima pagină, sus. Doar la reîncărcare: un link
-         direct (Google, distribuit) spre /pachete/ etc. se deschide în
-         continuare pe secțiunea lui. Rulează înainte de CSS, ca să nu se
-         vadă subpagina o clipă. -->
-    <script>(function(){try{var n=performance.getEntriesByType('navigation')[0];if(!n||n.type!=='reload')return;if(window.matchMedia('(min-width: 769px)').matches)return;if(location.pathname!=='/'){location.replace('/');return;}if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash||location.search)history.replaceState(null,'','/');var top=function(){window.scrollTo(0,0);};document.addEventListener('DOMContentLoaded',top);window.addEventListener('load',function(){top();setTimeout(top,50);});}catch(e){}})();</script>
     <link rel="stylesheet" href="/assets/styles.css?v=8219d08a">
     <script type="application/ld+json">
     {
