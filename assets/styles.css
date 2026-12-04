@@ -2882,10 +2882,23 @@ html {
   display: flex;
   width: 100%;
   overflow: hidden;
-  /* Capetele se sting în fundal, ca logourile să nu apară tăiate brusc. */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  position: relative;
 }
+/* Capetele se sting în fundal, ca logourile să nu apară tăiate brusc.
+   Înainte era mask-image pe container, dar Safari (iPhone) nu redesenează
+   conținutul animat de sub o mască: banda părea că stă pe loc. Acum sunt
+   două benzi negre în gradient puse deasupra, fără mască. */
+.clients-marquee::before,
+.clients-marquee::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 8%;
+  z-index: 1;
+  pointer-events: none;
+}
+.clients-marquee::before { left: 0;  background: linear-gradient(to right, var(--black), transparent); }
+.clients-marquee::after  { right: 0; background: linear-gradient(to left,  var(--black), transparent); }
 .clients-group {
   display: flex;
   align-items: center;

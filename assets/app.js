@@ -111,6 +111,38 @@
     try { sessionStorage.setItem('uslmedia_page', page); } catch (e) {}
   }
 
+  // Portofoliu și Pachete se deschid cu titlul („Portofoliu” / „Pachete”)
+  // lipit sub bara de sus: eticheta mică de deasupra iese din ecran și se
+  // văd direct filtrele + primele proiecte, respectiv primul pachet.
+  // Întoarce elementul la care aterizăm și spațiul lăsat deasupra lui.
+  function landingFor(page) {
+    const sel = page === 'portofoliu' ? '#page-portofoliu .porto-header .page-h1'
+              : page === 'preturi'    ? '#page-preturi .preturi-header .page-h1'
+              : null;
+    const el = sel && document.querySelector(sel);
+    return el ? { el: el, above: 6 } : null;
+  }
+
+  // Poziția din layout (offsetTop), nu din getBoundingClientRect: titlul are
+  // animație de intrare cu translateY, care ar muta ținta câțiva zeci de px.
+  function layoutTop(el, stopAt) {
+    let y = 0;
+    while (el && el !== stopAt) { y += el.offsetTop; el = el.offsetParent; }
+    return y;
+  }
+
+  // Desktop: pagina e propriul container de scroll; sărim direct (e încă
+  // acoperită de panoul de tranziție, deci nu se vede saltul).
+  function landDesktop(page) {
+    const land = landingFor(page);
+    const pageEl = document.getElementById('page-' + page);
+    if (!land || !pageEl) return;
+    const navBar = document.querySelector('nav');
+    const navH = navBar ? navBar.offsetHeight : 90;
+    const y = layoutTop(land.el, pageEl) - navH - land.above;
+    pageEl.scrollTop = Math.max(0, y);
+  }
+
   // Pe telefon nu mai comutăm pagini — facem scroll lin către secțiune
   function scrollToPageMobile(page) {
     const targetEl = document.getElementById('page-' + page);
@@ -118,9 +150,26 @@
     stopAllVideos();
     const navBar = document.querySelector('nav');
     const offset = navBar ? navBar.offsetHeight : 72;
-    const top = targetEl.getBoundingClientRect().top + window.pageYOffset - offset + 1;
-    window.scrollTo({ top: top, behavior: 'smooth' });
+    const land = landingFor(page);
+    const anchor = land ? land.el : targetEl;
+    const want = () => land
+      ? layoutTop(anchor, null) - offset - land.above
+      : anchor.getBoundingClientRect().top + window.pageYOffset - offset + 1;
+    window.scrollTo({ top: want(), behavior: 'smooth' });
     setActivePage(page);
+    // Imaginile lazy din secțiunile traversate se încarcă în timpul
+    // scroll-ului și împing ținta mai jos (~200px). La final corectăm.
+    if (land) {
+      let fixed = false;
+      const fix = () => {
+        if (fixed) return; fixed = true;
+        window.removeEventListener('scrollend', fix);
+        const t = want();
+        if (Math.abs(t - window.pageYOffset) > 8) window.scrollTo({ top: t, behavior: 'smooth' });
+      };
+      window.addEventListener('scrollend', fix);
+      setTimeout(fix, 1400);
+    }
   }
 
   // "Hai să colaborăm" și "Colaborare custom" nu fac parte din scroll-ul
@@ -174,6 +223,7 @@
       const porto = document.getElementById('page-portofoliu');
       if (porto) porto.scrollTop = 0;
       if (currentPage === 'portofoliu') {
+        if (!isMobileNav()) landDesktop(page);
         if (isMobileNav()) scrollToPageMobile(page);
         return;
       }
@@ -215,6 +265,7 @@
       document.getElementById('page-' + currentPage).classList.remove('active');
       document.getElementById('page-' + page).classList.add('active');
       document.getElementById('page-' + page).scrollTop = 0;
+      if (!isBack) landDesktop(page);
 
       setActivePage(page);
       syncNavScrolled();
