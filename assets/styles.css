@@ -5034,3 +5034,48 @@ html.js [data-reveal].in-view {
 .nl-tag, .rev-tag, .cert-issuer, .video-tag, .journey-when, .footer-heading {
   color: var(--white) !important;
 }
+
+/* ===== MAI LAT ȘI MAI UȘOR DE CITIT PE CALCULATOR (2026-12-04) =====
+   Andrei: „site-ul e restrâns, în stânga și în dreapta sunt spații goale” și
+   „e greu de citit”. Pe ecranele de calculator: coloana se lărgește, paddingul
+   lateral din interiorul ei scade (era 80px pe fiecare parte), textul crește
+   cu ~6–12% și cardurile sunt cu un ton mai deschise decât fundalul negru.
+   Telefonul (sub 1024px) rămâne neatins. */
+@media (min-width: 1024px) {
+  :root {
+    --lat-lat: 1240px;
+    --lat-mediu: 1200px;
+    --lat-strans: 1160px;
+    --lat-text: 960px;
+    --navy-card: #101219;
+  }
+  .home-hero, .home-stats, .despre-wrap, .servicii-wrap, .porto-wrap,
+  .preturi-wrap, .contact-wrap, .clients-strip, .testimoniale-section,
+  .rez-wrap, .home-rez {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+  /* .page e flex pe coloană, iar margin:auto făcea coloanele cât conținutul
+     lor (Servicii ieșea ~1120px oricât de mare era max-width). */
+  .despre-wrap, .servicii-wrap, .porto-wrap, .preturi-wrap, .rez-wrap {
+    width: 100%;
+  }
+}
+@media (min-width: 1280px) {
+  html { font-size: 17px; }
+  :root {
+    --lat-lat: 1400px;
+    --lat-mediu: 1360px;
+    --lat-strans: 1320px;
+    --lat-text: 1040px;
+  }
+}
+@media (min-width: 1600px) {
+  html { font-size: 18px; }
+  :root {
+    --lat-lat: 1600px;
+    --lat-mediu: 1540px;
+    --lat-strans: 1480px;
+    --lat-text: 1120px;
+  }
+}
