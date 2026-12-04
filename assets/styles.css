@@ -5012,3 +5012,24 @@ html.js [data-reveal].in-view {
   .home-rez-num { font-size: clamp(0.92rem, 4.1vw, 1.2rem); }
   .home-rez-btns .btn-link { padding: calc(0.9rem - 1.5px) 1.6rem; }
 }
+
+
+/* ===== ETICHETE MICI MAI VIZIBILE =====
+   Textul albastru regal (#2251E0) pe fond negru, la 0.7rem cu majuscule
+   rare, abia se citea („CERTIFICĂRI”, „COLABORARE”, „RECOMANDAT”...).
+   Rămânem în paleta albastru/negru/alb: textul devine alb, iar pastila
+   primește un albastru mai plin și un contur clar. Stă la final ca să bată
+   regulile mai vechi cu !important de mai sus. */
+.page-label,
+.b-default, .b-pop, .b-custom,
+.serv-tags span,
+.porto-filter[aria-pressed="true"] {
+  color: var(--white) !important;
+  background: rgba(34,81,224,0.30) !important;
+  border: 1px solid rgba(34,81,224,0.85) !important;
+}
+/* Etichete fără pastilă: doar text, deci alb. */
+.home-eyebrow, .clients-label, .testimoniale-label,
+.nl-tag, .rev-tag, .cert-issuer, .video-tag, .journey-when, .footer-heading {
+  color: var(--white) !important;
+}
