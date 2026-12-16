@@ -62,6 +62,58 @@ const REZULTATE = {
     clipuri: [720, 656, 863, 438, 7589, 1633, 1144, 1046],
     aprecieri: 497,
     urmaritori: 37
+  },
+
+  // ─── ALȚI CLIENȚI: doar postările făcute de USL MEDIA ───
+  // Din Buffer (La Rosa) și Meta Business Suite + YouTube Studio (Herța),
+  // citite pe 15–16 dec 2026. Fiecare bloc are un `id` = data-rez-client din HTML.
+  // Graficele: `serii` = una sau mai multe serii de bare. Cu mai multe serii,
+  // ultima e cea plină și restul sunt reperul „înainte”. Cu o singură serie,
+  // toate barele sunt pline, afară de `inainteDupa: true` (ultima bară plină).
+  clienti: {
+    laRosa: {
+      vizualizari: 24154,
+      postari: 38,
+      aprecieri: 573,
+      comentarii: 64,
+      lunar: {
+        titlu: 'Vizualizări pe lună',
+        unitate: 'vizualizări pe lună',
+        etichete: ['Înainte (mai – oct)', 'Cu USL MEDIA'],
+        inainteDupa: true,
+        serii: [{ nume: 'Vizualizări pe lună', valori: [4795, 18580] }]
+      },
+      medii: {
+        titlu: 'Vizualizări pe postare',
+        unitate: 'vizualizări pe postare',
+        etichete: ['Instagram', 'TikTok'],
+        serii: [
+          { nume: 'Înainte', valori: [324, 683] },
+          { nume: 'Cu USL MEDIA', valori: [796, 1008] }
+        ]
+      }
+    },
+    herta: {
+      vizualizari: 28721,
+      postari: 30,                    // 15 clipuri + 15 carusele
+      topClip: 6440,                  // „Cum poți descoperi mierea falsă?”
+      medieClip: 1710,
+      platforme: {
+        titlu: 'Vizualizări ale celor 15 clipuri',
+        unitate: 'vizualizări',
+        etichete: ['Facebook', 'YouTube', 'Instagram'],
+        serii: [{ nume: 'Vizualizări', valori: [14552, 7247, 3855] }]
+      },
+      comparatie: {
+        titlu: 'Vizualizări pe clip',
+        unitate: 'vizualizări pe clip',
+        etichete: ['YouTube', 'Facebook', 'Instagram'],
+        serii: [
+          { nume: 'Restul clipurilor de pe pagină', valori: [258, 425, 96] },
+          { nume: 'Clipurile USL MEDIA', valori: [483, 592, 148] }
+        ]
+      }
+    }
   }
 };
 
@@ -277,6 +329,124 @@ const REZULTATE = {
     }).observe(pg, { attributes: true, attributeFilter: ['class'] });
   }
 
+  // ─── GRAFICE PENTRU CEILALȚI CLIENȚI ───
+  // Același stil ca graficul Paninoteca; datele vin din REZULTATE.clienti.
+  // Ce bară e plină: vezi comentariul de la REZULTATE.clienti.
+  function clientChart(Chart, canvas, d) {
+    var n = d.serii.length;
+    var plin = function (si, i) { return n > 1 ? si === n - 1 : !d.inainteDupa || i === d.etichete.length - 1; };
+    return new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: d.etichete,
+        datasets: d.serii.map(function (s, si) {
+          return {
+            label: s.nume,
+            data: s.valori,
+            backgroundColor: function (c) { return plin(si, c.dataIndex) ? C_BAR : C_BAR_OLD; },
+            hoverBackgroundColor: C_BAR_HOVER,
+            borderRadius: { topLeft: 8, topRight: 8 },
+            borderSkipped: 'bottom',
+            maxBarThickness: 64,
+            categoryPercentage: n > 1 ? 0.72 : 0.6,
+            barPercentage: 0.9
+          };
+        })
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 26 } },
+        animation: reduceMotion ? false : {
+          duration: 900,
+          easing: 'easeOutQuart',
+          delay: function (c) { return c.type === 'data' && c.mode === 'default' ? (c.dataIndex * n + c.datasetIndex) * 150 + 250 : 0; }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            border: { color: C_GRID },
+            ticks: { color: C_MUTED, font: { family: '"DM Sans", sans-serif', size: 12 }, maxRotation: 0, autoSkip: false }
+          },
+          y: { display: false, beginAtZero: true }
+        },
+        plugins: {
+          legend: n > 1 ? {
+            position: 'bottom',
+            labels: {
+              color: C_MUTED, boxWidth: 12, boxHeight: 12, useBorderRadius: true, borderRadius: 3,
+              font: { family: '"DM Sans", sans-serif', size: 12 },
+              generateLabels: function (chart) {
+                return chart.data.datasets.map(function (ds, i) {
+                  var c = i === n - 1 ? C_BAR : C_BAR_OLD;
+                  return { text: ds.label, fillStyle: c, strokeStyle: c, lineWidth: 0, fontColor: C_MUTED, datasetIndex: i };
+                });
+              }
+            }
+          } : { display: false },
+          tooltip: {
+            backgroundColor: 'rgba(8,9,14,0.96)',
+            borderColor: 'rgba(37,99,235,0.45)',
+            borderWidth: 1,
+            titleColor: '#fff',
+            bodyColor: C_TEXT,
+            titleFont: { family: '"Syne", sans-serif', weight: '700', size: 13 },
+            bodyFont: { family: '"DM Sans", sans-serif', size: 13 },
+            padding: 12,
+            cornerRadius: 10,
+            displayColors: false,
+            callbacks: {
+              label: function (it) {
+                return (n > 1 ? it.dataset.label + ': ' : '') + fmt.format(it.raw) + ' ' + d.unitate;
+              }
+            }
+          }
+        }
+      },
+      plugins: [{
+        id: 'rezClientLabels',
+        afterDatasetsDraw: function (chart) {
+          var ctx = chart.ctx;
+          ctx.save();
+          ctx.font = '700 13px "DM Sans", sans-serif';
+          ctx.fillStyle = C_TEXT;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          chart.data.datasets.forEach(function (ds, si) {
+            chart.getDatasetMeta(si).data.forEach(function (bar, i) {
+              ctx.fillText(fmt.format(ds.data[i]), bar.x, bar.y - 6);
+            });
+          });
+          ctx.restore();
+        }
+      }]
+    });
+  }
+
+  function clientAria(canvas, d) {
+    canvas.setAttribute('aria-label', d.titlu + ': ' + d.etichete.map(function (e, i) {
+      return e + ' ' + d.serii.map(function (s) { return (d.serii.length > 1 ? s.nume + ' ' : '') + fmt.format(s.valori[i]); }).join(', ');
+    }).join('; ') + '.');
+  }
+
+  function initClient(block) {
+    var c = REZULTATE.clienti[block.dataset.rezClient];
+    if (!c) return;
+    var canvases = [].slice.call(block.querySelectorAll('canvas[data-rez-chart]'));
+    canvases.forEach(function (cv) { var d = c[cv.dataset.rezChart]; if (d) clientAria(cv, d); });
+    var nums = prepCounters(block);
+    whenShown(block.querySelector('.rez-kpis'), function () { countUp(nums); });
+    whenShown(block.querySelector('.rez-charts'), function () {
+      loadChartJs().then(function (Chart) {
+        canvases.forEach(function (cv) { var d = c[cv.dataset.rezChart]; if (d) clientChart(Chart, cv, d); });
+      }, function () {
+        canvases.forEach(function (cv) {
+          cv.parentNode.innerHTML = '<p class="rez-chart-error">Graficul nu s-a putut încărca. Reîncarcă pagina.</p>';
+        });
+      });
+    });
+  }
+
   // ─── PAGINA /rezultate/ ───
   if (page) {
     fillTexts(page);
@@ -302,6 +472,8 @@ const REZULTATE = {
     if (pageCanvas) chartAria(pageCanvas);
 
     var kpiNums = prepCounters(page.querySelector('.rez-kpis') || page);
+
+    page.querySelectorAll('[data-rez-client]').forEach(initClient);
     whenShown(page.querySelector('.rez-kpis'), function () { countUp(kpiNums); });
 
     var bigNums = prepCounters(page.querySelector('.rez-chart-split') || document.createElement('div'));

@@ -197,7 +197,7 @@
          urmeaza sa intre animat, si o facem din primul cadru desenat, fara
          sa clipeasca. Fara JS pagina ramane vizibila ca pana acum. -->
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="/assets/styles.css?v=40ccd407">
+    <link rel="stylesheet" href="/assets/styles.css?v=a24be249">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -386,6 +386,110 @@
         </div>
       </div>
 
+      <!-- ALȚI CLIENȚI — cifrele vin din REZULTATE.clienti (assets/rezultate.js).
+           Doar postările făcute de USL MEDIA; textul de aici e rezerva fără JS. -->
+      <div class="rez-client" data-rez-client="laRosa">
+        <div class="rez-client-head">
+          <h3 class="rez-client-name">La Rosa</h3>
+          <p class="rez-sub">Instagram și TikTok · 7 noiembrie – 15 decembrie 2026 · doar clipurile și caruselele făcute de noi</p>
+        </div>
+        <div class="rez-kpis">
+          <div class="rez-kpi rez-kpi-accent">
+            <div class="rez-kpi-label">Vizualizări</div>
+            <div class="rez-kpi-now" data-rez-num="clienti.laRosa.vizualizari">24.154</div>
+            <div class="rez-kpi-note">în 5 săptămâni</div>
+          </div>
+          <div class="rez-kpi">
+            <div class="rez-kpi-label">Pe lună</div>
+            <div class="rez-kpi-now">×3,9</div>
+            <div class="rez-kpi-note">față de lunile dinainte</div>
+          </div>
+          <div class="rez-kpi">
+            <div class="rez-kpi-label">Aprecieri</div>
+            <div class="rez-kpi-now" data-rez-num="clienti.laRosa.aprecieri">573</div>
+            <div class="rez-kpi-note">și <span data-rez="clienti.laRosa.comentarii">64</span> de comentarii</div>
+          </div>
+          <div class="rez-kpi">
+            <div class="rez-kpi-label">Postări</div>
+            <div class="rez-kpi-now" data-rez-num="clienti.laRosa.postari">38</div>
+            <div class="rez-kpi-note">clipuri și carusele</div>
+          </div>
+        </div>
+        <div class="rez-charts rez-charts-even">
+          <div class="rez-chart-card">
+            <div class="rez-chart-head">
+              <div>
+                <h3 class="rez-chart-title">Vizualizări pe lună</h3>
+                <p class="rez-chart-note">Media lunară înainte de colaborare și de când postăm noi</p>
+              </div>
+              <span class="rez-badge">×3,9</span>
+            </div>
+            <div class="rez-chart-box"><canvas data-rez-chart="lunar" role="img" aria-label="Vizualizări pe lună: înainte 4.795, cu USL MEDIA 18.580."></canvas></div>
+          </div>
+          <div class="rez-chart-card">
+            <div class="rez-chart-head">
+              <div>
+                <h3 class="rez-chart-title">Vizualizări pe postare</h3>
+                <p class="rez-chart-note">Media pe postare, înainte și după</p>
+              </div>
+              <span class="rez-badge">×2,5 pe Instagram</span>
+            </div>
+            <div class="rez-chart-box"><canvas data-rez-chart="medii" role="img" aria-label="Vizualizări pe postare: Instagram 324 înainte, 796 cu USL MEDIA; TikTok 683 înainte, 1.008 cu USL MEDIA."></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rez-client" data-rez-client="herta">
+        <div class="rez-client-head">
+          <h3 class="rez-client-name">Herța Bio Apicole</h3>
+          <p class="rez-sub">Facebook, Instagram și YouTube · 9 noiembrie – 16 decembrie 2026 · doar clipurile și caruselele făcute de noi</p>
+        </div>
+        <div class="rez-kpis">
+          <div class="rez-kpi rez-kpi-accent">
+            <div class="rez-kpi-label">Vizualizări</div>
+            <div class="rez-kpi-now" data-rez-num="clienti.herta.vizualizari">28.721</div>
+            <div class="rez-kpi-note">15 clipuri și 15 carusele</div>
+          </div>
+          <div class="rez-kpi">
+            <div class="rez-kpi-label">Cel mai văzut clip</div>
+            <div class="rez-kpi-now" data-rez-num="clienti.herta.topClip">6.440</div>
+            <div class="rez-kpi-note">„Cum poți descoperi mierea falsă?”</div>
+          </div>
+          <div class="rez-kpi">
+            <div class="rez-kpi-label">Medie pe clip</div>
+            <div class="rez-kpi-now" data-rez-num="clienti.herta.medieClip">1.710</div>
+            <div class="rez-kpi-note">pe toate cele trei platforme</div>
+          </div>
+          <div class="rez-kpi">
+            <div class="rez-kpi-label">Pe YouTube</div>
+            <div class="rez-kpi-now">×1,9</div>
+            <div class="rez-kpi-note">față de restul clipurilor de pe canal</div>
+          </div>
+        </div>
+        <div class="rez-charts rez-charts-even">
+          <div class="rez-chart-card">
+            <div class="rez-chart-head">
+              <div>
+                <h3 class="rez-chart-title">Clipurile, pe platformă</h3>
+                <p class="rez-chart-note">Vizualizări ale celor 15 clipuri</p>
+              </div>
+            </div>
+            <div class="rez-chart-box"><canvas data-rez-chart="platforme" role="img" aria-label="Vizualizări ale celor 15 clipuri: Facebook 14.552, YouTube 7.247, Instagram 3.855."></canvas></div>
+          </div>
+          <div class="rez-chart-card">
+            <div class="rez-chart-head">
+              <div>
+                <h3 class="rez-chart-title">Față de restul paginii</h3>
+                <p class="rez-chart-note">Vizualizări pe clip, aceeași perioadă</p>
+              </div>
+              <span class="rez-badge">mai mult pe toate 3</span>
+            </div>
+            <div class="rez-chart-box"><canvas data-rez-chart="comparatie" role="img" aria-label="Vizualizări pe clip: YouTube 258 restul, 483 USL MEDIA; Facebook 425 restul, 592 USL MEDIA; Instagram 96 restul, 148 USL MEDIA."></canvas></div>
+          </div>
+        </div>
+        <p class="rez-foot">YouTube: media pe clip. Facebook și Instagram: clipul tipic (mediana), ca să nu conteze câteva clipuri virale.</p>
+      </div>
+
       <div class="rez-cta">
         <p class="rez-cta-text">Vrei cifre ca acestea pentru afacerea ta?</p>
         <a class="btn-primary rez-cta-btn" href="/contact/" onclick="navigateTo('contact'); return false;">Hai să vorbim →</a>
@@ -444,8 +548,8 @@
 
 </div>
 
-<script src="/assets/app.js?v=40ccd407" defer></script>
-<script src="/assets/rezultate.js?v=40ccd407" defer></script>
+<script src="/assets/app.js?v=a24be249" defer></script>
+<script src="/assets/rezultate.js?v=a24be249" defer></script>
 
 <!-- MODAL VIDEO – în afara page-wrapper, nu e afectat de blur -->
 <div class="video-modal-overlay" id="videoModalOverlay">

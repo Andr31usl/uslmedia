@@ -4501,6 +4501,25 @@ html.js [data-reveal].in-view {
   .rez-kpi:hover { transform: none; }
 }
 
+/* Ceilalți clienți (La Rosa, Herța) — același stil, câte două grafice egale. */
+.rez-client { margin-bottom: 3.5rem; }
+.rez-client-head { margin-bottom: 1.1rem; }
+.rez-client-name {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin: 0 0 0.3rem;
+}
+.rez-charts-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .rez-charts-even { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 768px) {
+  .rez-client { margin-bottom: 2.5rem; }
+}
+
 /* ===== REZULTATE PE HOME (#homeRez) =====
    Stă între banda cu clienți și recenzii, pe aceeași lățime (--lat-strans)
    și cu aceeași etichetă mică deasupra. Folosește .rez-badge de mai sus. */
