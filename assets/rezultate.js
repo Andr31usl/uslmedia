@@ -71,6 +71,13 @@ const REZULTATE = {
   // ultima e cea plină și restul sunt reperul „înainte”. Cu o singură serie,
   // toate barele sunt pline, afară de `inainteDupa: true` (ultima bară plină).
   clienti: {
+    // TikTok @corks_bts, analiza din 17 dec 2026 (cifre la 15 dec).
+    corks: {
+      vizualizari: 33346,
+      postari: 51,
+      medieClip: 654,
+      topClip: 864
+    },
     laRosa: {
       vizualizari: 24154,
       postari: 38,
