@@ -5501,36 +5501,37 @@ nav.is-scrolled > .nav-cta { padding-top: 0.45rem; padding-bottom: 0.45rem; }
 }
 
 /* ── Logo pe un rând: MEDIA în continuarea lui USL ──
-   logo-orizontal-site.png e mult mai lat decât cel vechi, pe două rânduri,
+   logo-orizontal-lat-site.png e mult mai lat decât cel vechi, pe două rânduri,
    deci lățimile de mai sus se înlocuiesc. */
 .logo { flex-shrink: 0; }
-.logo-mark { width: 210px; }
+.logo-mark { width: 270px; }
 .logo-tag { margin-top: 7px; }
-nav.is-scrolled .logo-mark { width: 165px; }
+nav.is-scrolled .logo-mark { width: 215px; }
 nav.is-scrolled { padding-top: 0.6rem; padding-bottom: 0.6rem; }
 nav > .nav-cta { white-space: nowrap; }
 @media (min-width: 769px) and (max-width: 1439px) {
-  .logo-mark { width: 180px; }
-  nav.is-scrolled .logo-mark { width: 155px; }
+  .logo-mark { width: 235px; }
+  nav.is-scrolled .logo-mark { width: 200px; }
+  .nav-links a { padding-left: 0.7rem; padding-right: 0.7rem; }
 }
 /* Între 769 și 1199px meniul nu mai încape cu spațierea normală. */
 @media (min-width: 769px) and (max-width: 1199px) {
   nav { padding-left: 1.5rem; padding-right: 1.5rem; }
   .logo { margin-left: 0; }
-  .logo-mark { width: 145px; }
-  nav.is-scrolled .logo-mark { width: 130px; }
+  .logo-mark { width: 185px; }
+  nav.is-scrolled .logo-mark { width: 165px; }
   .nav-links { gap: 0; }
   .nav-links a { padding-left: 0.6rem; padding-right: 0.6rem; font-size: 0.88rem; }
   nav > .nav-cta { padding-left: 0.95rem; padding-right: 0.95rem; font-size: 0.85rem; }
 }
 @media (max-width: 768px) {
-  .logo-mark { width: 180px; }
-  nav.is-scrolled .logo-mark { width: 150px; }
+  .logo-mark { width: 225px; }
+  nav.is-scrolled .logo-mark { width: 185px; }
 }
 /* Tableta în picioare. */
 @media (min-width: 769px) and (max-width: 959px) {
   nav { padding-left: 1rem; padding-right: 1rem; }
-  .logo-mark, nav.is-scrolled .logo-mark { width: 115px; }
+  .logo-mark, nav.is-scrolled .logo-mark { width: 130px; }
   .logo-tag { font-size: 8px; }
   .nav-links a { padding-left: 0.35rem; padding-right: 0.35rem; font-size: 0.8rem; }
   nav > .nav-cta { margin-left: 0.3rem; padding-left: 0.7rem; padding-right: 0.7rem; font-size: 0.78rem; }
