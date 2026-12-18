@@ -5309,3 +5309,40 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 .faq-item[open] summary::after { content: '–'; }
 .faq-q { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.4; color: #fff; }
 .faq-a { margin: 0; padding: 0 2.2rem 1.35rem 0; font-size: 1rem; line-height: 1.7; color: rgba(255,255,255,0.8); }
+
+/* ── Meniul de sus: subliniere care se desenează + apăsare scurtă la click ──
+   Linia rămâne sub pagina curentă. inline-block: pe un link inline transform
+   nu are efect. */
+.nav-links a {
+  position: relative;
+  display: inline-block;
+  transition: color 0.3s cubic-bezier(0.22,1,0.36,1), background 0.3s cubic-bezier(0.22,1,0.36,1),
+              transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+.nav-links a::after,
+.mobile-drawer-links a::after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  border-radius: 2px;
+  background: #2251E0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+  pointer-events: none;
+}
+.nav-links a::after { left: 1rem; right: 1rem; bottom: 0.3rem; }
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after,
+.nav-links a.active::after,
+.mobile-drawer-links a:active::after,
+.mobile-drawer-links a.active::after { transform: scaleX(1); }
+.nav-links a:active { transform: scale(0.92); transition-duration: 0.3s, 0.3s, 0.08s; }
+
+.mobile-drawer-links a { position: relative; }
+.mobile-drawer-links a::after { left: 0; right: 0; bottom: -1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a, .nav-links a::after, .mobile-drawer-links a::after { transition: none; }
+  .nav-links a:active { transform: none; }
+}
