@@ -5377,46 +5377,46 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   body.is-loaded .page.active .home-sub,
   body.is-loaded .page.active .home-price,
   body.is-loaded .page.active .home-btns > * {
-    animation: asezare 0.75s cubic-bezier(0.22,1,0.36,1) backwards;
+    animation: asezare 1.15s cubic-bezier(0.22,1,0.36,1) backwards;
     animation-delay: calc(var(--intra, 0ms) + var(--pas, 0ms));
   }
   .home-eyebrow { --dy: -22px; }
-  .home-h1      { --dy: 34px;  --pas: 80ms; }
-  .home-sub     { --dx: -34px; --pas: 200ms; }
-  .home-price   { --dx: 34px;  --pas: 300ms; }
-  .home-btns > *:first-child { --dx: -44px; --pas: 400ms; }
-  .home-btns > *:last-child  { --dx: 44px;  --pas: 400ms; }
+  .home-h1      { --dy: 34px;  --pas: 120ms; }
+  .home-sub     { --dx: -34px; --pas: 300ms; }
+  .home-price   { --dx: 34px;  --pas: 450ms; }
+  .home-btns > *:first-child { --dx: -44px; --pas: 600ms; }
+  .home-btns > *:last-child  { --dx: 44px;  --pas: 600ms; }
 
   /* Celelalte pagini: eticheta de sus, titlul din stânga, textul de jos. */
   .page.active .anim {
     --dy: 26px;
-    animation: asezare 0.75s cubic-bezier(0.22,1,0.36,1) backwards;
-    animation-delay: calc(var(--intra, 0ms) + var(--pas, 250ms));
+    animation: asezare 1.15s cubic-bezier(0.22,1,0.36,1) backwards;
+    animation-delay: calc(var(--intra, 0ms) + var(--pas, 375ms));
   }
-  .page.active .anim-1 { --dy: -18px; --pas: 50ms; }
-  .page.active .anim-2 { --dx: -34px; --dy: 0px; --pas: 130ms; }
-  .page.active .anim-4 { --pas: 350ms; }
-  .page.active .anim-5 { --pas: 450ms; }
-  .page.active .anim-6 { --pas: 550ms; }
+  .page.active .anim-1 { --dy: -18px; --pas: 75ms; }
+  .page.active .anim-2 { --dx: -34px; --dy: 0px; --pas: 195ms; }
+  .page.active .anim-4 { --pas: 525ms; }
+  .page.active .anim-5 { --pas: 675ms; }
+  .page.active .anim-6 { --pas: 825ms; }
 
   /* Blocurile și cardurile care intră la scroll se opresc la fel de moale. */
   html.js [data-reveal].in-view {
     --dy: 28px;
-    animation: asezare 0.7s cubic-bezier(0.22,1,0.36,1) backwards;
+    animation: asezare 1.05s cubic-bezier(0.22,1,0.36,1) backwards;
   }
 
   /* Meniul de pe calculator coboară la locul lui, pe rând. */
   html.js .nav-links li, html.js nav > .nav-cta {
     --dy: -22px;
-    animation: asezare 0.6s cubic-bezier(0.22,1,0.36,1) backwards;
+    animation: asezare 0.9s cubic-bezier(0.22,1,0.36,1) backwards;
   }
-  html.js .nav-links li:nth-child(2) { animation-delay: 50ms; }
-  html.js .nav-links li:nth-child(3) { animation-delay: 100ms; }
-  html.js .nav-links li:nth-child(4) { animation-delay: 150ms; }
-  html.js .nav-links li:nth-child(5) { animation-delay: 200ms; }
-  html.js .nav-links li:nth-child(6) { animation-delay: 250ms; }
-  html.js nav > .nav-cta { animation-delay: 310ms; }
-  html.js nav > .nav-contact-secondary { animation-delay: 370ms; }
+  html.js .nav-links li:nth-child(2) { animation-delay: 75ms; }
+  html.js .nav-links li:nth-child(3) { animation-delay: 150ms; }
+  html.js .nav-links li:nth-child(4) { animation-delay: 225ms; }
+  html.js .nav-links li:nth-child(5) { animation-delay: 300ms; }
+  html.js .nav-links li:nth-child(6) { animation-delay: 375ms; }
+  html.js nav > .nav-cta { animation-delay: 465ms; }
+  html.js nav > .nav-contact-secondary { animation-delay: 555ms; }
 }
 @media (max-width: 768px) {
   .home-sub, .home-btns > *:first-child { --dx: -18px; }
