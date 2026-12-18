@@ -71,7 +71,7 @@ const SECTIONS = [
     breadcrumb: 'Pachete & Prețuri',
     title: 'Pachete & Prețuri Marketing Video București | USL Media',
     description:
-      'Pachete de producție video și marketing digital în București: pachete lunare Start, Standard și Plus de la 300 €, plus colaborări personalizate. Ofertă în aceeași zi.'
+      'Pachete de producție video și marketing digital în București: pachete lunare Start și Standard de la 300 €, plus colaborări personalizate. Ofertă în aceeași zi.'
   },
   {
     id: 'contact',
