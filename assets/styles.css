@@ -5284,3 +5284,14 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   outline: 2px solid #5B8CFF !important;
   outline-offset: 3px;
 }
+
+/* Prețul de pornire, vizibil încă din prima pagină */
+.home-price {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 3.4vw, 1.6rem);
+  color: #fff;
+  text-align: center;
+  margin: 0.4rem 0 1.6rem;
+}
+.home-price span { color: #5B8CFF; }
