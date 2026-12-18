@@ -5239,3 +5239,14 @@ a[x-apple-data-detectors], a[href^="tel:"].contact-plain {
   color: inherit !important;
   text-decoration: none !important;
 }
+
+.next-page--duo { gap: 1rem; flex-wrap: wrap; }
+.next-page-btn--outline {
+  background: rgba(34,81,224,0.12);
+  border: 1px solid rgba(34,81,224,0.55);
+  box-shadow: none;
+}
+@media (max-width: 768px) {
+  .next-page--duo { flex-direction: column; align-items: stretch; }
+  .next-page--duo .next-page-btn { justify-content: center; }
+}
