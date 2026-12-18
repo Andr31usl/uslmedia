@@ -110,9 +110,9 @@
     if (mobA) mobA.classList.add('active');
     try { sessionStorage.setItem('uslmedia_page', page); } catch (e) {}
     // Pe Despre, sub logo apare numele (cererea lui Andrei) în loc de
-    // „Digital Growth Agency”; pe restul paginilor rămâne sloganul.
+    // „Video & Social Media”; pe restul paginilor rămâne sloganul.
     const tag = document.querySelector('nav .logo-tag');
-    if (tag) tag.textContent = page === 'despre' ? 'Andrei Ușurelu' : 'Digital Growth Agency';
+    if (tag) tag.textContent = page === 'despre' ? 'Andrei Ușurelu' : 'Video & Social Media';
   }
 
   // Portofoliu și Pachete se deschid cu titlul („Portofoliu” / „Pachete”)

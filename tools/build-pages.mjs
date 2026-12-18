@@ -33,7 +33,7 @@ const SECTIONS = [
     slug: 'despre',
     navId: 'nav-despre',
     breadcrumb: 'Despre',
-    title: 'Despre USL Media | Agenție Video & Marketing Digital București',
+    title: 'Despre USL Media | Andrei Ușurelu, video pentru afaceri din București',
     description:
       'Cine e în spatele USL Media: Ușurelu Radu Andrei, videograf și specialist marketing digital din București. Certificat HubSpot, peste 10 proiecte livrate pentru branduri locale.'
   },
@@ -78,9 +78,9 @@ const SECTIONS = [
     slug: 'contact',
     navId: null,
     breadcrumb: 'Contact',
-    title: 'Contact | USL Media — Agenție Marketing Digital București',
+    title: 'Contact | USL Media — Conținut video București',
     description:
-      'Contactează USL Media, agenție de marketing digital și producție video din București. Telefon 0771 300 127, email contact@uslmedia.ro.'
+      'Contactează USL Media pentru conținut video în București. Telefon 0771 300 127, email contact@uslmedia.ro.'
   }
 ];
 
