@@ -1343,7 +1343,7 @@
   var REVEAL_SELECTOR = [
     '.page-label', '.page-h1', '.servicii-sub', '.journey-title-main',
     '.despre-photo-row', '.journey-step', '.value-card', '.cert-card',
-    '.despre-cta-strip', '.serv-card', '.process-step', '.servicii-cta',
+    '.despre-cta-strip', '.sv-row', '.sv-step', '.sv-cta',
     '.video-card', '.pkg', '.contact-info-card', '.contact-form-card',
     '.rez-kpi', '.rez-chart-card', '.rez-tt', '.rez-step', '.rez-cta'
   ].join(',');
