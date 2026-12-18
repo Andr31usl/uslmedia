@@ -232,19 +232,11 @@
         return;
       }
     }
+    // Pe telefon fiecare secțiune e propria pagină (propriul URL), nu o parte
+    // dintr-un scroll continuu: mergem la adresa ei ca la un link obișnuit.
     if (isMobileNav()) {
-      if (isMobileFormPage(page) || isMobileFormPage(currentPage)) {
-        mobileFormNavigate(page, isBack);
-        return;
-      }
-      // Chiar dacă pe telefon doar scrollăm, adresa trebuie să reflecte
-      // secțiunea — altfel un link copiat din bara de adrese duce pe Home.
-      if (!isBack && page !== currentPage) {
-        navHistory.push(page);
-        navFuture = [];
-        window.history.pushState({ page }, '', pathFor(page));
-      }
-      scrollToPageMobile(page);
+      if (page === currentPage) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      window.location.href = pathFor(page);
       return;
     }
     if (page === currentPage || isTransitioning) return;
@@ -368,12 +360,11 @@
         document.body.classList.add('mobile-form-lock');
         setActivePage(page);
       } else {
-        setActivePage(page);
-        if (page === 'home') return;
-        settleScrollTo(targetEl);
-        window.addEventListener('load', function() {
-          setTimeout(function() { settleScrollTo(targetEl); }, 0);
+        document.querySelectorAll('.page.active').forEach(function(el) {
+          if (el !== targetEl) el.classList.remove('active');
         });
+        targetEl.classList.add('active');
+        setActivePage(page);
       }
     } else {
       document.querySelectorAll('.page.active').forEach(function(el) {
@@ -1214,24 +1205,6 @@
     });
   })();
 
-
-  // SCROLL-SPY MOBIL — ține meniul sincronizat în timpul scroll-ului liber
-  (function() {
-    if (!isMobileNav()) return;
-    const ids = ['home','despre','servicii','portofoliu','rezultate','preturi','contact'];
-    const sections = ids.map(id => document.getElementById('page-' + id)).filter(Boolean);
-    if (!sections.length) return;
-
-    const spy = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          setActivePage(entry.target.id.replace('page-', ''));
-        }
-      });
-    }, { root: null, threshold: 0, rootMargin: '-45% 0px -45% 0px' });
-
-    sections.forEach(function(sec) { spy.observe(sec); });
-  })();
 
   // POPUP AUDIT GRATUIT
   (function() {

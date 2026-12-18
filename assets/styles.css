@@ -5200,3 +5200,42 @@ html.js [data-reveal].in-view {
   .sv-steps { grid-template-columns: 1fr; gap: 1.2rem; }
   .sv-cta { flex-direction: column; align-items: flex-start; }
 }
+
+
+/* ============================================================
+   PAGINI SEPARATE + BUTON „PAGINA URMĂTOARE”
+   Pe telefon se vede o singură pagină o dată (fiecare cu URL-ul ei);
+   înainte, toate secțiunile stăteau una sub alta într-un scroll continuu.
+   ============================================================ */
+@media (max-width: 768px) {
+  .page:not(.active) { display: none !important; }
+}
+.next-page {
+  display: flex;
+  justify-content: center;
+  padding: 3.5rem 1.5rem 4rem;
+}
+.next-page-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.05rem 2.3rem;
+  border-radius: 100px;
+  background: #2251E0;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 30px rgba(34,81,224,0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.next-page-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(34,81,224,0.5); }
+.next-page-btn span { opacity: 0.75; font-weight: 400; }
+
+/* iOS transformă singur numerele de telefon/adresele în linkuri albastre
+   subliniate; le aducem la culoarea textului din jur. */
+a[x-apple-data-detectors], a[href^="tel:"].contact-plain {
+  color: inherit !important;
+  text-decoration: none !important;
+}
