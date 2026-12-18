@@ -258,6 +258,8 @@
       tLogo.style.transition = 'opacity 0.2s';
       tLogo.style.opacity = '1';
 
+      // Textul se așază după ce panoul începe să se ridice, nu pe ascuns.
+      document.body.style.setProperty('--intra', '300ms');
       document.getElementById('page-' + currentPage).classList.remove('active');
       document.getElementById('page-' + page).classList.add('active');
       document.getElementById('page-' + page).scrollTop = 0;
