@@ -532,14 +532,23 @@
       "nume": "Renovision Design",
       "cat": "imobiliare",
       "logo": "/assets/clienti/renovision.png",
-      "descriere": "Prezentarea unui apartament renovat, plus prezentări și teasere pentru proprietăți.",
+      "descriere": "Prezentarea unui apartament renovat.",
       "clipuri": [
         {
           "slug": "apartament-renovision-design",
           "titlu": "Apartament renovat",
           "src": "/portofoliu%20site/video%20renovari.mp4.mov",
           "poster": "/assets/postere/renovari.jpg"
-        },
+        }
+      ]
+    },
+    {
+      "id": "elixir",
+      "nume": "Elixir Imobiliare",
+      "cat": "imobiliare",
+      "logo": "/assets/clienti/elixir.png",
+      "descriere": "Prezentări și teasere pentru proprietăți.",
+      "clipuri": [
         {
           "slug": "real-estate",
           "titlu": "Real estate",
