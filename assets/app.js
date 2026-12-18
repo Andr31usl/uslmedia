@@ -261,8 +261,11 @@
       // Textul se așază după ce panoul începe să se ridice, nu pe ascuns.
       document.body.style.setProperty('--intra', '300ms');
       document.getElementById('page-' + currentPage).classList.remove('active');
+      resetReveals(document.getElementById('page-' + page));
       document.getElementById('page-' + page).classList.add('active');
-      document.getElementById('page-' + page).scrollTop = 0;
+      // instant: pagina are scroll-behavior smooth, iar derularea înapoi sus
+      // ar trece pe lângă toate blocurile și le-ar așeza pe ascuns.
+      document.getElementById('page-' + page).scrollTo({ top: 0, behavior: 'instant' });
       if (!isBack) landDesktop(page);
 
       setActivePage(page);
@@ -276,6 +279,7 @@
       // panoul de tranziție se ridică — observerul nu le mai raportează,
       // pentru că geometria lor nu s-a schimbat.
       refreshReveals();
+      observeReveals(document.getElementById('page-' + page));
       panel.style.transformOrigin = 'top';
       panel.style.transform = 'scaleY(0)';
       setTimeout(() => {
@@ -1320,7 +1324,13 @@
     '.despre-photo-row', '.journey-step', '.value-card', '.cert-card',
     '.despre-cta-strip', '.sv-row', '.sv-step', '.sv-cta',
     '.video-card', '.pkg', '.contact-info-card', '.contact-form-card',
-    '.rez-kpi', '.rez-chart-card', '.rez-tt', '.rez-step', '.rez-cta'
+    '.rez-kpi', '.rez-chart-card', '.rez-tt', '.rez-step', '.rez-cta',
+    '.rez-platform', '.rez-foot', '.rez-steps-title', '.rez-client-head',
+    '.stat-item', '.clients-label', '.home-rez-label', '.home-rez-title',
+    '.home-rez-sub', '.home-rez-stat', '.home-rez-from', '.home-rez-btns',
+    '.home-rez-chart', '.testimoniale-label', '.testi-cta-row',
+    '.sv-note', '.sv-h2', '.faq-item', '.next-page-btn',
+    '.client-folder', '.footer-brand', '.footer-col', '.footer-bottom'
   ].join(',');
 
   var REVEAL_STEP_MS = 110;   // decalajul dintre cardurile din același grup
@@ -1353,6 +1363,22 @@
     refreshCounters();
   }
 
+  // La fiecare intrare pe o pagină blocurile ei se așază din nou la coborâre.
+  // Observarea se reia separat, când panoul de tranziție se ridică: altfel
+  // blocurile de sus s-ar așeza cât ecranul e încă acoperit.
+  function resetReveals(pageEl) {
+    if (!revealObserver || !pageEl) return;
+    pageEl.querySelectorAll('[data-reveal].in-view').forEach(function (el) {
+      el.classList.remove('in-view');
+    });
+  }
+  function observeReveals(pageEl) {
+    if (!revealObserver || !pageEl) return;
+    pageEl.querySelectorAll('[data-reveal]:not(.in-view)').forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  }
+
   (function initReveals() {
     var els = [].slice.call(document.querySelectorAll(REVEAL_SELECTOR)).filter(function (el) {
       // Nimic imbricat: dacă un părinte intră animat, copilul vine cu el.
@@ -1363,12 +1389,16 @@
     if (!els.length) return;
 
     // Decalajul se calculează pe grupuri: cardurile dintr-o grilă intră unul
-    // după altul, dar fiecare grilă pornește de la zero.
+    // după altul, dar fiecare grilă pornește de la zero. Grup = același
+    // părinte și aceeași clasă; altfel un titlu de la finalul paginii ar
+    // aștepta după toate blocurile de deasupra lui.
     var seen = new Map();
     els.forEach(function (el) {
       var parent = el.parentElement;
-      var i = seen.get(parent) || 0;
-      seen.set(parent, i + 1);
+      if (!seen.has(parent)) seen.set(parent, {});
+      var group = seen.get(parent);
+      var i = group[el.classList[0]] || 0;
+      group[el.classList[0]] = i + 1;
       el.setAttribute('data-reveal', '');
       if (i) el.style.animationDelay = Math.min(i, REVEAL_MAX_STEPS) * REVEAL_STEP_MS + 'ms';
     });
@@ -1592,8 +1622,8 @@
     }, { rootMargin: '100px 0px' }).observe(strip);
   })();
 
-// Meniul de sus: săritura scurtă la click (animația e în styles.css, .nav-sare).
-document.querySelectorAll('.nav-links a').forEach(function (a) {
+// Meniul de sus și footerul: săritura scurtă la click (styles.css, .nav-sare).
+document.querySelectorAll('.nav-links a, .footer-links a, .footer-social, .footer-cta, .footer-logo').forEach(function (a) {
   a.addEventListener('click', function () {
     a.classList.remove('nav-sare');
     void a.offsetWidth; // repornește animația la click-uri repetate
