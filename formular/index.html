@@ -106,16 +106,17 @@
     height: auto;
     display: block;
   }
-  /* Subtitlul, alb, cat latimea lui MEDIA; ca .logo-tag din styles.css,
+  /* Subtitlul, alb, pe mijloc sub logo; ca .logo-tag din styles.css,
      scalat la 125px. */
   .logo-tag {
     display: block;
     margin-top: 5px;
     font-family: "DM Sans", sans-serif;
     font-weight: 600;
-    font-size: 9.2px;
+    font-size: 11px;
+    text-align: center;
     line-height: 1;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
     color: var(--white);
@@ -123,7 +124,7 @@
 
   #step-counter { white-space: nowrap; }
   .progress-wrap { margin-left: 16px; }
-  @media (max-width: 480px) { .logo-mark { width: 150px; } .progress-bar { min-width: 0; flex-shrink: 1; } }
+  @media (max-width: 480px) { .logo-mark { width: 150px; } .logo-tag { font-size: 9.2px; letter-spacing: 0.02em; } .progress-bar { min-width: 0; flex-shrink: 1; } }
   .progress-wrap {
     display: flex;
     align-items: center;

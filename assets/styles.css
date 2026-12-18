@@ -5561,3 +5561,11 @@ nav.is-scrolled > .nav-cta { padding-top: 0.55rem; padding-bottom: 0.55rem; }
   nav { padding-top: 1.2rem; padding-bottom: 1.2rem; }
   nav.is-scrolled { padding-top: 0.75rem; padding-bottom: 0.75rem; }
 }
+
+/* ── Subtitlul logo-ului: pe mijloc sub USL MEDIA și mai mare ──
+   height ține pasul cu font-size, ca strângerea la scroll să fie lină. */
+.logo-tag { align-self: center; text-align: center; letter-spacing: 0.06em; font-size: 11.5px; height: 11.5px; }
+@media (min-width: 1440px) { .logo-tag { font-size: 13px; height: 13px; } }
+@media (min-width: 769px) and (max-width: 1199px) { .logo-tag { font-size: 10px; height: 10px; } }
+@media (min-width: 769px) and (max-width: 959px) { .logo-tag { font-size: 8.5px; height: 8.5px; letter-spacing: 0.02em; } }
+@media (max-width: 768px) { .logo-tag { font-size: 11px; height: 11px; } }
