@@ -5281,7 +5281,7 @@ a[x-apple-data-detectors], a[href^="tel:"].contact-plain {
    (câmpurile de formular aveau outline:none). */
 a:focus-visible, button:focus-visible, [tabindex]:focus-visible,
 input:focus-visible, textarea:focus-visible, select:focus-visible {
-  outline: 2px solid #5B8CFF !important;
+  outline: 2px solid #2251E0 !important;
   outline-offset: 3px;
 }
 
@@ -5294,7 +5294,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   text-align: center;
   margin: 0.4rem 0 1.6rem;
 }
-.home-price span { color: #5B8CFF; }
+.home-price span { color: #2251E0; }
 
 /* ── Întrebări frecvente (pagina Pachete) ── */
 .faq { max-width: 820px; margin: 5rem auto 0; text-align: left; }
@@ -5305,7 +5305,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   padding: 1.15rem 0; cursor: pointer; list-style: none;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: '+'; flex-shrink: 0; font-size: 1.5rem; line-height: 1; color: #5B8CFF; }
+.faq-item summary::after { content: '+'; flex-shrink: 0; font-size: 1.5rem; line-height: 1; color: #2251E0; }
 .faq-item[open] summary::after { content: '–'; }
 .faq-q { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.4; color: #fff; }
 .faq-a { margin: 0; padding: 0 2.2rem 1.35rem 0; font-size: 1rem; line-height: 1.7; color: rgba(255,255,255,0.8); }

@@ -18,5 +18,5 @@
   </g>
   <!-- Golul lui U tine butonul de play: trimiterea la video nu adauga nimic
        peste litere, sta in spatiul pe care U il avea oricum. -->
-  <polygon points="38,32 62,58 38,84" fill="#2563EB"/>
+  <polygon points="38,32 62,58 38,84" fill="#2251E0"/>
 </svg>

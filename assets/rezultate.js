@@ -135,11 +135,11 @@ const REZULTATE = {
   var CHART_JS = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js';
 
   // Albastrul site-ului; barele mai vechi sunt mai stinse, ultima e starea de acum.
-  var C_BAR = '#3B82F6';
-  var C_BAR_OLD = 'rgba(59,130,246,0.55)';
-  var C_BAR_HOVER = '#60A5FA';
+  var C_BAR = '#2251E0';
+  var C_BAR_OLD = 'rgba(34,81,224,0.55)';
+  var C_BAR_HOVER = '#2251E0';
   var C_TEXT = 'rgba(255,255,255,0.88)';
-  var C_MUTED = '#93B8F0';
+  var C_MUTED = 'rgba(255,255,255,0.72)';
   var C_GRID = 'rgba(255,255,255,0.06)';
 
   var COUNT_MS = 1600;
@@ -267,7 +267,7 @@ const REZULTATE = {
           legend: { display: false },
           tooltip: {
             backgroundColor: 'rgba(8,9,14,0.96)',
-            borderColor: 'rgba(37,99,235,0.45)',
+            borderColor: 'rgba(34,81,224,0.45)',
             borderWidth: 1,
             titleColor: '#fff',
             bodyColor: C_TEXT,
@@ -393,7 +393,7 @@ const REZULTATE = {
           } : { display: false },
           tooltip: {
             backgroundColor: 'rgba(8,9,14,0.96)',
-            borderColor: 'rgba(37,99,235,0.45)',
+            borderColor: 'rgba(34,81,224,0.45)',
             borderWidth: 1,
             titleColor: '#fff',
             bodyColor: C_TEXT,
