@@ -5267,3 +5267,20 @@ a[x-apple-data-detectors], a[href^="tel:"].contact-plain {
 }
 .ig-link:hover { background: #EEF2FF !important; }
 .ig-link.phone-link { margin-top: 1rem; }
+
+/* ============================================================
+   FINISARE: text subțire și mic, inel de focus
+   ============================================================ */
+/* Text mic în greutate 300 se citește greu pe telefon: îl urcăm la 400. */
+.cert-desc, .cert-meta, .cnf-gdpr, .contact-info-card-text, .footer-desc,
+.home-rez-chart-note, .home-rez-sub, .pkg-desc, .rez-chart-note, .rez-context,
+.rez-sub, .stat-lbl, .testi-role, .testi-text, .client-detail-desc {
+  font-weight: 400;
+}
+/* Navigarea cu tastatura: inel vizibil pe orice element interactiv
+   (câmpurile de formular aveau outline:none). */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible,
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid #5B8CFF !important;
+  outline-offset: 3px;
+}
