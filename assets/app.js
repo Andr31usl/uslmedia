@@ -1589,3 +1589,13 @@
       });
     }, { rootMargin: '100px 0px' }).observe(strip);
   })();
+
+// Meniul de sus: săritura scurtă la click (animația e în styles.css, .nav-sare).
+document.querySelectorAll('.nav-links a').forEach(function (a) {
+  a.addEventListener('click', function () {
+    a.classList.remove('nav-sare');
+    void a.offsetWidth; // repornește animația la click-uri repetate
+    a.classList.add('nav-sare');
+  });
+  a.addEventListener('animationend', function () { a.classList.remove('nav-sare'); });
+});

@@ -5337,12 +5337,22 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 .nav-links a.active::after,
 .mobile-drawer-links a:active::after,
 .mobile-drawer-links a.active::after { transform: scaleX(1); }
+.nav-links a:hover { transform: translateY(-3px); }
 .nav-links a:active { transform: scale(0.92); transition-duration: 0.3s, 0.3s, 0.08s; }
+/* Săritura: clasa e pusă la click din app.js, ca să se vadă întreagă și la un click scurt. */
+.nav-links a.nav-sare { animation: navSare 0.45s cubic-bezier(0.22,1,0.36,1); }
+@keyframes navSare {
+  0%   { transform: scale(0.92); }
+  40%  { transform: translateY(-9px) scale(1.04); }
+  75%  { transform: translateY(1px); }
+  100% { transform: translateY(0); }
+}
 
 .mobile-drawer-links a { position: relative; }
 .mobile-drawer-links a::after { left: 0; right: 0; bottom: -1px; }
 
 @media (prefers-reduced-motion: reduce) {
   .nav-links a, .nav-links a::after, .mobile-drawer-links a::after { transition: none; }
-  .nav-links a:active { transform: none; }
+  .nav-links a:hover, .nav-links a:active { transform: none; }
+  .nav-links a.nav-sare { animation: none; }
 }
