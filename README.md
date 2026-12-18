@@ -1,6 +1,6 @@
 # uslmedia.ro
 
-Site-ul USL Media — agenție de marketing digital și producție video din București.
+Site-ul USL Media — conținut video pentru afaceri din București.
 Găzduit pe GitHub Pages, domeniu `www.uslmedia.ro` (vezi `CNAME`).
 
 ## Structura

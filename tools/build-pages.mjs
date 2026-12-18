@@ -35,7 +35,7 @@ const SECTIONS = [
     breadcrumb: 'Despre',
     title: 'Despre USL Media | Andrei Ușurelu, video pentru afaceri din București',
     description:
-      'Cine e în spatele USL Media: Ușurelu Radu Andrei, videograf și specialist marketing digital din București. Certificat HubSpot, peste 10 proiecte livrate pentru branduri locale.'
+      'Cine e în spatele USL Media: Ușurelu Radu Andrei, videograf și specialist marketing digital din București. Certificat HubSpot Academy în digital marketing.'
   },
   {
     id: 'servicii',
@@ -44,7 +44,7 @@ const SECTIONS = [
     breadcrumb: 'Servicii',
     title: 'Servicii Marketing Digital & Producție Video București | USL Media',
     description:
-      'Filmare video București, editare video, Reels & TikTok, social media growth, creare site-uri web și campanii Meta Ads. Servicii complete de marketing digital pentru afaceri din București.'
+      'Filmare la locația ta în București, editare, Reels, TikTok și carusele, plan de postare lunar, site de prezentare și reclame pe Facebook și Instagram.'
   },
   {
     id: 'portofoliu',
@@ -71,7 +71,7 @@ const SECTIONS = [
     breadcrumb: 'Pachete & Prețuri',
     title: 'Pachete & Prețuri Marketing Video București | USL Media',
     description:
-      'Pachete de producție video și marketing digital în București: pachete lunare Start și Standard de la 300 €, plus colaborări personalizate. Ofertă în aceeași zi.'
+      'Cât costă conținutul video lunar în București: Start 300 € (8 videouri, 4 carusele), Standard 450 € (12 videouri, 6 carusele) sau ofertă personalizată.'
   },
   {
     id: 'contact',
@@ -272,6 +272,27 @@ function buildPage(section) {
   );
 
   html = keepOnlySection(html, section.id);
+
+  // Fără Home, subpagina rămâne fără h1: titlul secțiunii îi ia locul.
+  if (!/<h1[\s>]/.test(html)) {
+    html = html.replace(/<h2( class="page-h1[^>]*>[\s\S]*?)<\/h2>/, '<h1$1</h1>');
+  }
+
+  // Schema FAQPage se citește din întrebările vizibile, deci nu poate să difere de ele.
+  const strip = (t) => t.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').trim();
+  const faq = [...html.matchAll(/<h3 class="faq-q">([\s\S]*?)<\/h3>[\s\S]*?<p class="faq-a">([\s\S]*?)<\/p>/g)];
+  if (faq.length) {
+    const data = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map(([, q, a]) => ({
+        '@type': 'Question',
+        name: strip(q),
+        acceptedAnswer: { '@type': 'Answer', text: strip(a) }
+      }))
+    };
+    html = html.replace('</head>', () => `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n</script>\n</head>`);
+  }
 
   // Link-ul de meniu marcat ca activ trebuie să corespundă secțiunii.
   html = replaceOnce(
