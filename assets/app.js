@@ -720,6 +720,18 @@
     return true;
   }
 
+  // Siglele din „Businessuri cu care am colaborat”: direct la clipurile
+  // clientului. Pe telefon, sau dacă secțiunea nu e în pagina curentă, merge
+  // linkul obișnuit (/portofoliu/#client=...), tratat de initClientFromHash.
+  function openClientFromLogo(id) {
+    if (isMobileNav() || !document.getElementById('client-' + id)) return true;
+    if (isTransitioning) return false;
+    navigateTo('portofoliu');
+    // Cât panoul de tranziție acoperă ecranul, după schimbarea paginii (380 ms).
+    setTimeout(function () { openClientFolder(id); }, 400);
+    return false;
+  }
+
   function closeClientFolder(silent, fromHistory) {
     const page = document.getElementById('page-portofoliu');
     if (!page || !currentClient) return;
