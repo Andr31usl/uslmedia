@@ -11,7 +11,7 @@
     'button', '.btn-primary', '.btn-ghost', '.btn-link', '.nav-cta',
     '.mob-btn-primary', '.mobile-drawer-links a', '.pkg-btn', '.pkg-btn-custom',
     '.next-page-btn', '.ig-link', '.nl-btn', '.sv-link', '.client-detail-link',
-    '.logo', '.faq-item summary', '.opt', '.vol-opt', '.btn', '.salveaza', 'a.client-item'
+    '.logo', '.faq-item summary', '.opt', '.vol-opt', '.btn', '.salveaza', 'a.client-item', '.faq-a a'
   ].join(',');
   var redus = window.matchMedia('(prefers-reduced-motion: reduce)');
 

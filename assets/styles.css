@@ -5569,3 +5569,19 @@ nav.is-scrolled > .nav-cta { padding-top: 0.55rem; padding-bottom: 0.55rem; }
 @media (min-width: 769px) and (max-width: 1199px) { .logo-tag { font-size: 10px; height: 10px; } }
 @media (min-width: 769px) and (max-width: 959px) { .logo-tag { font-size: 8.5px; height: 8.5px; letter-spacing: 0.02em; } }
 @media (max-width: 768px) { .logo-tag { font-size: 11px; height: 11px; } }
+
+/* ── Linkurile de contact din întrebări (mail, telefon, WhatsApp) ── */
+.faq-a a {
+  display: inline-block;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: #2251E0;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+@media (hover: hover) { .faq-a a:hover { text-decoration-color: #fff; } }
+/* Conturul de focus al browserului era galben-portocaliu. */
+.faq-item summary:focus-visible, .faq-a a:focus-visible { outline: 2px solid #2251E0; outline-offset: 3px; border-radius: 6px; }
