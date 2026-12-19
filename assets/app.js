@@ -1643,3 +1643,21 @@ document.querySelectorAll('.nav-links a, .footer-links a, .footer-social, .foote
   });
   a.addEventListener('animationend', function () { a.classList.remove('nav-sare'); });
 });
+
+// Întrebări frecvente: rămâne deschisă doar ultima întrebare apăsată.
+// Cea de deasupra se strânge, deci corectăm scroll-ul cu cât s-a mutat titlul
+// apăsat, ca el să rămână sub deget. Pe desktop derulează .page, nu fereastra.
+document.querySelectorAll('.faq-item summary').forEach(function (titlu) {
+  titlu.addEventListener('click', function () {
+    var item = titlu.parentElement;
+    if (item.open) return; // se închide chiar ea
+    var inainte = titlu.getBoundingClientRect().top;
+    item.parentElement.querySelectorAll('.faq-item[open]').forEach(function (alta) { alta.open = false; });
+    var mutat = titlu.getBoundingClientRect().top - inainte;
+    if (!mutat) return;
+    var page = titlu.closest('.page');
+    var cutie = page && page.scrollHeight > page.clientHeight + 1 && getComputedStyle(page).overflowY !== 'visible'
+      ? page : window;
+    cutie.scrollBy({ top: mutat, behavior: 'instant' });
+  });
+});
