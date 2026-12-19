@@ -76,7 +76,23 @@ const REZULTATE = {
       vizualizari: 33346,
       postari: 51,
       medieClip: 654,
-      topClip: 864
+      topClip: 864,
+      // Vizualizările clipurilor, adunate după data postării (20 + 21 + 10 clipuri):
+      // 13.364 + 14.398 + 5.584 = 33.346.
+      crestere: {
+        titlu: 'Vizualizări adunate',
+        unitate: 'vizualizări',
+        etichete: ['până pe 4 dec', 'până pe 11 dec', 'până pe 15 dec'],
+        inainteDupa: true,
+        serii: [{ nume: 'Vizualizări', valori: [13364, 27762, 33346] }]
+      },
+      // O etichetă scrisă ca listă apare pe mai multe rânduri sub bară.
+      top: {
+        titlu: 'Cele mai văzute 5 clipuri',
+        unitate: 'vizualizări',
+        etichete: [['Nu trebuie', 'să fii expert'], 'Yamas!', ['Rocky', 'Patel'], ['Aromă de', 'brioșă'], ['POV: ai', 'venit singur']],
+        serii: [{ nume: 'Vizualizări', valori: [864, 803, 785, 776, 768] }]
+      }
     },
     laRosa: {
       vizualizari: 24154,
@@ -373,7 +389,7 @@ const REZULTATE = {
           x: {
             grid: { display: false },
             border: { color: C_GRID },
-            ticks: { color: C_MUTED, font: { family: '"DM Sans", sans-serif', size: 12 }, maxRotation: 0, autoSkip: false }
+            ticks: { color: C_MUTED, font: { family: '"DM Sans", sans-serif', size: isPhone() && d.etichete.length > 3 ? 10 : 12 }, maxRotation: 0, autoSkip: false }
           },
           y: { display: false, beginAtZero: true }
         },
@@ -403,6 +419,7 @@ const REZULTATE = {
             cornerRadius: 10,
             displayColors: false,
             callbacks: {
+              title: function (its) { return its.length ? [].concat(d.etichete[its[0].dataIndex]).join(' ') : ''; },
               label: function (it) {
                 return (n > 1 ? it.dataset.label + ': ' : '') + fmt.format(it.raw) + ' ' + d.unitate;
               }
@@ -432,7 +449,7 @@ const REZULTATE = {
 
   function clientAria(canvas, d) {
     canvas.setAttribute('aria-label', d.titlu + ': ' + d.etichete.map(function (e, i) {
-      return e + ' ' + d.serii.map(function (s) { return (d.serii.length > 1 ? s.nume + ' ' : '') + fmt.format(s.valori[i]); }).join(', ');
+      return [].concat(e).join(' ') + ' ' + d.serii.map(function (s) { return (d.serii.length > 1 ? s.nume + ' ' : '') + fmt.format(s.valori[i]); }).join(', ');
     }).join('; ') + '.');
   }
 
