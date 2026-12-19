@@ -5585,3 +5585,32 @@ nav.is-scrolled > .nav-cta { padding-top: 0.55rem; padding-bottom: 0.55rem; }
 @media (hover: hover) { .faq-a a:hover { text-decoration-color: #fff; } }
 /* Conturul de focus al browserului era galben-portocaliu. */
 .faq-item summary:focus-visible, .faq-a a:focus-visible { outline: 2px solid #2251E0; outline-offset: 3px; border-radius: 6px; }
+
+/* ── Pachete: pe carduri doar diferențele, partea comună o singură dată ── */
+.pkg .pkg-desc { font-size: 0.95rem; }
+.pkg-feats strong { font-weight: 700; color: #fff; }
+.pkg-comun {
+  margin-top: 1.5rem; padding: 1.6rem 2rem; text-align: left;
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+}
+.pkg-comun-titlu { margin: 0 0 1.1rem; font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; color: #fff; }
+.pkg-comun .pkg-feats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem 2rem; margin: 0; }
+.pkg-dovada { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; text-align: left; }
+.dovada-card {
+  display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 1.6rem 2rem;
+  border: 1px solid rgba(34,81,224,0.4); border-radius: 20px; color: #fff; text-decoration: none;
+}
+.dovada-cifra { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; line-height: 1.1; color: #2251E0; }
+.dovada-text, .dovada-card blockquote { margin: 0; font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,0.95); }
+.dovada-link, .dovada-card figcaption { margin-top: auto; padding-top: 0.4rem; font-size: 0.9rem; font-weight: 600; }
+@media (hover: hover) { a.dovada-card:hover { border-color: #2251E0; } }
+@media (max-width: 768px) {
+  .pkg-comun .pkg-feats, .pkg-dovada { grid-template-columns: 1fr; }
+  .pkg-comun, .dovada-card { padding: 1.4rem 1.25rem; }
+}
+@media (min-width: 769px) { #page-preturi .pkg-grid { align-items: stretch; } }
+/* Pe tabletă „Colaborare” ieșea din card. */
+@media (min-width: 769px) and (max-width: 1023px) {
+  #page-preturi .pkg { padding-left: 1.25rem; padding-right: 1.25rem; }
+  #page-preturi .pkg-name { font-size: 1.05rem; }
+}
