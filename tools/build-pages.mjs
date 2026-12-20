@@ -71,7 +71,7 @@ const SECTIONS = [
     breadcrumb: 'Pachete & Prețuri',
     title: 'Pachete & Prețuri Marketing Video București | USL Media',
     description:
-      'Cât costă conținutul video lunar în București: Start 300 € (8 videouri, 4 carusele), Standard 450 € (12 videouri, 6 carusele) sau ofertă personalizată.'
+      'Cât costă conținutul video lunar în București: Start 300 € (8 videouri, 4 carusele), Standard 450 € (12 videouri, 6 carusele), Plus 700 € (20 videouri, 10 carusele) sau ofertă personalizată.'
   },
   {
     id: 'contact',

@@ -5608,3 +5608,9 @@ nav.is-scrolled > .nav-cta { padding-top: 0.55rem; padding-bottom: 0.55rem; }
   #page-preturi .pkg { padding-left: 1.25rem; padding-right: 1.25rem; }
   #page-preturi .pkg-name { font-size: 1.05rem; }
 }
+
+/* Pachete: Custom ocupă tot rândul de sub Start/Standard/Plus; lista pe două coloane pe desktop */
+.pkg-grid .pkg.custom { grid-column: 1 / -1; }
+@media (min-width: 900px) {
+  .pkg-grid .pkg.custom .pkg-feats { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+}

@@ -167,6 +167,24 @@
           },
           {
             "@type": "Offer",
+            "name": "Pachet Plus",
+            "url": "https://www.uslmedia.ro/pachete/",
+            "price": "700",
+            "priceCurrency": "EUR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "700",
+              "priceCurrency": "EUR",
+              "unitCode": "MON"
+            },
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Pachet Plus — conținut video lunar",
+              "description": "20 de videouri și 10 carusele pe lună, două zile de filmare la locația clientului, script, plan de postare, research pe concurență, raport lunar, 2 revizii per material."
+            }
+          },
+          {
+            "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
               "name": "Filmare video București",
@@ -236,7 +254,7 @@
          urmeaza sa intre animat, si o facem din primul cadru desenat, fara
          sa clipeasca. Fara JS pagina ramane vizibila ca pana acum. -->
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="/assets/styles.css?v=82571a03">
+    <link rel="stylesheet" href="/assets/styles.css?v=23b07dd5">
 </head>
 <body>
 
@@ -2924,6 +2942,22 @@
           <a class="pkg-btn solid" href="/formular/?pachet=standard">Vreau Standard</a>
         </div>
 
+        <div class="pkg">
+          <div class="pkg-badge b-default">Prezență maximă</div>
+          <div class="pkg-name">Plus</div>
+          <div class="pkg-price-tag">700 €<span style="font-size:0.9rem;font-weight:400;color:var(--muted);"> / lună</span></div>
+          <div style="font-size:1.2rem;font-weight:600;color:#fff;margin-top:0.35rem;">adică <span style="color:#2251E0;">23 € pe zi</span></div>
+          <p class="pkg-desc">Pentru afaceri care vor să fie prezente peste tot, cu două zile de filmare.</p>
+          <hr class="pkg-divider">
+          <ul class="pkg-feats">
+            <li><span class="feat-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><strong>Tot ce conține Standard, plus:</strong></li>
+            <li><span class="feat-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span><strong>8 videouri</strong> în plus (20 pe lună)</span></li>
+            <li><span class="feat-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span><strong>4 carusele</strong> în plus (10 pe lună)</span></li>
+            <li><span class="feat-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span><strong>A doua zi de filmare</strong> pe lună (2 în total)</span></li>
+          </ul>
+          <a class="pkg-btn outline" href="/formular/?pachet=plus">Vreau Plus</a>
+        </div>
+
         <div class="pkg custom" id="pkg-custom">
           <div class="pkg-badge b-custom">✦ Personalizat</div>
           <div class="pkg-name">Colaborare Custom</div>
@@ -2964,7 +2998,7 @@
           </details>
           <details class="faq-item">
             <summary><h3 class="faq-q">Cât costă clipurile pentru Instagram și TikTok în fiecare lună?</h3></summary>
-            <p class="faq-a">Pachetul Start costă 300 € pe lună și include 8 videouri și 4 carusele. Pachetul Standard costă 450 € pe lună și include 12 videouri și 6 carusele. Dacă ai nevoie de altceva, primești o ofertă personalizată în aceeași zi.</p>
+            <p class="faq-a">Pachetul Start costă 300 € pe lună și include 8 videouri și 4 carusele. Pachetul Standard costă 450 € pe lună și include 12 videouri și 6 carusele. Pachetul Plus costă 700 € pe lună și include 20 de videouri, 10 carusele și două zile de filmare. Dacă ai nevoie de altceva, primești o ofertă personalizată în aceeași zi.</p>
           </details>
           <details class="faq-item">
             <summary><h3 class="faq-q">Ce este inclus în preț?</h3></summary>
@@ -3184,8 +3218,8 @@
 
 </div>
 
-<script src="/assets/app.js?v=82571a03" defer></script>
-<script src="/assets/rezultate.js?v=82571a03" defer></script>
+<script src="/assets/app.js?v=23b07dd5" defer></script>
+<script src="/assets/rezultate.js?v=23b07dd5" defer></script>
 
 <!-- MODAL VIDEO – în afara page-wrapper, nu e afectat de blur -->
 <div class="video-modal-overlay" id="videoModalOverlay">
