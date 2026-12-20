@@ -218,6 +218,8 @@
   window.addEventListener('touchcancel', function () { pointer.on = false; }, { passive: true });
 
   window.addEventListener('scroll', function () {
+    // Pe telefon zăpada nu reacționează la derulare (Andrei nu vrea).
+    if (coarse) return;
     var y = window.scrollY || 0;
     var dy = y - lastScroll;
     lastScroll = y;
