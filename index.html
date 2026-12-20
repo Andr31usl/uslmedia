@@ -254,7 +254,7 @@
          urmeaza sa intre animat, si o facem din primul cadru desenat, fara
          sa clipeasca. Fara JS pagina ramane vizibila ca pana acum. -->
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="/assets/styles.css?v=ca7bdb9d">
+    <link rel="stylesheet" href="/assets/styles.css?v=867a0b05">
 </head>
 <body>
 
@@ -829,6 +829,18 @@
       <div class="despre-photo-row">
         <div class="despre-photo-wrap">
           <img src="/portofoliu%20site/poza-eu-cap.jpg" alt="Ușurelu Radu Andrei, fondator USL Media — videograf și specialist marketing digital din București" class="despre-photo" loading="lazy" decoding="async">
+          <!-- Căciulă de Moș Crăciun pe poză (Andrei, dec 2026); de scos după sărbători. -->
+          <svg class="despre-santa" viewBox="0 0 220 150" aria-hidden="true">
+            <defs>
+              <linearGradient id="santaRosu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8333a"/><stop offset="1" stop-color="#a8121c"/></linearGradient>
+              <radialGradient id="santaBlana" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe5ee"/></radialGradient>
+            </defs>
+            <path d="M52 112 C 58 70, 70 38, 104 22 C 128 11, 150 22, 166 44 C 178 62, 190 86, 198 110 Z" fill="url(#santaRosu)"/>
+            <path d="M104 22 C 80 18, 52 26, 36 48 C 30 57, 27 64, 26 72 L 40 70 C 46 56, 62 44, 82 40 Z" fill="url(#santaRosu)"/>
+            <path d="M104 22 C 128 11, 150 22, 166 44 C 150 34, 128 30, 110 36 Z" fill="#ffffff" opacity="0.12"/>
+            <circle cx="30" cy="76" r="15" fill="url(#santaBlana)"/>
+            <rect x="40" y="104" width="168" height="30" rx="15" fill="url(#santaBlana)"/>
+          </svg>
           <div class="despre-photo-badge"><span class="despre-photo-dot"></span>Disponibil pentru proiecte noi</div>
         </div>
         <div class="despre-text-col">
@@ -3229,9 +3241,9 @@
 
 </div>
 
-<script src="/assets/app.js?v=ca7bdb9d" defer></script>
-<script src="/assets/rezultate.js?v=ca7bdb9d" defer></script>
-<script src="/assets/zapada.js?v=ca7bdb9d" defer></script>
+<script src="/assets/app.js?v=867a0b05" defer></script>
+<script src="/assets/rezultate.js?v=867a0b05" defer></script>
+<script src="/assets/zapada.js?v=867a0b05" defer></script>
 
 <!-- MODAL VIDEO – în afara page-wrapper, nu e afectat de blur -->
 <div class="video-modal-overlay" id="videoModalOverlay">

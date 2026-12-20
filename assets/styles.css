@@ -5644,3 +5644,17 @@ nav.is-scrolled > .nav-cta { padding-top: 0.55rem; padding-bottom: 0.55rem; }
   .dda-doua { grid-template-columns: 1fr; }
   .dda-card { padding: 1.5rem 1.25rem; }
 }
+
+/* ── Căciula de Moș Crăciun de pe poza de profil (Despre), înclinată spre stânga ── */
+.despre-santa {
+  position: absolute;
+  left: 17%;
+  top: -14%;
+  width: 60%;
+  height: auto;
+  transform: rotate(-14deg);
+  transform-origin: 70% 90%;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+}
