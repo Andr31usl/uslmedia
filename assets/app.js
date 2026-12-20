@@ -40,7 +40,8 @@
     'preturi':          '/pachete/',
     'colaboram':        '/colaboram/',
     'colaboram-custom': '/colaboram-custom/',
-    'contact':          '/contact/'
+    'contact':          '/contact/',
+    'drepturi':         '/drepturi-de-autor/'
   };
   const PATH_PAGES = Object.keys(PAGE_PATHS).reduce(function (map, page) {
     map[PAGE_PATHS[page]] = page;

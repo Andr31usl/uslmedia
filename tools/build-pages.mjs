@@ -74,6 +74,18 @@ const SECTIONS = [
       'Cât costă conținutul video lunar în București: Start 300 € (8 videouri, 4 carusele), Standard 450 € (12 videouri, 6 carusele), Plus 700 € (20 videouri, 10 carusele) sau ofertă personalizată.'
   },
   {
+    // Sursa e în tools/pagini/, nu în index.html: e un ghid de citit separat,
+    // fără loc în meniul principal (se ajunge din footer și din întrebări).
+    id: 'drepturi',
+    slug: 'drepturi-de-autor',
+    partial: 'tools/pagini/drepturi-de-autor.html',
+    navId: null,
+    breadcrumb: 'Drepturi de autor',
+    title: 'Cum lucrăm pe drepturi de autor: contract și plată | USL Media',
+    description:
+      'Ghid pentru firme: ce drepturi primești asupra clipurilor, cum se face plata, cât este impozitul și ce are de făcut contabilul tău la un contract de cesiune.'
+  },
+  {
     id: 'contact',
     slug: 'contact',
     navId: null,
@@ -152,6 +164,19 @@ function keepOnlySection(html, id) {
   return out + html.slice(cursor);
 }
 
+/** Adaugă o secțiune din tools/pagini/, cu footerul luat din index.html. */
+function addPartial(html, file) {
+  const from = html.indexOf('<div class="page" id="page-preturi">');
+  const footer = html.indexOf('    <div class="page-footer">', from);
+  const next = html.indexOf('\n  <div class="page" id="page-', footer);
+  const end = html.indexOf('\n</div>\n\n<script src="/assets/app.js');
+  if (from < 0 || footer < 0 || next < 0 || end < 0) {
+    throw new Error('build-pages: nu mai găsesc footerul paginii Pachete în index.html.');
+  }
+  const section = readFileSync(join(ROOT, file), 'utf8').replace(/\r\n/g, '\n');
+  return html.slice(0, end + 1) + section + html.slice(footer, next).trimEnd() + html.slice(end);
+}
+
 /** Pune (sau actualizează) ?v=… pe foaia de stil și pe scripturile comune. */
 function versionAssets(html, version) {
   html = replaceOnce(
@@ -190,7 +215,7 @@ function buildPage(section) {
   const url = `${ORIGIN}/${section.slug}/`;
   const title = escapeAttr(section.title);
   const description = escapeAttr(section.description);
-  let html = src;
+  let html = section.partial ? addPartial(src, section.partial) : src;
 
   html = replaceOnce(html, /<title>[\s\S]*?<\/title>/, `<title>${title}</title>`, '<title>');
 
