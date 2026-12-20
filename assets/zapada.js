@@ -72,7 +72,13 @@
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
+    var nw = window.innerWidth, nh = window.innerHeight;
+    // Pe telefon bara de adrese apare și dispare la derulare și schimbă înălțimea
+    // ferestrei: păstrăm cea mai mare înălțime, ca pânza să nu se reseteze la fiecare scroll.
+    if (coarse && W === nw && nh < H) nh = H;
+    if (W === nw && H === nh && canvas.width) return;
+    W = nw; H = nh;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var n = targetCount();
@@ -208,18 +214,21 @@
   }, { passive: true });
   window.addEventListener('pointerleave', function () { pointer.on = false; });
   document.addEventListener('mouseleave', function () { pointer.on = false; });
+  var touchScrolling = false;
   function touch(e) {
+    // Dacă degetul derulează pagina, zăpada nu reacționează la el.
+    if (touchScrolling) return;
     var t = e.touches && e.touches[0];
     if (t) pointTo(t.clientX, t.clientY);
   }
-  window.addEventListener('touchstart', touch, { passive: true });
+  window.addEventListener('touchstart', function (e) { touchScrolling = false; touch(e); }, { passive: true });
   window.addEventListener('touchmove', touch, { passive: true });
-  window.addEventListener('touchend', function () { pointer.on = false; pointer.vx = pointer.vy = 0; }, { passive: true });
+  window.addEventListener('touchend', function () { pointer.on = false; pointer.vx = pointer.vy = 0; touchScrolling = false; }, { passive: true });
   window.addEventListener('touchcancel', function () { pointer.on = false; }, { passive: true });
 
   window.addEventListener('scroll', function () {
     // Pe telefon zăpada nu reacționează la derulare (Andrei nu vrea).
-    if (coarse) return;
+    if (coarse) { touchScrolling = true; pointer.on = false; pointer.vx = pointer.vy = 0; return; }
     var y = window.scrollY || 0;
     var dy = y - lastScroll;
     lastScroll = y;
