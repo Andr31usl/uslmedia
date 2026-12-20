@@ -26,9 +26,10 @@
     '.mob-btn-primary, .mob-btn-secondary, .footer-cta, .dovada-link, ' +
     // antet și logouri
     '.logo-mark, .hamburger, .logo-tag, .footer-logo, ' +
-    // cartonașe, grafice, dreptunghiuri
-    '.pkg, .pkg-badge, .stat-item, .home-rez-chart-box, .home-rez-stat, .rez-chart-box, ' +
-    '.rez-chart-card, .rez-kpi, .rez-big, .rez-step, .rez-badge, .aside-card, .cert-card, ' +
+    // cartonașe și dreptunghiuri. Graficele nu: acolo stratul plutea în aer,
+    // deasupra titlului (Andrei, 20 dec 2026).
+    '.pkg, .pkg-badge, .stat-item, .home-rez-stat, ' +
+    '.rez-kpi, .rez-big, .rez-step, .rez-badge, .aside-card, .cert-card, ' +
     '.dovada-card, .testi-card, .rev-card, .video-card, .contact-info-card, ' +
     '.contact-form-card, .faq-item, .nl-card, .nl-tag, .video-tag, .rev-tag';
   var BUCKET = 4;        // lățimea unei coloane din stratul de nea, în px
