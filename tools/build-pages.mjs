@@ -166,17 +166,23 @@ function versionAssets(html, version) {
     `src="/assets/app.js?v=${version}"`,
     'script app.js'
   );
-  return replaceOnce(
+  html = replaceOnce(
     html,
     /src="\/assets\/rezultate\.js(\?v=[^"]*)?"/,
     `src="/assets/rezultate.js?v=${version}"`,
     'script rezultate.js'
   );
+  return replaceOnce(
+    html,
+    /src="\/assets\/zapada\.js(\?v=[^"]*)?"/,
+    `src="/assets/zapada.js?v=${version}"`,
+    'script zapada.js'
+  );
 }
 
 /* index.html e sursa pentru toate celelalte pagini, deci primește versiunea
    întâi și se rescrie pe disc — altfel doar paginile generate ar fi corecte. */
-const version = assetVersion('assets/styles.css', 'assets/app.js', 'assets/rezultate.js');
+const version = assetVersion('assets/styles.css', 'assets/app.js', 'assets/rezultate.js', 'assets/zapada.js');
 const src = versionAssets(readFileSync(join(ROOT, 'index.html'), 'utf8'), version);
 writeFileSync(join(ROOT, 'index.html'), src);
 

@@ -1,0 +1,437 @@
+/* Zăpadă cu fizică, peste tot site-ul.
+ *
+ * Un singur <canvas> fix, peste pagină, care nu prinde click-uri
+ * (pointer-events: none). Fulgii cad, se leagănă și reacționează la:
+ *   - cursor / deget: sunt împinși din calea lui;
+ *   - scuturare: telefonul scuturat (devicemotion) sau fereastra mutată
+ *     brusc pe calculator aruncă fulgii în sus și dărâmă zăpada de pe butoane;
+ *   - scroll: vântul și o ușoară paralaxă.
+ * Pe butoane (SURFACES) fulgii se așază și formează un strat de nea. Cursorul
+ * sau degetul peste buton îl dărâmă, la fel scuturarea.
+ *
+ * Mișcarea redusă din sistem primește zăpadă mai puțină și mai lentă, nu zero:
+ * Andrei vrea ca zăpada să se vadă pe toate telefoanele.
+ * Se oprește singură după SNOW_UNTIL; butonul ❄ o oprește oricând.
+ */
+(function () {
+  'use strict';
+
+  var SNOW_UNTIL = new Date('2027-01-10T23:59:59+02:00');
+  if (Date.now() > SNOW_UNTIL) return;
+
+  var KEY_OFF = 'zapada-oprita';
+  var KEY_MOTION = 'zapada-miscare';
+  var SURFACES = '.btn-primary, .btn-ghost, .pkg-btn, .pkg-btn-custom, .next-page-btn, ' +
+    '.nav-cta, .nav-contact-secondary, .ig-link, .btn-link, .nl-btn, .rev-btn, ' +
+    '.mob-btn-primary, .mob-btn-secondary, .footer-cta, .dovada-link';
+  var BUCKET = 4;        // lățimea unei coloane din stratul de nea, în px
+  var PILE_MAX = 8;      // înălțimea maximă a stratului, în px
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse = window.matchMedia('(pointer: coarse)').matches;
+  var enabled = true;
+  try { enabled = localStorage.getItem(KEY_OFF) !== '1'; } catch (e) {}
+
+  var canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;' +
+    'pointer-events:none;z-index:8000;';
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  document.body.appendChild(canvas);
+
+  var W = 0, H = 0, dpr = 1;
+  var flakes = [];
+  var bits = [];            // fulgi desprinși din straturi, nu se reîntorc sus
+  var piles = new WeakMap();
+  var surfaces = [];        // elementele candidate, reîmprospătate din când în când
+  var live = [];            // cele vizibile acum: {el, l, t, r, w}
+  var wind = 0, windTarget = 0;
+  var pointer = { x: -999, y: -999, vx: 0, vy: 0, on: false, t: 0 };
+  var lastScroll = window.scrollY || 0;
+  var lastShake = 0;
+  var lastWinX = window.screenX, lastWinY = window.screenY;
+  var running = false, last = 0, clock = 0;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function targetCount() {
+    var n = Math.round(Math.min(150, Math.max(45, W / 9)));
+    if (coarse) n = Math.min(n, 75);
+    if (reduce) n = Math.round(n * 0.5);
+    return n;
+  }
+
+  function makeFlake(anywhere) {
+    var r = rand(1, 3.2);
+    return {
+      x: rand(0, W), y: anywhere ? rand(0, H) : rand(-30, -4),
+      vx: 0, vy: rand(20, 40), r: r, ph: rand(0, 6.28), fall: true
+    };
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = targetCount();
+    while (flakes.length < n) flakes.push(makeFlake(true));
+    if (flakes.length > n) flakes.length = n;
+  }
+
+  /* ── Suprafețe (butoane) ── */
+  function refreshSurfaces() {
+    surfaces = Array.prototype.slice.call(document.querySelectorAll(SURFACES));
+  }
+  function updateLive() {
+    live.length = 0;
+    for (var i = 0; i < surfaces.length; i++) {
+      var el = surfaces[i];
+      var r = el.getBoundingClientRect();
+      if (r.width < 36 || r.height < 16) continue;
+      if (r.top < 4 || r.top > H - 4 || r.right < 0 || r.left > W) continue;
+      if (visMap.get(el) === false) continue;
+      live.push({ el: el, l: r.left, t: r.top, r: r.right, w: r.width });
+    }
+  }
+  var visCheckAt = 0;
+  var visMap = new WeakMap();
+  function checkVisibility(now) {
+    // Butoanele ascunse (opacitate 0, pagină inactivă) nu primesc zăpadă.
+    if (now - visCheckAt < 300) return;
+    visCheckAt = now;
+    for (var i = 0; i < surfaces.length; i++) {
+      var cs = window.getComputedStyle(surfaces[i]);
+      visMap.set(surfaces[i], !(cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.5));
+    }
+  }
+  function pileOf(s) {
+    var n = Math.max(2, Math.ceil(s.w / BUCKET));
+    var p = piles.get(s.el);
+    if (!p || Math.abs(p.n - n) > 2) {
+      p = { n: n, h: new Float32Array(n), total: 0 };
+      piles.set(s.el, p);
+    }
+    return p;
+  }
+  function edge(i, n) {
+    // Marginile stratului coboară rotunjit, ca o căciulă de nea.
+    var x = (i + 0.5) / n;
+    return Math.pow(Math.sin(Math.PI * x), 0.55);
+  }
+  function releasePile(s, p, force) {
+    if (!p || p.total < 0.5) return;
+    var count = 0;
+    for (var i = 0; i < p.n; i++) {
+      var h = p.h[i];
+      if (h > 0.9 && count < 46) {
+        var k = Math.ceil(h / 1.6);
+        for (var j = 0; j < k && count < 46; j++) {
+          if (bits.length > 220) bits.shift();
+          bits.push({
+            x: s.l + i * BUCKET + rand(0, BUCKET), y: s.t - h * edge(i, p.n) + rand(-1, 1),
+            vx: rand(-70, 70) * (force || 1), vy: rand(-90, 20) * (force || 1),
+            r: rand(1.1, 2.4), ph: rand(0, 6.28), fall: false
+          });
+          count++;
+        }
+      }
+      p.h[i] = 0;
+    }
+    p.total = 0;
+  }
+
+  /* ── Impulsuri ── */
+  function shake(strength) {
+    var S = strength * (reduce ? 0.5 : 1);
+    var all = flakes.concat(bits);
+    for (var i = 0; i < all.length; i++) {
+      var f = all[i];
+      f.vx += rand(-1, 1) * S * (0.5 + f.r * 0.2);
+      f.vy -= rand(0.15, 1) * S * 0.7;
+    }
+    for (var j = 0; j < live.length; j++) releasePile(live[j], piles.get(live[j].el), 1.6);
+    windTarget = rand(-1, 1) * 90;
+  }
+  function onMotion(e) {
+    var a = e.accelerationIncludingGravity || e.acceleration;
+    if (!a || a.x == null) return;
+    var m = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+    onMotion.prev = onMotion.prev == null ? m : onMotion.prev;
+    var d = Math.abs(m - onMotion.prev);
+    onMotion.prev = m;
+    var now = Date.now();
+    if (d > 14 && now - lastShake > 350) {
+      lastShake = now;
+      shake(Math.min(700, 220 + d * 14));
+    }
+  }
+  var motionOn = false;
+  function listenMotion() {
+    if (motionOn) return;
+    window.addEventListener('devicemotion', onMotion);
+    motionOn = true;
+  }
+  function needsMotionPermission() {
+    return typeof window.DeviceMotionEvent !== 'undefined' &&
+      typeof window.DeviceMotionEvent.requestPermission === 'function';
+  }
+
+  /* ── Cursor / deget ── */
+  function pointTo(x, y) {
+    var now = performance.now();
+    var dt = Math.max(8, now - pointer.t) / 1000;
+    if (pointer.on) {
+      var vx = (x - pointer.x) / dt, vy = (y - pointer.y) / dt;
+      pointer.vx = pointer.vx * 0.6 + Math.max(-2500, Math.min(2500, vx)) * 0.4;
+      pointer.vy = pointer.vy * 0.6 + Math.max(-2500, Math.min(2500, vy)) * 0.4;
+    }
+    pointer.x = x; pointer.y = y; pointer.on = true; pointer.t = now;
+  }
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return; // degetul e urmărit prin touch*
+    pointTo(e.clientX, e.clientY);
+  }, { passive: true });
+  window.addEventListener('pointerleave', function () { pointer.on = false; });
+  document.addEventListener('mouseleave', function () { pointer.on = false; });
+  function touch(e) {
+    var t = e.touches && e.touches[0];
+    if (t) pointTo(t.clientX, t.clientY);
+  }
+  window.addEventListener('touchstart', touch, { passive: true });
+  window.addEventListener('touchmove', touch, { passive: true });
+  window.addEventListener('touchend', function () { pointer.on = false; pointer.vx = pointer.vy = 0; }, { passive: true });
+  window.addEventListener('touchcancel', function () { pointer.on = false; }, { passive: true });
+
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY || 0;
+    var dy = y - lastScroll;
+    lastScroll = y;
+    windTarget = Math.max(-120, Math.min(120, windTarget + dy * 0.25));
+    // Paralaxă mică: fulgii se mișcă puțin în sens opus derulării.
+    var k = reduce ? 0.04 : 0.12;
+    for (var i = 0; i < flakes.length; i++) flakes[i].y -= dy * k * (flakes[i].r / 3.2);
+  }, { passive: true });
+
+  /* ── Simularea ── */
+  var speed = reduce ? 0.6 : 1;
+  function step(f, dt, canSettle) {
+    var tvx = wind + Math.sin(clock * 0.9 + f.ph) * 14;
+    var tvy = (24 + f.r * 11) * speed;
+    var k1 = Math.min(1, dt * 1.6), k2 = Math.min(1, dt * 1.2);
+    f.vx += (tvx - f.vx) * k1;
+    f.vy += (tvy - f.vy) * k2;
+
+    if (pointer.on) {
+      var R = coarse ? 75 : 100;
+      var dx = f.x - pointer.x, dy = f.y - pointer.y;
+      var d2 = dx * dx + dy * dy;
+      if (d2 < R * R) {
+        var d = Math.sqrt(d2) || 1, q = 1 - d / R, g = q * q;
+        f.vx += (dx / d) * g * 1500 * dt + pointer.vx * q * 0.05 * dt * 20;
+        f.vy += (dy / d) * g * 1500 * dt + pointer.vy * q * 0.05 * dt * 20;
+      }
+    }
+
+    var py = f.y;
+    f.x += f.vx * dt;
+    f.y += f.vy * dt;
+
+    if (canSettle && f.vy > 0 && live.length) {
+      for (var i = 0; i < live.length; i++) {
+        var s = live[i];
+        if (f.x < s.l + 3 || f.x > s.r - 3) continue;
+        var p = pileOf(s);
+        var b = Math.min(p.n - 1, Math.max(0, Math.floor((f.x - s.l) / BUCKET)));
+        var top = s.t - p.h[b] * edge(b, p.n);
+        if (py <= top && f.y >= top - 0.5) {
+          if (p.h[b] < PILE_MAX) {
+            var add = 0.7 + f.r * 0.45;
+            p.h[b] = Math.min(PILE_MAX, p.h[b] + add);
+            if (b > 0) p.h[b - 1] = Math.min(PILE_MAX, p.h[b - 1] + add * 0.3);
+            if (b < p.n - 1) p.h[b + 1] = Math.min(PILE_MAX, p.h[b + 1] + add * 0.3);
+            p.total += add * 1.6;
+            return 'landed';
+          }
+          // Strat plin: fulgul alunecă pe lângă.
+          f.vx += rand(-40, 40);
+        }
+      }
+    }
+    return null;
+  }
+
+  function loop(now) {
+    if (!running) return;
+    var dt = Math.min(0.033, (now - last) / 1000 || 0.016);
+    last = now; clock += dt;
+
+    windTarget *= Math.pow(0.35, dt);
+    var gust = reduce ? 0 : Math.sin(clock * 0.31) * 16 + Math.sin(clock * 0.13 + 1) * 10;
+    wind += (windTarget + gust - wind) * Math.min(1, dt * 1.4);
+
+    // Fereastra mutată brusc pe calculator = scuturare.
+    var wx = window.screenX, wy = window.screenY;
+    var wd = Math.abs(wx - lastWinX) + Math.abs(wy - lastWinY);
+    lastWinX = wx; lastWinY = wy;
+    if (wd > 28 && wd < 800 && Date.now() - lastShake > 350) { lastShake = Date.now(); shake(360); }
+
+    checkVisibility(now);
+    updateLive();
+
+    // Cursor sau deget peste un buton: stratul de nea cade.
+    if (pointer.on) {
+      for (var a = 0; a < live.length; a++) {
+        var s = live[a];
+        if (pointer.x >= s.l - 4 && pointer.x <= s.r + 4 && pointer.y >= s.t - 16 && pointer.y <= s.t + 30) {
+          releasePile(s, piles.get(s.el), 1);
+        }
+      }
+    }
+
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.fillStyle = '#fff';
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      var res = step(f, dt, true);
+      if (res === 'landed' || f.y > H + 12 || f.x < -40 || f.x > W + 40) {
+        f.x = rand(0, W); f.y = rand(-30, -4); f.vx = 0; f.vy = rand(20, 40);
+        f.r = rand(1, 3.2);
+      }
+      ctx.globalAlpha = 0.45 + Math.min(0.5, f.r * 0.17);
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      ctx.fill();
+    }
+    for (var j = bits.length - 1; j >= 0; j--) {
+      var b2 = bits[j];
+      var r2 = step(b2, dt, true);
+      if (r2 === 'landed' || b2.y > H + 12 || b2.x < -40 || b2.x > W + 40) { bits.splice(j, 1); continue; }
+      ctx.globalAlpha = 0.9;
+      ctx.beginPath();
+      ctx.arc(b2.x, b2.y, b2.r, 0, 6.2832);
+      ctx.fill();
+    }
+
+    // Straturile de nea de pe butoane.
+    ctx.globalAlpha = 1;
+    for (var m = 0; m < live.length; m++) {
+      var sf = live[m], p = piles.get(sf.el);
+      if (!p || p.total < 0.4) continue;
+      ctx.beginPath();
+      ctx.moveTo(sf.l + 1, sf.t + 1);
+      for (var c = 0; c < p.n; c++) {
+        var hx = sf.l + (c + 0.5) * (sf.w / p.n);
+        ctx.lineTo(hx, sf.t - p.h[c] * edge(c, p.n));
+      }
+      ctx.lineTo(sf.r - 1, sf.t + 1);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(255,255,255,0.96)';
+      ctx.shadowColor = 'rgba(180,205,255,0.55)';
+      ctx.shadowBlur = 5;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  function start() {
+    if (running || !enabled || document.hidden) return;
+    running = true; last = performance.now();
+    canvas.style.display = '';
+    requestAnimationFrame(loop);
+  }
+  function stop() {
+    running = false;
+    ctx.clearRect(0, 0, W, H);
+  }
+
+  /* ── Butonul ❄ ── */
+  var style = document.createElement('style');
+  style.textContent =
+    '.zapada-btn{position:fixed;left:14px;bottom:14px;z-index:8001;width:42px;height:42px;' +
+    'border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,24,.72);' +
+    '-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;' +
+    'cursor:pointer;padding:0;transition:transform .2s ease,opacity .2s ease,border-color .2s ease;}' +
+    '.zapada-btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45);}' +
+    '.zapada-btn:focus-visible{outline:2px solid #5B8CFF;outline-offset:3px;}' +
+    '.zapada-btn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;}' +
+    '.zapada-btn.is-off{opacity:.55;}' +
+    '.zapada-btn.is-off::after{content:"";position:absolute;width:26px;height:2px;background:#fff;' +
+    'transform:rotate(-45deg);border-radius:2px;}' +
+    '.zapada-toast{position:fixed;left:14px;bottom:64px;z-index:8001;max-width:240px;padding:9px 13px;' +
+    'border-radius:12px;background:rgba(10,12,24,.92);border:1px solid rgba(255,255,255,.18);' +
+    'color:#fff;font:400 13.5px/1.4 "DM Sans",system-ui,sans-serif;opacity:0;transform:translateY(6px);' +
+    'transition:opacity .25s ease,transform .25s ease;pointer-events:none;}' +
+    '.zapada-toast.show{opacity:1;transform:none;}';
+  document.head.appendChild(style);
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'zapada-btn';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/>' +
+    '<path d="M9.5 3.6L12 6l2.5-2.4M9.5 20.4L12 18l2.5 2.4M2.6 9.6l3.3.5-.5-3.3M21.4 14.4l-3.3-.5.5 3.3M2.6 14.4l3.3-.5-.5 3.3M21.4 9.6l-3.3.5.5-3.3"/></svg>';
+  document.body.appendChild(btn);
+
+  var toast = document.createElement('div');
+  toast.className = 'zapada-toast';
+  toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+  var toastTimer = 0;
+  function say(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3800);
+  }
+
+  function paintButton() {
+    btn.classList.toggle('is-off', !enabled);
+    btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    btn.setAttribute('aria-label', enabled ? 'Oprește zăpada' : 'Pornește zăpada');
+    btn.title = enabled ? 'Oprește zăpada' : 'Pornește zăpada';
+  }
+  function setEnabled(on) {
+    enabled = on;
+    try { localStorage.setItem(KEY_OFF, on ? '0' : '1'); } catch (e) {}
+    paintButton();
+    if (on) start(); else stop();
+  }
+
+  btn.addEventListener('click', function () {
+    // iPhone: scuturarea cere o permisiune, iar ea se poate cere doar la o atingere.
+    var asked = false;
+    try { asked = localStorage.getItem(KEY_MOTION) === '1'; } catch (e) {}
+    if (enabled && needsMotionPermission() && !asked) {
+      window.DeviceMotionEvent.requestPermission().then(function (res) {
+        if (res === 'granted') {
+          try { localStorage.setItem(KEY_MOTION, '1'); } catch (e) {}
+          listenMotion();
+          say('Gata. Scutură telefonul și mișcă zăpada.');
+        } else {
+          say('Fără permisiune nu pot simți scuturarea. Zăpada merge și așa.');
+        }
+      }).catch(function () {});
+      return;
+    }
+    setEnabled(!enabled);
+  });
+
+  /* ── Pornire ── */
+  resize();
+  refreshSurfaces();
+  setInterval(refreshSurfaces, 1500);
+  paintButton();
+  window.addEventListener('resize', function () { resize(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else start();
+  });
+
+  // Fără permisiune (iPhone) evenimentele pur și simplu nu vin, deci ascultăm mereu.
+  listenMotion();
+
+  start();
+})();
