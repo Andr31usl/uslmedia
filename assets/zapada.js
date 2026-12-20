@@ -300,9 +300,30 @@
   // fereastră, deci ascultăm derularea oricărui element (capture). Cât timp
   // derulezi, stratul de nea de pe butoane stă ascuns: altfel tremura, pentru
   // că butoanele se mută mai repede decât se redesenează pânza.
-  document.addEventListener('scroll', function () {
+  // Fulgii merg odată cu pagina (Andrei, 21 dec 2026): când derulezi, peisajul
+  // se schimbă ca și cum ninsoarea ar fi în pagină. Cei din față (z mare) urcă
+  // aproape cât textul, cei din spate mai puțin (adâncime). Ce iese pe o parte
+  // intră pe cealaltă, ca să nu se golească ecranul.
+  var scrollPos = new WeakMap();
+  function scrollTopOf(t) {
+    return (t === document || t === document.documentElement || t === document.body)
+      ? (window.scrollY || window.pageYOffset || 0) : (t.scrollTop || 0);
+  }
+  document.addEventListener('scroll', function (e) {
     lastScrollAt = performance.now();
     if (coarse) { touchScrolling = true; pointer.on = false; pointer.vx = pointer.vy = 0; }
+    var t = e.target && e.target.nodeType === 1 ? e.target : document;
+    var y = scrollTopOf(t), prev = scrollPos.has(t) ? scrollPos.get(t) : y;
+    scrollPos.set(t, y);
+    var dy = y - prev;
+    if (!dy || Math.abs(dy) > H) return;
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y -= dy * (0.35 + 0.65 * f.z);
+      if (f.y < -30) f.y += H + 40;
+      else if (f.y > H + 10) f.y -= H + 40;
+    }
+    shards.length = 0;
   }, { passive: true, capture: true });
 
   /* ── Simularea ── */
