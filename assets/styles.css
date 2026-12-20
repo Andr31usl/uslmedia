@@ -5649,7 +5649,7 @@ nav.is-scrolled > .nav-cta { padding-top: 0.55rem; padding-bottom: 0.55rem; }
 .despre-santa {
   position: absolute;
   left: -3%;
-  top: -7%;
+  top: -15%;
   width: 44%;
   height: auto;
   transform: rotate(-40deg);
