@@ -5,7 +5,7 @@
  *   - cursor / deget: sunt împinși din calea lui;
  *   - scuturare: telefonul scuturat (devicemotion) sau fereastra mutată
  *     brusc pe calculator aruncă fulgii în sus și dărâmă zăpada de pe butoane;
- *   - scroll: vântul și o ușoară paralaxă.
+ *   - derularea nu îi mișcă (nici pe telefon, nici pe calculator).
  * Pe butoane (SURFACES) fulgii se așază și formează un strat de nea. Cursorul
  * sau degetul peste buton îl dărâmă, la fel scuturarea.
  *
@@ -249,16 +249,10 @@
   window.addEventListener('touchend', function () { pointer.on = false; pointer.vx = pointer.vy = 0; touchScrolling = false; }, { passive: true });
   window.addEventListener('touchcancel', function () { pointer.on = false; }, { passive: true });
 
+  // Zăpada nu reacționează la derulare, nici pe telefon, nici pe calculator
+  // (Andrei, 20 dec 2026): fără vânt și fără paralaxă când dai în jos sau sus.
   window.addEventListener('scroll', function () {
-    // Pe telefon zăpada nu reacționează la derulare (Andrei nu vrea).
-    if (coarse) { touchScrolling = true; lastScrollAt = performance.now(); pointer.on = false; pointer.vx = pointer.vy = 0; return; }
-    var y = window.scrollY || 0;
-    var dy = y - lastScroll;
-    lastScroll = y;
-    windTarget = Math.max(-120, Math.min(120, windTarget + dy * 0.25));
-    // Paralaxă mică: fulgii se mișcă puțin în sens opus derulării.
-    var k = reduce ? 0.04 : 0.12;
-    for (var i = 0; i < flakes.length; i++) flakes[i].y -= dy * k * (flakes[i].r / 3.2);
+    if (coarse) { touchScrolling = true; lastScrollAt = performance.now(); pointer.on = false; pointer.vx = pointer.vy = 0; }
   }, { passive: true });
 
   /* ── Simularea ── */
