@@ -1415,11 +1415,7 @@
       if (i) el.style.animationDelay = Math.min(i, REVEAL_MAX_STEPS) * REVEAL_STEP_MS + 'ms';
     });
 
-    // Cine a cerut mai puțină mișcare primește conținutul direct, fără intrare.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      els.forEach(function (el) { el.classList.add('in-view'); });
-      return;
-    }
+    // Mișcarea redusă primește aceeași intrare, dar mai blândă (vezi --mis în CSS).
 
     revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

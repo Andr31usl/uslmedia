@@ -3851,17 +3851,6 @@ html.js [data-reveal].in-view {
   }
   html { scroll-behavior: auto; }
 
-  /* Stările de start nu mai au ce anima, deci pornesc direct vizibile. */
-  html.js body:not(.is-loaded) .home-eyebrow,
-  html.js body:not(.is-loaded) .home-h1,
-  html.js body:not(.is-loaded) .home-sub,
-  html.js body:not(.is-loaded) .home-btns,
-  html.js body:not(.is-loaded) .home-stats,
-  html.js [data-reveal]:not(.in-view) {
-    opacity: 1;
-    transform: none;
-  }
-
   /* Fără plutire, puls sau glow care respiră. */
   .hero-dot, .orb, .hf-glow, .sf, .sf-dot,
   .eyebrow-dot, .clients-label::before, .testimoniale-label::before,
@@ -5363,11 +5352,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
    hover-ul butoanelor merge ca înainte. --intra e întârzierea pusă din
    app.js la schimbarea paginii, cât panoul de tranziție acoperă ecranul. */
 @keyframes asezare {
-  0%   { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)); }
-  65%  { opacity: 1; transform: translate(calc(var(--dx, 0px) * -0.07), calc(var(--dy, 0px) * -0.07)); }
+  0%   { opacity: 0; transform: translate(calc(var(--dx, 0px) * var(--mis, 1)), calc(var(--dy, 0px) * var(--mis, 1))); }
+  65%  { opacity: 1; transform: translate(calc(var(--dx, 0px) * var(--mis, 1) * -0.07), calc(var(--dy, 0px) * var(--mis, 1) * -0.07)); }
   100% { opacity: 1; transform: none; }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   html.js body:not(.is-loaded) .home-price { opacity: 0; }
 
   /* Prima pagină. Animația înlocuiește tranziția veche din hero. */
@@ -5613,4 +5602,25 @@ nav.is-scrolled > .nav-cta { padding-top: 0.55rem; padding-bottom: 0.55rem; }
 .pkg-grid .pkg.custom { grid-column: 1 / -1; }
 @media (min-width: 900px) {
   .pkg-grid .pkg.custom .pkg-feats { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+}
+
+/* Cine are „mișcare redusă” pornită primește tot intrarea textului, dar mai
+   blândă: aproape fără alunecare (--mis la 30%), doar apariție și o mișcare
+   mică. Farmecul rămâne, iar nimic nu mai zboară prin ecran. !important e
+   obligatoriu: regula globală pentru mișcare redusă pune duration 0.01ms cu
+   !important, iar aici selectorii sunt mai specifici și vin după ea. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --mis: 0.3; }
+  body.is-loaded .page.active .home-eyebrow,
+  body.is-loaded .page.active .home-h1,
+  body.is-loaded .page.active .home-sub,
+  body.is-loaded .page.active .home-price,
+  body.is-loaded .page.active .home-btns > *,
+  .page.active .anim,
+  html.js [data-reveal].in-view,
+  html.js .nav-links li,
+  html.js nav > .nav-cta {
+    animation-duration: 1s !important;
+    animation-iteration-count: 1 !important;
+  }
 }
