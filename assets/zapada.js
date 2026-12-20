@@ -23,7 +23,14 @@
   var KEY_MOTION = 'zapada-miscare';
   var SURFACES = '.btn-primary, .btn-ghost, .pkg-btn, .pkg-btn-custom, .next-page-btn, ' +
     '.nav-cta, .nav-contact-secondary, .ig-link, .btn-link, .nl-btn, .rev-btn, ' +
-    '.mob-btn-primary, .mob-btn-secondary, .footer-cta, .dovada-link';
+    '.mob-btn-primary, .mob-btn-secondary, .footer-cta, .dovada-link, ' +
+    // antet și logouri
+    '.logo-mark, .hamburger, .logo-tag, .footer-logo, ' +
+    // cartonașe, grafice, dreptunghiuri
+    '.pkg, .pkg-badge, .stat-item, .home-rez-chart-box, .home-rez-stat, .rez-chart-box, ' +
+    '.rez-chart-card, .rez-kpi, .rez-big, .rez-step, .rez-badge, .aside-card, .cert-card, ' +
+    '.dovada-card, .testi-card, .rev-card, .video-card, .contact-info-card, ' +
+    '.contact-form-card, .faq-item, .nl-card, .nl-tag, .video-tag, .rev-tag';
   var BUCKET = 4;        // lățimea unei coloane din stratul de nea, în px
   var PILE_MAX = 8;      // înălțimea maximă a stratului, în px
 
@@ -109,10 +116,11 @@
       if (r.width < 36 || r.height < 16) continue;
       if (r.top < 4 || r.top > H - 4 || r.right < 0 || r.left > W) continue;
       if (visMap.get(el) === false) continue;
-      live.push({ el: el, l: r.left, t: r.top, r: r.right, w: r.width, rad: radMap.get(el) || 0 });
+      var pm = el.classList.contains('logo-mark') ? 3.5 : Math.max(3, Math.min(PILE_MAX, r.height * 0.16));
+      live.push({ el: el, l: r.left, t: r.top, r: r.right, w: r.width, rad: radMap.get(el) || 0, pmax: pm });
     }
   }
-  var visCheckAt = 0;
+  var visCheckAt = 0, fixedAt = 0;
   var visMap = new WeakMap();
   var radMap = new WeakMap(); // raza colțurilor butonului: zăpada urmărește forma lui
 
@@ -129,13 +137,15 @@
     // Butoanele ascunse (opacitate 0, pagină inactivă) nu primesc zăpadă.
     if (now - visCheckAt < 300) return;
     visCheckAt = now;
+    var fixedStale = now - fixedAt > 3000;
     for (var i = 0; i < surfaces.length; i++) {
       var cs = window.getComputedStyle(surfaces[i]);
       visMap.set(surfaces[i], !(cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.5));
-      if (coarse) fixedMap.set(surfaces[i], isFixed(surfaces[i]));
+      if (coarse && (fixedStale || !fixedMap.has(surfaces[i]))) fixedMap.set(surfaces[i], isFixed(surfaces[i]));
       var bb = surfaces[i].getBoundingClientRect();
       radMap.set(surfaces[i], Math.min(parseFloat(cs.borderTopLeftRadius) || 0, bb.width / 2, bb.height / 2));
     }
+    if (fixedStale) fixedAt = now;
   }
   function pileOf(s) {
     var n = Math.max(2, Math.ceil(s.w / BUCKET));
@@ -284,11 +294,11 @@
         var b = Math.min(p.n - 1, Math.max(0, Math.floor((f.x - s.l) / BUCKET)));
         var top = sy(s, f.x) - p.h[b] * edge(b, p.n);
         if (py <= top && f.y >= top - 0.5) {
-          if (p.h[b] < PILE_MAX) {
+          if (p.h[b] < s.pmax) {
             var add = 0.7 + f.r * 0.45;
-            p.h[b] = Math.min(PILE_MAX, p.h[b] + add);
-            if (b > 0) p.h[b - 1] = Math.min(PILE_MAX, p.h[b - 1] + add * 0.3);
-            if (b < p.n - 1) p.h[b + 1] = Math.min(PILE_MAX, p.h[b + 1] + add * 0.3);
+            p.h[b] = Math.min(s.pmax, p.h[b] + add);
+            if (b > 0) p.h[b - 1] = Math.min(s.pmax, p.h[b - 1] + add * 0.3);
+            if (b < p.n - 1) p.h[b + 1] = Math.min(s.pmax, p.h[b + 1] + add * 0.3);
             p.total += add * 1.6;
             return 'landed';
           }
