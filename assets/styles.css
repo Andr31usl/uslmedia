@@ -5648,11 +5648,11 @@ nav.is-scrolled > .nav-cta { padding-top: 0.55rem; padding-bottom: 0.55rem; }
 /* ── Căciula de Moș Crăciun: pe marginea cercului alb, sus-stânga, nu pe cap ── */
 .despre-santa {
   position: absolute;
-  left: -6%;
-  top: -10%;
-  width: 52%;
+  left: -5%;
+  top: -13%;
+  width: 46%;
   height: auto;
-  transform: rotate(-28deg);
+  transform: rotate(-32deg);
   pointer-events: none;
   z-index: 2;
   filter: drop-shadow(0 5px 8px rgba(0,0,0,0.45));
