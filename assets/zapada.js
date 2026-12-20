@@ -92,11 +92,22 @@
       if (r.width < 36 || r.height < 16) continue;
       if (r.top < 4 || r.top > H - 4 || r.right < 0 || r.left > W) continue;
       if (visMap.get(el) === false) continue;
-      live.push({ el: el, l: r.left, t: r.top, r: r.right, w: r.width });
+      live.push({ el: el, l: r.left, t: r.top, r: r.right, w: r.width, rad: radMap.get(el) || 0 });
     }
   }
   var visCheckAt = 0;
   var visMap = new WeakMap();
+  var radMap = new WeakMap(); // raza colțurilor butonului: zăpada urmărește forma lui
+
+  // Înălțimea (y) a marginii de sus a butonului în punctul x: dreaptă la mijloc, curbă la colțuri.
+  function sy(s, x) {
+    var rr = s.rad;
+    if (!rr) return s.t;
+    var dx = Math.min(x - s.l, s.r - x);
+    if (dx >= rr) return s.t;
+    var u = rr - Math.max(0, dx);
+    return s.t + rr - Math.sqrt(Math.max(0, rr * rr - u * u));
+  }
   function checkVisibility(now) {
     // Butoanele ascunse (opacitate 0, pagină inactivă) nu primesc zăpadă.
     if (now - visCheckAt < 300) return;
@@ -104,6 +115,8 @@
     for (var i = 0; i < surfaces.length; i++) {
       var cs = window.getComputedStyle(surfaces[i]);
       visMap.set(surfaces[i], !(cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.5));
+      var bb = surfaces[i].getBoundingClientRect();
+      radMap.set(surfaces[i], Math.min(parseFloat(cs.borderTopLeftRadius) || 0, bb.width / 2, bb.height / 2));
     }
   }
   function pileOf(s) {
@@ -130,7 +143,7 @@
         for (var j = 0; j < k && count < 46; j++) {
           if (bits.length > 220) bits.shift();
           bits.push({
-            x: s.l + i * BUCKET + rand(0, BUCKET), y: s.t - h * edge(i, p.n) + rand(-1, 1),
+            x: s.l + i * BUCKET + rand(0, BUCKET), y: sy(s, s.l + i * BUCKET) - h * edge(i, p.n) + rand(-1, 1),
             vx: rand(-70, 70) * (force || 1), vy: rand(-90, 20) * (force || 1),
             r: rand(1.1, 2.4), ph: rand(0, 6.28), fall: false
           });
@@ -241,10 +254,11 @@
     if (canSettle && f.vy > 0 && live.length) {
       for (var i = 0; i < live.length; i++) {
         var s = live[i];
-        if (f.x < s.l + 3 || f.x > s.r - 3) continue;
+        var inset = Math.max(3, s.rad * 0.55);
+        if (f.x < s.l + inset || f.x > s.r - inset) continue;
         var p = pileOf(s);
         var b = Math.min(p.n - 1, Math.max(0, Math.floor((f.x - s.l) / BUCKET)));
-        var top = s.t - p.h[b] * edge(b, p.n);
+        var top = sy(s, f.x) - p.h[b] * edge(b, p.n);
         if (py <= top && f.y >= top - 0.5) {
           if (p.h[b] < PILE_MAX) {
             var add = 0.7 + f.r * 0.45;
@@ -315,25 +329,50 @@
       ctx.fill();
     }
 
-    // Straturile de nea de pe butoane.
+    // Straturile de nea de pe butoane: movile moi, care urmăresc marginea rotunjită.
     ctx.globalAlpha = 1;
+    ctx.fillStyle = 'rgba(255,255,255,0.97)';
+    ctx.shadowColor = 'rgba(190,210,255,0.4)';
+    ctx.shadowBlur = 3;
     for (var m = 0; m < live.length; m++) {
       var sf = live[m], p = piles.get(sf.el);
       if (!p || p.total < 0.4) continue;
-      ctx.beginPath();
-      ctx.moveTo(sf.l + 1, sf.t + 1);
-      for (var c = 0; c < p.n; c++) {
-        var hx = sf.l + (c + 0.5) * (sf.w / p.n);
-        ctx.lineTo(hx, sf.t - p.h[c] * edge(c, p.n));
+      var n = p.n, hs = new Array(n), cw = sf.w / n;
+      for (var q = 0; q < n; q++) {
+        var h0 = p.h[q] * edge(q, n);
+        var h1 = q > 0 ? p.h[q - 1] * edge(q - 1, n) : 0;
+        var h2 = q < n - 1 ? p.h[q + 1] * edge(q + 1, n) : 0;
+        var h3 = q > 1 ? p.h[q - 2] * edge(q - 2, n) : 0, h4 = q < n - 2 ? p.h[q + 2] * edge(q + 2, n) : 0;
+        hs[q] = (h0 * 3 + (h1 + h2) * 2 + h3 + h4) / 9 * 1.25;
       }
-      ctx.lineTo(sf.r - 1, sf.t + 1);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(255,255,255,0.96)';
-      ctx.shadowColor = 'rgba(180,205,255,0.55)';
-      ctx.shadowBlur = 5;
-      ctx.fill();
-      ctx.shadowBlur = 0;
+      var c0 = 0;
+      while (c0 < n) {
+        if (hs[c0] < 0.15) { c0++; continue; }
+        var c1 = c0;
+        while (c1 + 1 < n && hs[c1 + 1] >= 0.15) c1++;
+        // pornește și se termină la nivelul butonului, ca mușchiul unei movile
+        var pts = [{ x: sf.l + c0 * cw, y: sy(sf, sf.l + c0 * cw) }];
+        for (var c = c0; c <= c1; c++) {
+          var hx = sf.l + (c + 0.5) * cw;
+          pts.push({ x: hx, y: sy(sf, hx) - hs[c] });
+        }
+        var ex = sf.l + (c1 + 1) * cw;
+        pts.push({ x: ex, y: sy(sf, ex) });
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y + 1.5);
+        ctx.lineTo(pts[0].x, pts[0].y);
+        for (var k = 1; k < pts.length - 1; k++) {
+          var mx = (pts[k].x + pts[k + 1].x) / 2, my = (pts[k].y + pts[k + 1].y) / 2;
+          ctx.quadraticCurveTo(pts[k].x, pts[k].y, mx, my);
+        }
+        ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+        ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y + 1.5);
+        ctx.closePath();
+        ctx.fill();
+        c0 = c1 + 1;
+      }
     }
+    ctx.shadowBlur = 0;
 
     requestAnimationFrame(loop);
   }
