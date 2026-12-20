@@ -50,6 +50,7 @@
 
   var W = 0, H = 0, dpr = 1;
   var flakes = [];
+  var shards = [];          // cioburi de fulgi sparți cu mouse-ul
   var bits = [];            // fulgi desprinși din straturi, nu se reîntorc sus
   var piles = new WeakMap();
   var surfaces = [];        // elementele candidate, reîmprospătate din când în când
@@ -215,6 +216,18 @@
     var x = (i + 0.5) / n;
     return Math.pow(Math.sin(Math.PI * x), 0.55);
   }
+  function shatter(f) {
+    if (shards.length > 260) shards.splice(0, shards.length - 260);
+    var n = 5 + Math.floor(Math.random() * 3);
+    var sp = 70 + Math.min(220, Math.hypot(pointer.vx, pointer.vy) * 0.08);
+    for (var i = 0; i < n; i++) {
+      var a = (i / n) * 6.2832 + rand(-0.4, 0.4), v = sp * rand(0.5, 1.2);
+      var life = rand(0.35, 0.7);
+      shards.push({ x: f.x, y: f.y, vx: Math.cos(a) * v + pointer.vx * 0.04, vy: Math.sin(a) * v + pointer.vy * 0.04,
+        r: Math.max(0.5, f.r * rand(0.3, 0.5)), life: life, max: life });
+    }
+  }
+
   /* ── Impulsuri ── */
   function shake(strength) {
     var S = strength * (reduce ? 0.5 : 1);
@@ -302,8 +315,9 @@
     f.vx += (tvx - f.vx) * k1;
     f.vy += (tvy - f.vy) * k2;
 
-    if (pointer.on) {
-      var R = coarse ? 75 : 100;
+    // Pe calculator mouse-ul nu mai împinge fulgii: îi sparge (vezi shatter).
+    if (pointer.on && coarse) {
+      var R = 75;
       var dx = f.x - pointer.x, dy = f.y - pointer.y;
       var d2 = dx * dx + dy * dy;
       if (d2 < R * R) {
@@ -488,6 +502,11 @@
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       var res = step(f, dt, !scrolling);
+      // Mouse-ul (nu degetul) sparge fulgul pe care îl atinge (Andrei, 21 dec 2026).
+      if (!coarse && pointer.on && res !== 'landed') {
+        var hx = f.x - pointer.x, hy = f.y - pointer.y, hr = f.r + 14;
+        if (hx * hx + hy * hy < hr * hr) { shatter(f); res = 'landed'; }
+      }
       if (res === 'landed' || f.y > H + 12 || f.x < -40 || f.x > W + 40) {
         f.x = rand(0, W); f.y = rand(-30, -4); f.vx = 0; f.vy = rand(20, 40);
         depth(f);
@@ -507,6 +526,21 @@
       ctx.arc(b2.x, b2.y, b2.r, 0, 6.2832);
       ctx.fill();
     }
+
+    // Cioburile: zboară în toate părțile, cad puțin și se sting.
+    ctx.fillStyle = '#fff';
+    for (var c = shards.length - 1; c >= 0; c--) {
+      var sh = shards[c];
+      sh.life -= dt;
+      if (sh.life <= 0) { shards.splice(c, 1); continue; }
+      sh.vx *= Math.pow(0.08, dt); sh.vy = sh.vy * Math.pow(0.08, dt) + 260 * dt;
+      sh.x += sh.vx * dt; sh.y += sh.vy * dt;
+      ctx.globalAlpha = Math.min(1, sh.life / sh.max) * 0.95;
+      ctx.beginPath();
+      ctx.arc(sh.x, sh.y, sh.r, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
 
     // Pe telefon, stratul de nea stă pe o pânză care derulează odată cu pagina (fără întârziere);
     // pe calculator se desenează aici, pe pânza fixă.
