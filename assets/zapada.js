@@ -256,7 +256,8 @@
   }, { passive: true });
 
   /* ── Simularea ── */
-  var speed = reduce ? 0.6 : 1;
+  // Cădere mai lentă (Andrei, 20 dec 2026): 60% din viteza de dinainte.
+  var speed = reduce ? 0.4 : 0.6;
   function step(f, dt, canSettle) {
     var tvx = wind + Math.sin(clock * 0.9 + f.ph) * 14;
     var tvy = (24 + f.r * 11) * speed;
