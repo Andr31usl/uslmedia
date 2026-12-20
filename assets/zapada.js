@@ -62,12 +62,23 @@
     return n;
   }
 
+  // Adâncime: fulgii îndepărtați sunt mai mici, mai șterși și o parte din ei gri.
+  function depth(f) {
+    var z = rand(0.4, 1);
+    f.z = z;
+    f.r = Math.max(0.8, rand(1, 3.2) * (0.55 + 0.45 * z));
+    var grey = Math.random() < (z < 0.7 ? 0.7 : 0.3);
+    var g = Math.round(rand(135, 195));
+    f.col = grey ? 'rgb(' + g + ',' + g + ',' + (g + 8) + ')' : '#fff';
+  }
+
   function makeFlake(anywhere) {
-    var r = rand(1, 3.2);
-    return {
+    var f = {
       x: rand(0, W), y: anywhere ? rand(0, H) : rand(-30, -4),
-      vx: 0, vy: rand(20, 40), r: r, ph: rand(0, 6.28), fall: true
+      vx: 0, vy: rand(20, 40), r: 1, ph: rand(0, 6.28), fall: true
     };
+    depth(f);
+    return f;
   }
 
   function resize() {
@@ -326,9 +337,10 @@
       var res = step(f, dt, true);
       if (res === 'landed' || f.y > H + 12 || f.x < -40 || f.x > W + 40) {
         f.x = rand(0, W); f.y = rand(-30, -4); f.vx = 0; f.vy = rand(20, 40);
-        f.r = rand(1, 3.2);
+        depth(f);
       }
-      ctx.globalAlpha = 0.45 + Math.min(0.5, f.r * 0.17);
+      ctx.fillStyle = f.col;
+      ctx.globalAlpha = (0.4 + Math.min(0.45, f.r * 0.15)) * (0.5 + 0.5 * f.z);
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, 6.2832);
       ctx.fill();
