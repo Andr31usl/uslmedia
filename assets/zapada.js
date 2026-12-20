@@ -108,17 +108,63 @@
   /* ── Suprafețe (butoane) ── */
   function refreshSurfaces() {
     surfaces = Array.prototype.slice.call(document.querySelectorAll(SURFACES));
+    for (var i = 0; i < surfaces.length; i++) {
+      var el = surfaces[i];
+      if (el.tagName === 'IMG' && !profMap.has(el)) {
+        profMap.set(el, null);
+        if (el.complete && el.naturalWidth) buildProfile(el);
+        else el.addEventListener('load', buildProfile.bind(null, el), { once: true });
+      }
+    }
+  }
+
+  // Logoul e o imagine: zăpada stă doar pe literele albastre (MEDIA), pe
+  // marginea lor de sus, nu pe dreptunghiul imaginii, unde ar pluti în aer
+  // (Andrei, 20 dec 2026). Profilul dă, pe coloane, cât de jos începe litera
+  // (0..1 din înălțime); -1 = acolo nu e nicio literă albastră.
+  var profMap = new WeakMap();
+  var PROF_COLS = 240;
+  function buildProfile(img) {
+    try {
+      var cw = PROF_COLS, ch = Math.max(8, Math.round(cw * img.naturalHeight / img.naturalWidth));
+      var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+      var g = c.getContext('2d'); g.drawImage(img, 0, 0, cw, ch);
+      var d = g.getImageData(0, 0, cw, ch).data, prof = new Float32Array(cw);
+      for (var x = 0; x < cw; x++) {
+        prof[x] = -1;
+        for (var y = 0; y < ch; y++) {
+          var o = (y * cw + x) * 4;
+          if (d[o + 3] < 140) continue;
+          if (d[o + 2] > d[o] + 60) prof[x] = y / ch; // albastru = MEDIA
+          break;
+        }
+      }
+      // Doar creștetul literelor: nu în golurile din M și A și nici pe
+      // punctele albastre răzlețe de sus.
+      var top = 2;
+      for (var t = 0; t < cw; t++) if (prof[t] >= 0.15 && prof[t] < top) top = prof[t];
+      for (var u = 0; u < cw; u++) if (prof[u] < 0.15 || prof[u] > top + 0.12) prof[u] = -1;
+      // Coloanele izolate (margini antialiasate) nu țin zăpadă.
+      for (var k = 1; k < cw - 1; k++) if (prof[k] >= 0 && prof[k - 1] < 0 && prof[k + 1] < 0) prof[k] = -1;
+      profMap.set(img, prof);
+    } catch (e) { profMap.set(img, null); }
   }
   function updateLive() {
     live.length = 0;
+    var nb = document.querySelector('nav');
+    var navBottom = nb ? nb.getBoundingClientRect().bottom : 0;
     for (var i = 0; i < surfaces.length; i++) {
       var el = surfaces[i];
       var r = el.getBoundingClientRect();
       if (r.width < 36 || r.height < 16) continue;
       if (r.top < 4 || r.top > H - 4 || r.right < 0 || r.left > W) continue;
       if (visMap.get(el) === false) continue;
+      // Ce a ajuns sub bara de sus nu primește zăpadă (se vedea peste meniu).
+      if (r.top < navBottom && !el.closest('nav')) continue;
+      var prof = null;
+      if (el.tagName === 'IMG') { prof = profMap.get(el); if (!prof) continue; }
       var pm = el.classList.contains('logo-mark') ? 3.5 : Math.max(3, Math.min(PILE_MAX, r.height * 0.16));
-      live.push({ el: el, l: r.left, t: r.top, r: r.right, w: r.width, rad: radMap.get(el) || 0, pmax: pm });
+      live.push({ el: el, l: r.left, t: r.top, r: r.right, w: r.width, rad: prof ? 0 : (radMap.get(el) || 0), pmax: pm, prof: prof, hh: r.height });
     }
   }
   var visCheckAt = 0, fixedAt = 0;
@@ -126,7 +172,13 @@
   var radMap = new WeakMap(); // raza colțurilor butonului: zăpada urmărește forma lui
 
   // Înălțimea (y) a marginii de sus a butonului în punctul x: dreaptă la mijloc, curbă la colțuri.
+  // Pentru o imagine cu profil: null acolo unde nu e literă (nu se așază nimic).
   function sy(s, x) {
+    if (s.prof) {
+      var pi = Math.floor((x - s.l) / s.w * s.prof.length);
+      if (pi < 0 || pi >= s.prof.length || s.prof[pi] < 0) return null;
+      return s.t + s.prof[pi] * s.hh;
+    }
     var rr = s.rad;
     if (!rr) return s.t;
     var dx = Math.min(x - s.l, s.r - x);
@@ -157,33 +209,12 @@
     }
     return p;
   }
+  function edgeOf(s, i, n) { return s.prof ? 1 : edge(i, n); }
   function edge(i, n) {
     // Marginile stratului coboară rotunjit, ca o căciulă de nea.
     var x = (i + 0.5) / n;
     return Math.pow(Math.sin(Math.PI * x), 0.55);
   }
-  function releasePile(s, p, force) {
-    if (!p || p.total < 0.5) return;
-    var count = 0;
-    for (var i = 0; i < p.n; i++) {
-      var h = p.h[i];
-      if (h > 0.9 && count < 46) {
-        var k = Math.ceil(h / 1.6);
-        for (var j = 0; j < k && count < 46; j++) {
-          if (bits.length > 220) bits.shift();
-          bits.push({
-            x: s.l + i * BUCKET + rand(0, BUCKET), y: sy(s, s.l + i * BUCKET) - h * edge(i, p.n) + rand(-1, 1),
-            vx: rand(-70, 70) * (force || 1), vy: rand(-90, 20) * (force || 1),
-            r: rand(1.1, 2.4), ph: rand(0, 6.28), fall: false
-          });
-          count++;
-        }
-      }
-      p.h[i] = 0;
-    }
-    p.total = 0;
-  }
-
   /* ── Impulsuri ── */
   function shake(strength) {
     var S = strength * (reduce ? 0.5 : 1);
@@ -193,7 +224,7 @@
       f.vx += rand(-1, 1) * S * (0.5 + f.r * 0.2);
       f.vy -= rand(0.15, 1) * S * 0.7;
     }
-    for (var j = 0; j < live.length; j++) releasePile(live[j], piles.get(live[j].el), 1.6);
+    for (var j = 0; j < live.length; j++) { var sp = piles.get(live[j].el); if (sp) { sp.h.fill(0); sp.total = 0; } }
     windTarget = rand(-1, 1) * 90;
   }
   function onMotion(e) {
@@ -252,9 +283,14 @@
 
   // Zăpada nu reacționează la derulare, nici pe telefon, nici pe calculator
   // (Andrei, 20 dec 2026): fără vânt și fără paralaxă când dai în jos sau sus.
-  window.addEventListener('scroll', function () {
-    if (coarse) { touchScrolling = true; lastScrollAt = performance.now(); pointer.on = false; pointer.vx = pointer.vy = 0; }
-  }, { passive: true });
+  // Pe calculator paginile derulează în propriul container (.page), nu în
+  // fereastră, deci ascultăm derularea oricărui element (capture). Cât timp
+  // derulezi, stratul de nea de pe butoane stă ascuns: altfel tremura, pentru
+  // că butoanele se mută mai repede decât se redesenează pânza.
+  document.addEventListener('scroll', function () {
+    lastScrollAt = performance.now();
+    if (coarse) { touchScrolling = true; pointer.on = false; pointer.vx = pointer.vy = 0; }
+  }, { passive: true, capture: true });
 
   /* ── Simularea ── */
   // Cădere mai lentă (Andrei, 20 dec 2026): 60% din viteza de dinainte.
@@ -288,10 +324,13 @@
         if (f.x < s.l + inset || f.x > s.r - inset) continue;
         var p = pileOf(s);
         var b = Math.min(p.n - 1, Math.max(0, Math.floor((f.x - s.l) / BUCKET)));
-        var top = sy(s, f.x) - p.h[b] * edge(b, p.n);
+        var base = sy(s, f.x);
+        if (base === null) continue;
+        var top = base - p.h[b] * edgeOf(s, b, p.n);
         if (py <= top && f.y >= top - 0.5) {
           if (p.h[b] < s.pmax) {
-            var add = 0.7 + f.r * 0.45;
+            // Se depune încet (Andrei, 20 dec 2026): cam o treime din cât era.
+            var add = (0.7 + f.r * 0.45) * 0.35;
             p.h[b] = Math.min(s.pmax, p.h[b] + add);
             if (b > 0) p.h[b - 1] = Math.min(s.pmax, p.h[b - 1] + add * 0.3);
             if (b < p.n - 1) p.h[b + 1] = Math.min(s.pmax, p.h[b + 1] + add * 0.3);
@@ -351,7 +390,9 @@
       if (!p || p.total < 0.4 || visMap.get(el) === false || fixedMap.get(el)) continue;
       var r = el.getBoundingClientRect();
       if (r.width < 36 || r.height < 16) continue;
-      list.push({ el: el, l: r.left, t: r.top + sy0, r: r.right, w: r.width, rad: radMap.get(el) || 0 });
+      var pf = el.tagName === 'IMG' ? profMap.get(el) : null;
+      if (el.tagName === 'IMG' && !pf) continue;
+      list.push({ el: el, l: r.left, t: r.top + sy0, r: r.right, w: r.width, rad: pf ? 0 : (radMap.get(el) || 0), prof: pf, hh: r.height });
     }
     dctx.setTransform(docDpr, 0, 0, docDpr, 0, 0);
     dctx.clearRect(0, 0, W, docH);
@@ -369,11 +410,13 @@
       if (!p || p.total < 0.4) continue;
       var n = p.n, hs = new Array(n), cw = sf.w / n;
       for (var q = 0; q < n; q++) {
-        var h0 = p.h[q] * edge(q, n);
-        var h1 = q > 0 ? p.h[q - 1] * edge(q - 1, n) : 0;
-        var h2 = q < n - 1 ? p.h[q + 1] * edge(q + 1, n) : 0;
-        var h3 = q > 1 ? p.h[q - 2] * edge(q - 2, n) : 0, h4 = q < n - 2 ? p.h[q + 2] * edge(q + 2, n) : 0;
+        var h0 = p.h[q] * edgeOf(sf, q, n);
+        var h1 = q > 0 ? p.h[q - 1] * edgeOf(sf, q - 1, n) : 0;
+        var h2 = q < n - 1 ? p.h[q + 1] * edgeOf(sf, q + 1, n) : 0;
+        var h3 = q > 1 ? p.h[q - 2] * edgeOf(sf, q - 2, n) : 0, h4 = q < n - 2 ? p.h[q + 2] * edgeOf(sf, q + 2, n) : 0;
         hs[q] = (h0 * 3 + (h1 + h2) * 2 + h3 + h4) / 9 * 1.25;
+        // Pe logo: zăpada nu trece peste golurile dintre litere.
+        if (sf.prof && sy(sf, sf.l + (q + 0.5) * cw) === null) hs[q] = 0;
       }
       var c0 = 0;
       while (c0 < n) {
@@ -381,13 +424,15 @@
         var c1 = c0;
         while (c1 + 1 < n && hs[c1 + 1] >= 0.15) c1++;
         // pornește și se termină la nivelul butonului, ca mușchiul unei movile
-        var pts = [{ x: sf.l + c0 * cw, y: sy(sf, sf.l + c0 * cw) }];
+        var y0 = sy(sf, sf.l + c0 * cw); if (y0 === null) y0 = sy(sf, sf.l + (c0 + 0.5) * cw);
+        var pts = [{ x: sf.l + c0 * cw, y: y0 }];
         for (var c = c0; c <= c1; c++) {
           var hx = sf.l + (c + 0.5) * cw;
           pts.push({ x: hx, y: sy(sf, hx) - hs[c] });
         }
         var ex = sf.l + (c1 + 1) * cw;
-        pts.push({ x: ex, y: sy(sf, ex) });
+        var ye = sy(sf, ex); if (ye === null) ye = sy(sf, sf.l + (c1 + 0.5) * cw);
+        pts.push({ x: ex, y: ye });
         g.beginPath();
         g.moveTo(pts[0].x, pts[0].y + 1.5);
         g.lineTo(pts[0].x, pts[0].y);
@@ -420,7 +465,7 @@
     lastWinX = wx; lastWinY = wy;
     if (wd > 28 && wd < 800 && Date.now() - lastShake > 350) { lastShake = Date.now(); shake(360); }
 
-    var scrolling = coarse && now - lastScrollAt < 350;
+    var scrolling = now - lastScrollAt < 350;
     checkVisibility(now);
     updateLive();
 
@@ -429,7 +474,10 @@
       for (var a = 0; a < live.length; a++) {
         var s = live[a];
         if (pointer.x >= s.l - 4 && pointer.x <= s.r + 4 && pointer.y >= s.t - 16 && pointer.y <= s.t + 30) {
-          releasePile(s, piles.get(s.el), 1);
+          // Stratul doar dispare: fulgii desprinși se adunau grămadă în jurul
+          // cursorului (Andrei, 20 dec 2026).
+          var hp = piles.get(s.el);
+          if (hp && hp.total > 0) { hp.h.fill(0); hp.total = 0; }
         }
       }
     }
@@ -462,7 +510,8 @@
 
     // Pe telefon, stratul de nea stă pe o pânză care derulează odată cu pagina (fără întârziere);
     // pe calculator se desenează aici, pe pânza fixă.
-    drawPiles(ctx, coarse ? live.filter(function (x) { return fixedMap.get(x.el); }) : live);
+    drawPiles(ctx, coarse ? live.filter(function (x) { return fixedMap.get(x.el); })
+      : scrolling ? live.filter(function (x) { return x.el.closest('nav'); }) : live);
     if (coarse) docPiles(now, scrolling);
 
     requestAnimationFrame(loop);
