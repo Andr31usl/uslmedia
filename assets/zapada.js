@@ -35,7 +35,7 @@
   var canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   canvas.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;' +
-    'pointer-events:none;z-index:8000;';
+    'pointer-events:none;z-index:8000;will-change:transform;transform:translateZ(0);';
   var ctx = canvas.getContext('2d');
   if (!ctx) return;
   document.body.appendChild(canvas);
@@ -215,6 +215,7 @@
   window.addEventListener('pointerleave', function () { pointer.on = false; });
   document.addEventListener('mouseleave', function () { pointer.on = false; });
   var touchScrolling = false;
+  var lastScrollAt = -9999; // pe telefon: ultima derulare; cât timp derulezi, stratul de nea stă ascuns
   function touch(e) {
     // Dacă degetul derulează pagina, zăpada nu reacționează la el.
     if (touchScrolling) return;
@@ -228,7 +229,7 @@
 
   window.addEventListener('scroll', function () {
     // Pe telefon zăpada nu reacționează la derulare (Andrei nu vrea).
-    if (coarse) { touchScrolling = true; pointer.on = false; pointer.vx = pointer.vy = 0; return; }
+    if (coarse) { touchScrolling = true; lastScrollAt = performance.now(); pointer.on = false; pointer.vx = pointer.vy = 0; return; }
     var y = window.scrollY || 0;
     var dy = y - lastScroll;
     lastScroll = y;
@@ -302,8 +303,10 @@
     lastWinX = wx; lastWinY = wy;
     if (wd > 28 && wd < 800 && Date.now() - lastShake > 350) { lastShake = Date.now(); shake(360); }
 
+    var scrolling = coarse && now - lastScrollAt < 350;
     checkVisibility(now);
     updateLive();
+    if (scrolling) live.length = 0; // butoanele se mișcă mai repede decât pânza: fără straturi cât derulezi
 
     // Cursor sau deget peste un buton: stratul de nea cade.
     if (pointer.on) {
