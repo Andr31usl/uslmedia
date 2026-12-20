@@ -132,6 +132,7 @@
     for (var i = 0; i < surfaces.length; i++) {
       var cs = window.getComputedStyle(surfaces[i]);
       visMap.set(surfaces[i], !(cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.5));
+      if (coarse) fixedMap.set(surfaces[i], isFixed(surfaces[i]));
       var bb = surfaces[i].getBoundingClientRect();
       radMap.set(surfaces[i], Math.min(parseFloat(cs.borderTopLeftRadius) || 0, bb.width / 2, bb.height / 2));
     }
@@ -299,69 +300,66 @@
     return null;
   }
 
-  function loop(now) {
-    if (!running) return;
-    var dt = Math.min(0.033, (now - last) / 1000 || 0.016);
-    last = now; clock += dt;
 
-    windTarget *= Math.pow(0.35, dt);
-    var gust = reduce ? 0 : Math.sin(clock * 0.31) * 16 + Math.sin(clock * 0.13 + 1) * 10;
-    wind += (windTarget + gust - wind) * Math.min(1, dt * 1.4);
-
-    // Fereastra mutată brusc pe calculator = scuturare.
-    var wx = window.screenX, wy = window.screenY;
-    var wd = Math.abs(wx - lastWinX) + Math.abs(wy - lastWinY);
-    lastWinX = wx; lastWinY = wy;
-    if (wd > 28 && wd < 800 && Date.now() - lastShake > 350) { lastShake = Date.now(); shake(360); }
-
-    var scrolling = coarse && now - lastScrollAt < 350;
-    checkVisibility(now);
-    updateLive();
-    if (scrolling) live.length = 0; // butoanele se mișcă mai repede decât pânza: fără straturi cât derulezi
-
-    // Cursor sau deget peste un buton: stratul de nea cade.
-    if (pointer.on) {
-      for (var a = 0; a < live.length; a++) {
-        var s = live[a];
-        if (pointer.x >= s.l - 4 && pointer.x <= s.r + 4 && pointer.y >= s.t - 16 && pointer.y <= s.t + 30) {
-          releasePile(s, piles.get(s.el), 1);
-        }
-      }
+  /* ── Pe telefon: stratul de nea stă pe o pânză care derulează cu pagina ── */
+  var fixedMap = new WeakMap();
+  var docCanvas = null, dctx = null, docH = 0, docDpr = 1, lastDocDraw = 0, docDirty = true;
+  function isFixed(el) {
+    for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
+      var pos = window.getComputedStyle(n).position;
+      if (pos === 'fixed' || pos === 'sticky') return true;
     }
-
-    ctx.clearRect(0, 0, W, H);
-
-    ctx.fillStyle = '#fff';
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      var res = step(f, dt, true);
-      if (res === 'landed' || f.y > H + 12 || f.x < -40 || f.x > W + 40) {
-        f.x = rand(0, W); f.y = rand(-30, -4); f.vx = 0; f.vy = rand(20, 40);
-        depth(f);
-      }
-      ctx.fillStyle = f.col;
-      ctx.globalAlpha = (0.4 + Math.min(0.45, f.r * 0.15)) * (0.5 + 0.5 * f.z);
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, 6.2832);
-      ctx.fill();
+    return false;
+  }
+  function measureDoc() {
+    if (!coarse) return;
+    if (!docCanvas) {
+      docCanvas = document.createElement('canvas');
+      docCanvas.setAttribute('aria-hidden', 'true');
+      docCanvas.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;z-index:7999;';
+      dctx = docCanvas.getContext('2d');
+      document.body.appendChild(docCanvas);
     }
-    for (var j = bits.length - 1; j >= 0; j--) {
-      var b2 = bits[j];
-      var r2 = step(b2, dt, true);
-      if (r2 === 'landed' || b2.y > H + 12 || b2.x < -40 || b2.x > W + 40) { bits.splice(j, 1); continue; }
-      ctx.globalAlpha = 0.9;
-      ctx.beginPath();
-      ctx.arc(b2.x, b2.y, b2.r, 0, 6.2832);
-      ctx.fill();
+    // Îl micșorăm întâi, ca să nu împiedice pagina să se scurteze.
+    docCanvas.style.height = '0px';
+    var D = Math.min(9000, Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
+    var dd = Math.min(dpr, 2);
+    while (W * dd * D * dd > 14e6 && dd > 1) dd -= 0.25;
+    docCanvas.style.width = W + 'px';
+    docCanvas.style.height = D + 'px';
+    if (D !== docH || dd !== docDpr || docCanvas.width !== Math.round(W * dd)) {
+      docH = D; docDpr = dd;
+      docCanvas.width = Math.round(W * dd);
+      docCanvas.height = Math.round(D * dd);
+      docDirty = true;
     }
+  }
+  function docPiles(now, scrolling) {
+    if (!dctx || scrolling || now - lastDocDraw < 120) return;
+    lastDocDraw = now;
+    var sy0 = window.scrollY || window.pageYOffset || 0;
+    var list = [];
+    for (var i = 0; i < surfaces.length; i++) {
+      var el = surfaces[i];
+      var p = piles.get(el);
+      if (!p || p.total < 0.4 || visMap.get(el) === false || fixedMap.get(el)) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width < 36 || r.height < 16) continue;
+      list.push({ el: el, l: r.left, t: r.top + sy0, r: r.right, w: r.width, rad: radMap.get(el) || 0 });
+    }
+    dctx.setTransform(docDpr, 0, 0, docDpr, 0, 0);
+    dctx.clearRect(0, 0, W, docH);
+    drawPiles(dctx, list);
+  }
 
-    // Straturile de nea de pe butoane: movile moi, care urmăresc marginea rotunjită.
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = 'rgba(255,255,255,0.97)';
-    ctx.shadowColor = 'rgba(190,210,255,0.4)';
-    ctx.shadowBlur = 3;
-    for (var m = 0; m < live.length; m++) {
-      var sf = live[m], p = piles.get(sf.el);
+  // Straturile de nea de pe butoane: movile moi, care urmăresc marginea rotunjită.
+  function drawPiles(g, list) {
+    g.globalAlpha = 1;
+    g.fillStyle = 'rgba(255,255,255,0.97)';
+    g.shadowColor = 'rgba(190,210,255,0.4)';
+    g.shadowBlur = 3;
+    for (var m = 0; m < list.length; m++) {
+      var sf = list[m], p = piles.get(sf.el);
       if (!p || p.total < 0.4) continue;
       var n = p.n, hs = new Array(n), cw = sf.w / n;
       for (var q = 0; q < n; q++) {
@@ -384,21 +382,82 @@
         }
         var ex = sf.l + (c1 + 1) * cw;
         pts.push({ x: ex, y: sy(sf, ex) });
-        ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y + 1.5);
-        ctx.lineTo(pts[0].x, pts[0].y);
+        g.beginPath();
+        g.moveTo(pts[0].x, pts[0].y + 1.5);
+        g.lineTo(pts[0].x, pts[0].y);
         for (var k = 1; k < pts.length - 1; k++) {
           var mx = (pts[k].x + pts[k + 1].x) / 2, my = (pts[k].y + pts[k + 1].y) / 2;
-          ctx.quadraticCurveTo(pts[k].x, pts[k].y, mx, my);
+          g.quadraticCurveTo(pts[k].x, pts[k].y, mx, my);
         }
-        ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
-        ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y + 1.5);
-        ctx.closePath();
-        ctx.fill();
+        g.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+        g.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y + 1.5);
+        g.closePath();
+        g.fill();
         c0 = c1 + 1;
       }
     }
-    ctx.shadowBlur = 0;
+    g.shadowBlur = 0;
+  }
+
+  function loop(now) {
+    if (!running) return;
+    var dt = Math.min(0.033, (now - last) / 1000 || 0.016);
+    last = now; clock += dt;
+
+    windTarget *= Math.pow(0.35, dt);
+    var gust = reduce ? 0 : Math.sin(clock * 0.31) * 16 + Math.sin(clock * 0.13 + 1) * 10;
+    wind += (windTarget + gust - wind) * Math.min(1, dt * 1.4);
+
+    // Fereastra mutată brusc pe calculator = scuturare.
+    var wx = window.screenX, wy = window.screenY;
+    var wd = Math.abs(wx - lastWinX) + Math.abs(wy - lastWinY);
+    lastWinX = wx; lastWinY = wy;
+    if (wd > 28 && wd < 800 && Date.now() - lastShake > 350) { lastShake = Date.now(); shake(360); }
+
+    var scrolling = coarse && now - lastScrollAt < 350;
+    checkVisibility(now);
+    updateLive();
+
+    // Cursor sau deget peste un buton: stratul de nea cade.
+    if (pointer.on) {
+      for (var a = 0; a < live.length; a++) {
+        var s = live[a];
+        if (pointer.x >= s.l - 4 && pointer.x <= s.r + 4 && pointer.y >= s.t - 16 && pointer.y <= s.t + 30) {
+          releasePile(s, piles.get(s.el), 1);
+        }
+      }
+    }
+
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.fillStyle = '#fff';
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      var res = step(f, dt, !scrolling);
+      if (res === 'landed' || f.y > H + 12 || f.x < -40 || f.x > W + 40) {
+        f.x = rand(0, W); f.y = rand(-30, -4); f.vx = 0; f.vy = rand(20, 40);
+        depth(f);
+      }
+      ctx.fillStyle = f.col;
+      ctx.globalAlpha = (0.4 + Math.min(0.45, f.r * 0.15)) * (0.5 + 0.5 * f.z);
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      ctx.fill();
+    }
+    for (var j = bits.length - 1; j >= 0; j--) {
+      var b2 = bits[j];
+      var r2 = step(b2, dt, !scrolling);
+      if (r2 === 'landed' || b2.y > H + 12 || b2.x < -40 || b2.x > W + 40) { bits.splice(j, 1); continue; }
+      ctx.globalAlpha = 0.9;
+      ctx.beginPath();
+      ctx.arc(b2.x, b2.y, b2.r, 0, 6.2832);
+      ctx.fill();
+    }
+
+    // Pe telefon, stratul de nea stă pe o pânză care derulează odată cu pagina (fără întârziere);
+    // pe calculator se desenează aici, pe pânza fixă.
+    drawPiles(ctx, coarse ? live.filter(function (x) { return fixedMap.get(x.el); }) : live);
+    if (coarse) docPiles(now, scrolling);
 
     requestAnimationFrame(loop);
   }
@@ -488,9 +547,10 @@
   /* ── Pornire ── */
   resize();
   refreshSurfaces();
-  setInterval(refreshSurfaces, 1500);
+  setInterval(function () { refreshSurfaces(); measureDoc(); }, 1500);
+  measureDoc();
   paintButton();
-  window.addEventListener('resize', function () { resize(); });
+  window.addEventListener('resize', function () { resize(); measureDoc(); });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stop(); else start();
   });
