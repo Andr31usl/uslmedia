@@ -5652,7 +5652,7 @@ nav.is-scrolled > .nav-cta { padding-top: 0.55rem; padding-bottom: 0.55rem; }
   top: -13%;
   width: 46%;
   height: auto;
-  transform: rotate(-32deg);
+  transform: scaleX(-1) rotate(-6deg);
   pointer-events: none;
   z-index: 2;
   filter: drop-shadow(0 5px 8px rgba(0,0,0,0.45));
