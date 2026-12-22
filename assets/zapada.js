@@ -2,13 +2,14 @@
  *
  * Un singur <canvas> fix, peste pagină, care nu prinde click-uri
  * (pointer-events: none). Fulgii cad, se leagănă și reacționează la:
- *   - mouse: fulgul atins se sparge în cioburi; degetul îi împinge;
+ *   - mouse: fulgii atinși și neaua de pe butoane se spulberă haotic;
+ *     degetul împinge fulgii;
  *   - scuturare: telefonul scuturat (devicemotion) sau fereastra mutată
  *     brusc pe calculator aruncă fulgii în sus și dărâmă zăpada de pe butoane;
  *   - derulare: cât timp derulezi nu mai cad, stau prinși de pagină, iar
  *     zăpada de pe butoane rămâne pe ele.
  * Pe butoane (SURFACES) fulgii se așază și formează un strat de nea. Cursorul
- * sau degetul peste buton îl dărâmă, la fel scuturarea.
+ * sau degetul îl spulberă doar pe unde trece; scuturarea îl dărâmă tot.
  *
  * Mișcarea redusă din sistem primește zăpadă mai puțină și mai lentă, nu zero:
  * Andrei vrea ca zăpada să se vadă pe toate telefoanele.
@@ -51,7 +52,7 @@
 
   var W = 0, H = 0, dpr = 1;
   var flakes = [];
-  var shards = [];          // cioburi de fulgi sparți cu mouse-ul
+  var shards = [];          // praful de nea spulberat cu mouse-ul
   var bits = [];            // fulgi desprinși din straturi, nu se reîntorc sus
   var piles = new WeakMap();
   var surfaces = [];        // elementele candidate, reîmprospătate din când în când
@@ -224,16 +225,51 @@
     var x = (i + 0.5) / n;
     return Math.pow(Math.sin(Math.PI * x), 0.55);
   }
-  function shatter(f) {
-    if (shards.length > 260) shards.splice(0, shards.length - 260);
-    var n = 5 + Math.floor(Math.random() * 3);
-    var sp = 70 + Math.min(220, Math.hypot(pointer.vx, pointer.vy) * 0.08);
-    for (var i = 0; i < n; i++) {
-      var a = (i / n) * 6.2832 + rand(-0.4, 0.4), v = sp * rand(0.5, 1.2);
-      var life = rand(0.35, 0.7);
-      shards.push({ x: f.x, y: f.y, vx: Math.cos(a) * v + pointer.vx * 0.04, vy: Math.sin(a) * v + pointer.vy * 0.04,
-        r: Math.max(0.5, f.r * rand(0.3, 0.5)), life: life, max: life });
+  // Praf de nea spulberat: fiecare fir pleacă în altă direcție, cu altă viteză și
+  // cu vârtejul lui. Praful nu se așază și nu e tras după mouse, ca să nu se
+  // adune grămadă sub cursor (Andrei, 23 dec 2026).
+  var DUST_MAX = coarse ? 220 : 420;
+  function dust(x, y, r, n, power) {
+    if (reduce) { n = Math.ceil(n / 2); power *= 0.5; }
+    for (var i = 0; i < n && shards.length < DUST_MAX; i++) {
+      var a = rand(0, 6.2832), k = Math.random();
+      var v = power * (0.45 + 1.5 * k * k); // cele mai multe scurt, câteva departe
+      var life = rand(0.4, 1.15);
+      shards.push({ x: x + rand(-3, 3), y: y + rand(-3, 3),
+        vx: Math.cos(a) * v + pointer.vx * rand(0, 0.09),
+        vy: Math.sin(a) * v - power * 0.25 + pointer.vy * rand(0, 0.09),
+        r: Math.max(0.5, r * rand(0.35, 0.95)), life: life, max: life,
+        ph: rand(0, 6.28), w: rand(5, 13), sw: rand(120, 620) });
     }
+  }
+  function gustPower() { return 110 + Math.min(230, Math.hypot(pointer.vx, pointer.vy) * 0.11); }
+  function shatter(f) { dust(f.x, f.y, f.r * 0.6, 5 + Math.floor(Math.random() * 4), gustPower()); }
+
+  // Distanța la pătrat de la un punct la drumul (ax,ay)+(ex,ey) făcut de mouse.
+  function pathDist2(x, y, ax, ay, ex, ey, el2) {
+    var u = el2 ? Math.max(0, Math.min(1, ((x - ax) * ex + (y - ay) * ey) / el2)) : 0;
+    var dx = x - ax - ex * u, dy = y - ay - ey * u;
+    return dx * dx + dy * dy;
+  }
+  // Spulberă stratul de pe un buton doar pe unde a trecut mouse-ul, cu margine neregulată.
+  function blowPile(s, ax, ay, ex, ey, el2) {
+    var p = piles.get(s.el);
+    if (!p || p.total <= 0) return;
+    if (Math.max(ax, ax + ex) < s.l - 40 || Math.min(ax, ax + ex) > s.r + 40) return;
+    var cw = s.w / p.n, total = 0;
+    for (var b = 0; b < p.n; b++) {
+      var h = p.h[b];
+      if (h > 0) {
+        var bx = s.l + (b + 0.5) * cw, by = sy(s, bx), R = rand(24, 38);
+        if (by !== null && pathDist2(bx, by, ax, ay, ex, ey, el2) < R * R) {
+          p.h[b] = 0;
+          if (h > 0.5) dust(bx, by - h * 0.5, rand(1.2, 2.4), h > 3 ? 2 : 1, gustPower());
+          continue;
+        }
+      }
+      total += p.h[b];
+    }
+    p.total = total;
   }
 
   /* ── Impulsuri ── */
@@ -557,27 +593,22 @@
     checkVisibility(now);
     updateLive();
 
-    // Cursor sau deget peste un buton: stratul de nea cade.
-    if (pointer.on && !scrolling) {
-      for (var a = 0; a < live.length; a++) {
-        var s = live[a];
-        if (pointer.x >= s.l - 4 && pointer.x <= s.r + 4 && pointer.y >= s.t - 16 && pointer.y <= s.t + 30) {
-          // Stratul doar dispare: fulgii desprinși se adunau grămadă în jurul
-          // cursorului (Andrei, 20 dec 2026).
-          var hp = piles.get(s.el);
-          if (hp && hp.total > 0) { hp.h.fill(0); hp.total = 0; }
-        }
-      }
-    }
+    // Mouse-ul oprit nu mai suflă: viteza ținută minte se stinge repede.
+    var still = Math.pow(0.004, dt);
+    pointer.vx *= still; pointer.vy *= still;
+
+    // Drumul mouse-ului de la cadrul trecut: și o mișcare rapidă spulberă tot ce
+    // a atins, nu doar ce e sub cursor în clipa desenării.
+    var act = pointer.on && !scrolling, hit = act && !coarse;
+    var ax = sweep.on ? sweep.x : pointer.x, ay = sweep.on ? sweep.y : pointer.y;
+    var ex = pointer.x - ax, ey = pointer.y - ay, el2 = ex * ex + ey * ey;
+    sweep.x = pointer.x; sweep.y = pointer.y; sweep.on = act;
+    if (act) for (var a = 0; a < live.length; a++) blowPile(live[a], ax, ay, ex, ey, el2);
 
     ctx.clearRect(0, 0, W, H);
 
-    // Drumul mouse-ului de la cadrul trecut: și o mișcare rapidă sparge tot ce
-    // a atins, nu doar ce e sub cursor în clipa desenării.
-    var hit = !coarse && pointer.on && !scrolling;
-    var ax = sweep.on ? sweep.x : pointer.x, ay = sweep.on ? sweep.y : pointer.y;
-    var ex = pointer.x - ax, ey = pointer.y - ay, el2 = ex * ex + ey * ey;
-    sweep.x = pointer.x; sweep.y = pointer.y; sweep.on = hit;
+    // Rafala mouse-ului: cu cât îl miști mai repede, cu atât învârte mai mult în jur.
+    var gusty = hit ? Math.min(1, Math.sqrt(el2) / 30) * (reduce ? 0.4 : 1) : 0;
 
     ctx.fillStyle = '#fff';
     for (var i = 0; i < flakes.length; i++) {
@@ -585,9 +616,13 @@
       var res = calm > 0 ? step(f, dt * calm, !scrolling) : null;
       // Mouse-ul (nu degetul) sparge fulgul pe care îl atinge (Andrei, 21 dec 2026).
       if (hit && res !== 'landed') {
-        var u = el2 ? Math.max(0, Math.min(1, ((f.x - ax) * ex + (f.y - ay) * ey) / el2)) : 0;
-        var hx = f.x - ax - ex * u, hy = f.y - ay - ey * u, hr = f.r + 14;
-        if (hx * hx + hy * hy < hr * hr) { shatter(f); res = 'landed'; broken = true; }
+        var d2 = pathDist2(f.x, f.y, ax, ay, ex, ey, el2), hr = f.r + 14;
+        if (d2 < hr * hr) { shatter(f); res = 'landed'; broken = true; }
+        else if (gusty && d2 < 8100) {
+          // Fulgii din apropiere sunt aruncați aiurea, nu împinși în fața mouse-ului.
+          var gq = (1 - Math.sqrt(d2) / 90) * gusty * 130, ga = rand(0, 6.2832);
+          f.vx += Math.cos(ga) * gq; f.vy += Math.sin(ga) * gq;
+        }
       }
       if (res === 'landed' || f.y > H + 12 || f.x < -40 || f.x > W + 40) {
         // Cei sparți revin răsfirați, nu toți odată într-un rând.
@@ -610,13 +645,20 @@
       ctx.fill();
     }
 
-    // Cioburile: zboară în toate părțile, cad puțin și se sting.
+    // Praful: zboară în toate părțile, se răsucește, cade puțin și se stinge.
     ctx.fillStyle = '#fff';
+    var drag = Math.pow(0.12, dt);
     for (var c = shards.length - 1; c >= 0; c--) {
       var sh = shards[c];
       sh.life -= dt;
       if (sh.life <= 0) { shards.splice(c, 1); continue; }
-      sh.vx *= Math.pow(0.08, dt); sh.vy = sh.vy * Math.pow(0.08, dt) + 260 * dt;
+      var tw = clock * sh.w + sh.ph;
+      sh.vx = sh.vx * drag + Math.sin(tw) * sh.sw * dt + wind * dt;
+      sh.vy = sh.vy * drag + Math.cos(tw * 1.3) * sh.sw * dt + 130 * dt;
+      if (act) { // nimic nu rămâne sub cursor
+        var px = sh.x - pointer.x, py = sh.y - pointer.y, pd = Math.sqrt(px * px + py * py) || 1;
+        if (pd < 34) { sh.vx += px / pd * 1400 * dt; sh.vy += py / pd * 1400 * dt; }
+      }
       sh.x += sh.vx * dt; sh.y += sh.vy * dt;
       ctx.globalAlpha = Math.min(1, sh.life / sh.max) * 0.95;
       ctx.beginPath();
