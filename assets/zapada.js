@@ -2,10 +2,11 @@
  *
  * Un singur <canvas> fix, peste pagină, care nu prinde click-uri
  * (pointer-events: none). Fulgii cad, se leagănă și reacționează la:
- *   - cursor / deget: sunt împinși din calea lui;
+ *   - mouse: fulgul atins se sparge în cioburi; degetul îi împinge;
  *   - scuturare: telefonul scuturat (devicemotion) sau fereastra mutată
  *     brusc pe calculator aruncă fulgii în sus și dărâmă zăpada de pe butoane;
- *   - derularea nu îi mișcă (nici pe telefon, nici pe calculator).
+ *   - derulare: cât timp derulezi nu mai cad, stau prinși de pagină, iar
+ *     zăpada de pe butoane rămâne pe ele.
  * Pe butoane (SURFACES) fulgii se așază și formează un strat de nea. Cursorul
  * sau degetul peste buton îl dărâmă, la fel scuturarea.
  *
@@ -57,6 +58,8 @@
   var live = [];            // cele vizibile acum: {el, l, t, r, w}
   var wind = 0, windTarget = 0;
   var pointer = { x: -999, y: -999, vx: 0, vy: 0, on: false, t: 0 };
+  var sweep = { x: 0, y: 0, on: false }; // unde era mouse-ul la cadrul trecut
+  var calm = 1;             // 1 = ninge normal, 0 = pe loc (cât timp derulezi)
   var lastScroll = window.scrollY || 0;
   var lastShake = 0;
   var lastWinX = window.screenX, lastWinY = window.screenY;
@@ -108,7 +111,12 @@
 
   /* ── Suprafețe (butoane) ── */
   function refreshSurfaces() {
-    surfaces = Array.prototype.slice.call(document.querySelectorAll(SURFACES));
+    // Doar pagina deschisă: celelalte secțiuni stau ascunse în același document
+    // și măsurarea lor la fiecare cadru sacada animația.
+    surfaces = Array.prototype.slice.call(document.querySelectorAll(SURFACES)).filter(function (el) {
+      var pg = el.closest('.page');
+      return !pg || pg.classList.contains('active');
+    });
     for (var i = 0; i < surfaces.length; i++) {
       var el = surfaces[i];
       if (el.tagName === 'IMG' && !profMap.has(el)) {
@@ -195,7 +203,7 @@
     for (var i = 0; i < surfaces.length; i++) {
       var cs = window.getComputedStyle(surfaces[i]);
       visMap.set(surfaces[i], !(cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.5));
-      if (coarse && (fixedStale || !fixedMap.has(surfaces[i]))) fixedMap.set(surfaces[i], isFixed(surfaces[i]));
+      if ((coarse && fixedStale) || !fixedMap.has(surfaces[i])) fixedMap.set(surfaces[i], isFixed(surfaces[i]));
       var bb = surfaces[i].getBoundingClientRect();
       radMap.set(surfaces[i], Math.min(parseFloat(cs.borderTopLeftRadius) || 0, bb.width / 2, bb.height / 2));
     }
@@ -298,8 +306,9 @@
   // (Andrei, 20 dec 2026): fără vânt și fără paralaxă când dai în jos sau sus.
   // Pe calculator paginile derulează în propriul container (.page), nu în
   // fereastră, deci ascultăm derularea oricărui element (capture). Cât timp
-  // derulezi, stratul de nea de pe butoane stă ascuns: altfel tremura, pentru
-  // că butoanele se mută mai repede decât se redesenează pânza.
+  // derulezi, stratul de nea se mută pe o pânză din pagină (pagePiles), ca să
+  // rămână lipit de butoane fără să tremure.
+  // Cât timp derulezi, fulgii nu mai cad (Andrei, 22 dec 2026): vezi calm în loop.
   // Fulgii merg odată cu pagina (Andrei, 21 dec 2026): când derulezi, peisajul
   // se schimbă ca și cum ninsoarea ar fi în pagină. Cei din față (z mare) urcă
   // aproape cât textul, cei din spate mai puțin (adâncime). Ce iese pe o parte
@@ -310,7 +319,9 @@
       ? (window.scrollY || window.pageYOffset || 0) : (t.scrollTop || 0);
   }
   document.addEventListener('scroll', function (e) {
+    var started = performance.now() - lastScrollAt > 350;
     lastScrollAt = performance.now();
+    if (!coarse && started) pagePiles();
     if (coarse) { touchScrolling = true; pointer.on = false; pointer.vx = pointer.vy = 0; }
     var t = e.target && e.target.nodeType === 1 ? e.target : document;
     var y = scrollTopOf(t), prev = scrollPos.has(t) ? scrollPos.get(t) : y;
@@ -320,7 +331,7 @@
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       f.y -= dy * (0.35 + 0.65 * f.z);
-      if (f.y < -30) f.y += H + 40;
+      if (f.y < -30 && dy > 0) f.y += H + 40;
       else if (f.y > H + 10) f.y -= H + 40;
     }
     shards.length = 0;
@@ -386,6 +397,8 @@
   var docCanvas = null, dctx = null, docH = 0, docDpr = 1, lastDocDraw = 0, docDirty = true;
   function isFixed(el) {
     for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
+      // Pe calculator .page stă într-un container fix, dar conținutul ei derulează.
+      if (n.classList.contains('page')) return false;
       var pos = window.getComputedStyle(n).position;
       if (pos === 'fixed' || pos === 'sticky') return true;
     }
@@ -432,6 +445,43 @@
     dctx.setTransform(docDpr, 0, 0, docDpr, 0, 0);
     dctx.clearRect(0, 0, W, docH);
     drawPiles(dctx, list);
+  }
+
+  /* ── Pe calculator: cât timp derulezi, stratul stă pe o pânză din .page ── */
+  var pageCanvas = null, pctx = null;
+  function pagePiles() {
+    var host = document.querySelector('.page.active');
+    if (!host) return;
+    if (!pageCanvas) {
+      pageCanvas = document.createElement('canvas');
+      pageCanvas.setAttribute('aria-hidden', 'true');
+      pageCanvas.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;z-index:7999;display:none;';
+      pctx = pageCanvas.getContext('2d');
+    }
+    pageCanvas.style.display = 'none'; // să nu intre în măsurarea paginii
+    if (pageCanvas.parentNode !== host) host.appendChild(pageCanvas);
+    var hr = host.getBoundingClientRect(), top = host.scrollTop, list = [];
+    var PW = host.clientWidth, PH = Math.min(9000, host.scrollHeight), d = dpr;
+    while (PW * d * PH * d > 14e6 && d > 1) d -= 0.25;
+    for (var i = 0; i < surfaces.length; i++) {
+      var el = surfaces[i], p = piles.get(el);
+      if (!p || p.total < 0.4 || visMap.get(el) === false || fixedMap.get(el) || !host.contains(el)) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width < 36 || r.height < 16) continue;
+      var pf = el.tagName === 'IMG' ? profMap.get(el) : null;
+      if (el.tagName === 'IMG' && !pf) continue;
+      list.push({ el: el, l: r.left - hr.left, t: r.top - hr.top + top, r: r.right - hr.left, w: r.width,
+        rad: pf ? 0 : (radMap.get(el) || 0), prof: pf, hh: r.height });
+    }
+    var cw = Math.round(PW * d), ch = Math.round(PH * d);
+    if (pageCanvas.width !== cw || pageCanvas.height !== ch) {
+      pageCanvas.width = cw; pageCanvas.height = ch;
+      pageCanvas.style.width = PW + 'px'; pageCanvas.style.height = PH + 'px';
+    }
+    pctx.setTransform(d, 0, 0, d, 0, 0);
+    pctx.clearRect(0, 0, PW, PH);
+    drawPiles(pctx, list);
+    pageCanvas.style.display = 'block';
   }
 
   // Straturile de nea de pe butoane: movile moi, care urmăresc marginea rotunjită.
@@ -501,11 +551,14 @@
     if (wd > 28 && wd < 800 && Date.now() - lastShake > 350) { lastShake = Date.now(); shake(360); }
 
     var scrolling = now - lastScrollAt < 350;
+    // Se oprește imediat când derulezi și repornește lin după.
+    calm = scrolling ? 0 : Math.min(1, calm + dt * 1.6);
+    if (!scrolling && pageCanvas && pageCanvas.style.display !== 'none') pageCanvas.style.display = 'none';
     checkVisibility(now);
     updateLive();
 
     // Cursor sau deget peste un buton: stratul de nea cade.
-    if (pointer.on) {
+    if (pointer.on && !scrolling) {
       for (var a = 0; a < live.length; a++) {
         var s = live[a];
         if (pointer.x >= s.l - 4 && pointer.x <= s.r + 4 && pointer.y >= s.t - 16 && pointer.y <= s.t + 30) {
@@ -519,17 +572,26 @@
 
     ctx.clearRect(0, 0, W, H);
 
+    // Drumul mouse-ului de la cadrul trecut: și o mișcare rapidă sparge tot ce
+    // a atins, nu doar ce e sub cursor în clipa desenării.
+    var hit = !coarse && pointer.on && !scrolling;
+    var ax = sweep.on ? sweep.x : pointer.x, ay = sweep.on ? sweep.y : pointer.y;
+    var ex = pointer.x - ax, ey = pointer.y - ay, el2 = ex * ex + ey * ey;
+    sweep.x = pointer.x; sweep.y = pointer.y; sweep.on = hit;
+
     ctx.fillStyle = '#fff';
     for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      var res = step(f, dt, !scrolling);
+      var f = flakes[i], broken = false;
+      var res = calm > 0 ? step(f, dt * calm, !scrolling) : null;
       // Mouse-ul (nu degetul) sparge fulgul pe care îl atinge (Andrei, 21 dec 2026).
-      if (!coarse && pointer.on && res !== 'landed') {
-        var hx = f.x - pointer.x, hy = f.y - pointer.y, hr = f.r + 14;
-        if (hx * hx + hy * hy < hr * hr) { shatter(f); res = 'landed'; }
+      if (hit && res !== 'landed') {
+        var u = el2 ? Math.max(0, Math.min(1, ((f.x - ax) * ex + (f.y - ay) * ey) / el2)) : 0;
+        var hx = f.x - ax - ex * u, hy = f.y - ay - ey * u, hr = f.r + 14;
+        if (hx * hx + hy * hy < hr * hr) { shatter(f); res = 'landed'; broken = true; }
       }
       if (res === 'landed' || f.y > H + 12 || f.x < -40 || f.x > W + 40) {
-        f.x = rand(0, W); f.y = rand(-30, -4); f.vx = 0; f.vy = rand(20, 40);
+        // Cei sparți revin răsfirați, nu toți odată într-un rând.
+        f.x = rand(0, W); f.y = rand(broken ? -H * 0.4 : -30, -4); f.vx = 0; f.vy = rand(20, 40);
         depth(f);
       }
       ctx.fillStyle = f.col;
@@ -540,7 +602,7 @@
     }
     for (var j = bits.length - 1; j >= 0; j--) {
       var b2 = bits[j];
-      var r2 = step(b2, dt, !scrolling);
+      var r2 = calm > 0 ? step(b2, dt * calm, !scrolling) : null;
       if (r2 === 'landed' || b2.y > H + 12 || b2.x < -40 || b2.x > W + 40) { bits.splice(j, 1); continue; }
       ctx.globalAlpha = 0.9;
       ctx.beginPath();
