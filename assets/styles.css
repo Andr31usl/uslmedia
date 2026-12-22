@@ -5645,15 +5645,20 @@ nav.is-scrolled > .nav-cta { padding-top: 0.55rem; padding-bottom: 0.55rem; }
   .dda-card { padding: 1.5rem 1.25rem; }
 }
 
-/* ── Căciula de Moș Crăciun: pe marginea cercului alb, sus-stânga, nu pe cap ── */
-.despre-santa {
+/* ── Căciula de Moș Crăciun pe cap (sezonier: de scos după sărbători, cu
+   <img class="despre-hat"> din index.html și assets/icoane/caciula-craciun.png).
+   Procentele sunt din lățimea pozei (pătrată, 500x500), deci căciula stă pe cap
+   la orice mărime și iese puțin peste cerc. ── */
+.despre-hat {
   position: absolute;
-  left: -5%;
-  top: -13%;
-  width: 46%;
+  left: 29.5%;
+  top: -16.1%;
+  width: 50.6%;
   height: auto;
-  transform: scaleX(-1) rotate(-6deg);
   pointer-events: none;
   z-index: 2;
-  filter: drop-shadow(0 5px 8px rgba(0,0,0,0.45));
+}
+/* Loc deasupra pentru căciula care iese din cerc, ca să nu atingă titlul. */
+.despre-photo-row:has(.despre-hat) {
+  padding-top: 1.25rem;
 }
