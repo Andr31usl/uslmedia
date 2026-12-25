@@ -5709,3 +5709,11 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
 @media (min-width: 769px) and (max-width: 959px) {
   .tema-btn { width: 34px; height: 34px; margin-left: 0.3rem; }
 }
+
+/* Pe telefon logoul se vede doar sus de tot: bara e transparentă și textul
+   paginii trecea pe sub el (Andrei, 26 dec 2026). Butoanele rămân, au fond
+   plin. Cu meniul deschis logoul revine, acolo nu e nimic dedesubt. */
+@media (max-width: 768px) {
+  nav .logo { transition: opacity 160ms ease, visibility 160ms; }
+  nav.is-scrolled:not(:has(.hamburger.open)) .logo { opacity: 0; visibility: hidden; }
+}

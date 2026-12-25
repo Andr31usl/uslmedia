@@ -499,6 +499,10 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
+  /* Pe telefon bara pleacă odată cu pagina: e transparentă și textul ar trece
+     pe sub logo. */
+  @media (max-width: 768px) { header { position: relative; } }
+
   @media (max-width: 560px) {
     header { padding: 18px 18px; }
     .container { padding: 52px 16px 90px; }

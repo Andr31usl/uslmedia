@@ -1296,6 +1296,8 @@
   // + overflow-y:auto), așa că ascultăm și scroll-ul din faza de captură — doar
   // așa prindem evenimentul, el nu urcă până la window. Citirea poziției se
   // face o singură dată pe cadru, prin requestAnimationFrame.
+  // Pe telefon pragul e mai mic: acolo logoul se ascunde la derulare și trebuie
+  // să dispară înainte să ajungă textul la el.
   var SCROLLED_AT = 50;
 
   function navScrollTop() {
@@ -1307,7 +1309,7 @@
   function syncNavScrolled() {
     var navEl = document.querySelector('nav');
     if (!navEl) return;
-    navEl.classList.toggle('is-scrolled', navScrollTop() > SCROLLED_AT);
+    navEl.classList.toggle('is-scrolled', navScrollTop() > (isMobileNav() ? 24 : SCROLLED_AT));
     // Bara e transparentă: pe tema deschisă, peste banda cu clienți și footer
     // (negre) textele ei trebuie să fie albe.
     var y = navEl.offsetHeight / 2;
