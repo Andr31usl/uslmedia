@@ -43,20 +43,23 @@
   /* Tema deschisă, aleasă din butonul de pe site (assets/tema.js). */
   html[data-tema="light"] {
     color-scheme: light;
-    --black: #F5F7FC;
-    --white: #0B1020;
-    --accent-bg: #E3EAFF;
-    --grey: #FFFFFF;
-    --mid: #EDF1FB;
-    --text-dim: #55617C;
-    --border: #D3DBEC;
+    --black: #FFFFFF;
+    --white: #0A0A0C;
+    --accent-bg: #FFFFFF;
+    --grey: #F5F5F7;
+    --mid: #ECECEF;
+    --text-dim: #55575E;
+    --border: #D6D7DB;
     --error: #C81E1E;
     --green: #15803D;
   }
-  html[data-tema="light"] .logo-mark {
-    object-position: -9999px 0;
-    background: url(/assets/icoane/logo-orizontal-lat-site-inchis.png) center / 100% 100% no-repeat;
-  }
+  /* Logo-ul original e pentru negru, deci bara de sus rămâne neagră. */
+  html[data-tema="light"] header { --black: #000000; --white: #eef2f8; --text-dim: #B4BACB; --mid: #2A3145; --border: #000000; }
+  html[data-tema="light"] .orb, html[data-tema="light"] .sf-play { display: none; }
+  html[data-tema="light"] .sf { border-color: rgba(10,10,12,0.1); }
+  html[data-tema="light"] .sf-dot { background: #2251E0; }
+  html[data-tema="light"] .container input, html[data-tema="light"] .container textarea { background: #fff; }
+  html[data-tema="light"] .opt.selected { box-shadow: inset 0 0 0 1px #2251E0; }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 

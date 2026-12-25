@@ -66,7 +66,7 @@
   var lastWinX = window.screenX, lastWinY = window.screenY;
   var running = false, last = 0, clock = 0;
 
-  // Pe tema deschisă neaua albă nu s-ar vedea: fulgii și straturile iau un albastru pal.
+  // Pe tema deschisă neaua albă nu s-ar vedea: fulgii devin gri deschis, iar straturile rămân albe, cu umbră.
   var lumina = false;
   function citesteTema() { lumina = document.documentElement.getAttribute('data-tema') === 'light'; }
   citesteTema();
@@ -89,7 +89,7 @@
     var grey = Math.random() < (z < 0.7 ? 0.7 : 0.3);
     var g = Math.round(rand(135, 195));
     f.col = grey ? 'rgb(' + g + ',' + g + ',' + (g + 8) + ')' : '#fff';
-    f.colLumina = grey ? 'rgb(150,172,222)' : 'rgb(104,140,222)';
+    f.colLumina = grey ? 'rgb(222,224,229)' : 'rgb(200,203,210)';
   }
 
   function makeFlake(anywhere) {
@@ -530,8 +530,8 @@
   // Straturile de nea de pe butoane: movile moi, care urmăresc marginea rotunjită.
   function drawPiles(g, list) {
     g.globalAlpha = 1;
-    g.fillStyle = lumina ? 'rgba(207,221,250,0.98)' : 'rgba(255,255,255,0.97)';
-    g.shadowColor = lumina ? 'rgba(50,84,170,0.55)' : 'rgba(190,210,255,0.4)';
+    g.fillStyle = 'rgba(255,255,255,0.97)';
+    g.shadowColor = lumina ? 'rgba(10,10,12,0.5)' : 'rgba(190,210,255,0.4)';
     g.shadowBlur = 3;
     for (var m = 0; m < list.length; m++) {
       var sf = list[m], p = piles.get(sf.el);
@@ -617,7 +617,7 @@
     // Rafala mouse-ului: cu cât îl miști mai repede, cu atât învârte mai mult în jur.
     var gusty = hit ? Math.min(1, Math.sqrt(el2) / 30) * (reduce ? 0.4 : 1) : 0;
 
-    ctx.fillStyle = lumina ? 'rgb(120,152,226)' : '#fff';
+    ctx.fillStyle = lumina ? 'rgb(205,208,214)' : '#fff';
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i], broken = false;
       var res = calm > 0 ? step(f, dt * calm, !scrolling) : null;
@@ -653,7 +653,7 @@
     }
 
     // Praful: zboară în toate părțile, se răsucește, cade puțin și se stinge.
-    ctx.fillStyle = lumina ? 'rgb(120,152,226)' : '#fff';
+    ctx.fillStyle = lumina ? 'rgb(205,208,214)' : '#fff';
     var drag = Math.pow(0.12, dt);
     for (var c = shards.length - 1; c >= 0; c--) {
       var sh = shards[c];

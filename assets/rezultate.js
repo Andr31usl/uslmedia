@@ -152,21 +152,22 @@ const REZULTATE = {
 
   // Albastrul site-ului; barele mai vechi sunt mai stinse, ultima e starea de acum.
   var C_BAR = '#2251E0';
-  var C_BAR_OLD = 'rgba(34,81,224,0.55)';
   var C_BAR_HOVER = '#2251E0';
-  var C_TEXT, C_MUTED, C_GRID, C_TT_FOND, C_TT_TITLU;
+  var C_BAR_OLD, C_TEXT, C_MUTED, C_GRID, C_TT_FOND, C_TT_TITLU;
   var grafice = [];
 
   // Chart.js desenează pe canvas, deci nu vede variabilele din CSS: culorile
   // neutre se aleg aici, iar la schimbarea temei graficele se redesenează.
   function culoriTema() {
     var lumina = document.documentElement.getAttribute('data-tema') === 'light';
-    var c = lumina ? '11,16,32' : '255,255,255';
+    var c = lumina ? '10,10,12' : '255,255,255';
+    // Pe alb, albastrul transparent iese lila: barele vechi devin negre, cea nouă rămâne albastră.
+    C_BAR_OLD = lumina ? '#16171C' : 'rgba(34,81,224,0.55)';
     C_TEXT = 'rgba(' + c + ',0.88)';
     C_MUTED = 'rgba(' + c + ',0.72)';
     C_GRID = 'rgba(' + c + ',' + (lumina ? '0.10' : '0.06') + ')';
     C_TT_FOND = lumina ? 'rgba(255,255,255,0.98)' : 'rgba(8,9,14,0.96)';
-    C_TT_TITLU = lumina ? '#0B1020' : '#fff';
+    C_TT_TITLU = lumina ? '#0A0A0C' : '#fff';
   }
   culoriTema();
   document.addEventListener('usl:tema', function () {

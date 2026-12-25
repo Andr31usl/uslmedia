@@ -7,7 +7,7 @@
 <!-- Pagină ascunsă: se ajunge aici doar din codul QR (conectare/qr-conectare.png, afișat pe /conectare/cod/).
      Nu e legată din site, nu e în sitemap și nu se indexează. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#000000" data-deschis="#F5F7FC">
+<meta name="theme-color" content="#000000" data-deschis="#FFFFFF">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icoane/sigla-32.png">
 <link rel="apple-touch-icon" href="/assets/icoane/sigla-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,18 +29,16 @@
   /* Tema deschisă, aleasă din butonul de pe site (assets/tema.js). */
   html[data-tema="light"] {
     color-scheme: light;
-    --black: #F5F7FC;
-    --white: #0B1020;
-    --grey: #FFFFFF;
-    --text-dim: #55617C;
-    --border: #D3DBEC;
+    --black: #FFFFFF;
+    --white: #0A0A0C;
+    --grey: #F5F5F7;
+    --text-dim: #55575E;
+    --border: #D6D7DB;
     --error: #C81E1E;
     --green: #15803D;
   }
-  html[data-tema="light"] .logo {
-    object-position: -9999px 0;
-    background: url(/assets/icoane/logo-complet-albastru-site-inchis.png) center / 100% 100% no-repeat;
-  }
+  /* Logo-ul original e pentru negru: stă pe o plăcuță neagră. */
+  html[data-tema="light"] .logo-link { width: 174px; padding: 18px 22px; background: #000; border-radius: 18px; }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
