@@ -1296,8 +1296,8 @@
   // + overflow-y:auto), așa că ascultăm și scroll-ul din faza de captură — doar
   // așa prindem evenimentul, el nu urcă până la window. Citirea poziției se
   // face o singură dată pe cadru, prin requestAnimationFrame.
-  // Pe telefon pragul e mai mic: acolo logoul se ascunde la derulare și trebuie
-  // să dispară înainte să ajungă textul la el.
+  // Pe telefon pragul e mai mic: sticla se îngroașă înainte să ajungă textul
+  // sub logo.
   var SCROLLED_AT = 50;
 
   function navScrollTop() {
@@ -1336,7 +1336,7 @@
     syncNavScrolled();
   })();
 
-  // ===== BARA DE STICLĂ LICHIDĂ (doar pe calculator, vezi styles.css) =====
+  // ===== BARA DE STICLĂ LICHIDĂ (vezi styles.css; picătura și refracția doar pe calculator) =====
   (function sticlaLichida() {
     var nav = document.querySelector('nav');
     var lista = nav && nav.querySelector('.nav-links');
@@ -1436,6 +1436,8 @@
     }
     var ceas = 0;
     function reasaza() {
+      if (isMobileNav()) nav.classList.remove('lichid');
+      else if (img) nav.classList.add('lichid');
       clearTimeout(ceas);
       ceas = setTimeout(function () { harta(); acum = null; acasa(true); }, 140);
     }

@@ -5708,13 +5708,6 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
   .tema-btn { width: 34px; height: 34px; margin-left: 0.3rem; }
 }
 
-/* Pe telefon logoul se vede doar sus de tot: bara e transparentă și textul
-   paginii trecea pe sub el (Andrei, 26 dec 2026). Butoanele rămân, au fond
-   plin. Cu meniul deschis logoul revine, acolo nu e nimic dedesubt. */
-@media (max-width: 768px) {
-  nav .logo { transition: opacity 160ms ease, visibility 160ms; }
-  nav.is-scrolled:not(:has(.hamburger.open)) .logo { opacity: 0; visibility: hidden; }
-}
 
 /* „De la 10 € pe zi…” e atracția paginii (Andrei, 26 dec 2026): text mare, iar
    prețul și mai mare. Pe telefon prețul stă singur pe rândul lui. */
@@ -5735,12 +5728,12 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
 }
 
 /* ── Bara de sus: sticlă lichidă (Andrei, 26 dec 2026: „fa bara asta liquid”) ──
-   Doar pe calculator. Capsula e nav::before, sub conținut; app.js adaugă
+   Capsula e nav::before, sub conținut; app.js adaugă
    refracția la margini (clasa .lichid, doar în Chrome/Edge: Safari și Firefox
    nu acceptă filtre SVG în backdrop-filter și rămân cu sticla simplă) și
    picătura care alunecă între linkuri (.nav-picatura). Blur mic: bara trebuie
    să se vadă transparentă, nu mată. */
-@media (min-width: 769px) {
+@media all {
   nav { --st: 255,255,255; --st-dens: 10,11,16; --st-sus: 0.10; --st-jos: 0.04; --st-luciu: 0.38; --st-umbra: 0.45; }
   html[data-tema="light"] nav:not(.pe-negru) { --st-dens: 247,248,250; --st-sus: 0.55; --st-jos: 0.22; --st-luciu: 1; --st-umbra: 0.13; }
   nav::before {
@@ -5801,4 +5794,18 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
 }
 /* Logoul stătea lipit de „Home”, acum că Home are picătura în jur. */
 @media (min-width: 1200px) and (max-width: 1599px) { .logo { margin-left: 0.5rem; } }
-@media (max-width: 768px) { .nav-picatura { display: none; } }
+/* Pe telefon: aceeași sticlă, mai densă și cu blur mai mare, fiindcă textul
+   paginii trece pe sub logo și nu trebuie să se încurce cu el. Fără refracție
+   (app.js), ca derularea să rămână ușoară. */
+@media (max-width: 768px) {
+  .nav-links li.nav-picatura { display: none; }
+  nav::before, nav.is-scrolled::before {
+    inset: 7px 8px;
+    border-radius: 30px;
+    -webkit-backdrop-filter: blur(14px) saturate(1.7);
+    backdrop-filter: blur(14px) saturate(1.7);
+  }
+  nav:not(.lichid).is-scrolled::before { backdrop-filter: blur(14px) saturate(1.7); }
+  nav.is-scrolled::before { background: linear-gradient(180deg, rgba(var(--st-dens),0.78), rgba(var(--st-dens),0.66) 55%, rgba(var(--st-dens),0.8)); }
+  nav .tema-btn, nav .hamburger { border-radius: 100px; }
+}
