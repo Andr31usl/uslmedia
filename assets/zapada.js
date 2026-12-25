@@ -14,6 +14,11 @@
  * Mișcarea redusă din sistem primește zăpadă mai puțină și mai lentă, nu zero:
  * Andrei vrea ca zăpada să se vadă pe toate telefoanele.
  * Se oprește singură după SNOW_UNTIL; butonul ❄ o oprește oricând.
+ * Doar pe tema întunecată: pe cea deschisă Andrei a cerut-o scoasă (26 dec 2026).
+ *
+ * Fluiditate (Andrei, 26 dec 2026, „foarte lăguit”): nicio pânză nu e mai mare
+ * decât trei ecrane, straturile de nea se redesenează doar când se schimbă, iar
+ * pe un aparat care nu ține pasul ninge mai rar (vezi lightenUp).
  */
 (function () {
   'use strict';
@@ -66,11 +71,9 @@
   var lastWinX = window.screenX, lastWinY = window.screenY;
   var running = false, last = 0, clock = 0;
 
-  // Pe tema deschisă neaua albă nu s-ar vedea: fulgii devin gri deschis, iar straturile rămân albe, cu umbră.
   var lumina = false;
   function citesteTema() { lumina = document.documentElement.getAttribute('data-tema') === 'light'; }
   citesteTema();
-  document.addEventListener('usl:tema', citesteTema);
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
@@ -78,6 +81,7 @@
     var n = Math.round(Math.min(150, Math.max(45, W / 9)));
     if (coarse) n = Math.min(n, 75);
     if (reduce) n = Math.round(n * 0.5);
+    if (light) n = Math.round(n * 0.5);
     return n;
   }
 
@@ -89,7 +93,6 @@
     var grey = Math.random() < (z < 0.7 ? 0.7 : 0.3);
     var g = Math.round(rand(135, 195));
     f.col = grey ? 'rgb(' + g + ',' + g + ',' + (g + 8) + ')' : '#fff';
-    f.colLumina = grey ? 'rgb(222,224,229)' : 'rgb(200,203,210)';
   }
 
   function makeFlake(anywhere) {
@@ -101,9 +104,18 @@
     return f;
   }
 
+  // Aparat care nu ține pasul: jumătate din fulgi și pânză la rezoluție simplă.
+  var light = false, slowFor = 0;
+  function lightenUp(ms) {
+    if (light || ms > 200) return;
+    slowFor = ms > 24 ? slowFor + ms : Math.max(0, slowFor - ms * 2);
+    if (slowFor < 1200) return;
+    light = true; canvas.width = 0; resize();
+  }
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
     var nw = window.innerWidth, nh = window.innerHeight;
+    // Fulgii sunt moi, deci pe ecrane mari și dense nu se vede diferența.
+    dpr = light ? 1 : Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.4e6 / (nw * nh))));
     // Pe telefon bara de adrese apare și dispare la derulare și schimbă înălțimea
     // ferestrei: păstrăm cea mai mare înălțime, ca pânza să nu se reseteze la fiecare scroll.
     if (coarse && W === nw && nh < H) nh = H;
@@ -166,12 +178,17 @@
       profMap.set(img, prof);
     } catch (e) { profMap.set(img, null); }
   }
-  function updateLive() {
+  var liveAt = 0;
+  function updateLive(now, scrolling) {
+    // Stând pe loc ajunge de 10 ori pe secundă; la derulare contează doar bara.
+    if (!scrolling && now - liveAt < 100) return;
+    liveAt = scrolling ? 0 : now;
     live.length = 0;
     var nb = document.querySelector('nav');
     var navBottom = nb ? nb.getBoundingClientRect().bottom : 0;
     for (var i = 0; i < surfaces.length; i++) {
       var el = surfaces[i];
+      if (scrolling && !fixedMap.get(el)) continue;
       var r = el.getBoundingClientRect();
       if (r.width < 36 || r.height < 16) continue;
       if (r.top < 4 || r.top > H - 4 || r.right < 0 || r.left > W) continue;
@@ -205,7 +222,7 @@
   }
   function checkVisibility(now) {
     // Butoanele ascunse (opacitate 0, pagină inactivă) nu primesc zăpadă.
-    if (now - visCheckAt < 300) return;
+    if (now - visCheckAt < 700) return;
     visCheckAt = now;
     var fixedStale = now - fixedAt > 3000;
     for (var i = 0; i < surfaces.length; i++) {
@@ -362,6 +379,7 @@
       ? (window.scrollY || window.pageYOffset || 0) : (t.scrollTop || 0);
   }
   document.addEventListener('scroll', function (e) {
+    if (!running) return;
     var started = performance.now() - lastScrollAt > 350;
     lastScrollAt = performance.now();
     if (!coarse && started) pagePiles();
@@ -437,7 +455,7 @@
 
   /* ── Pe telefon: stratul de nea stă pe o pânză care derulează cu pagina ── */
   var fixedMap = new WeakMap();
-  var docCanvas = null, dctx = null, docH = 0, docDpr = 1, lastDocDraw = 0, docDirty = true;
+  var docCanvas = null, dctx = null, lastDocDraw = 0, docSig = '';
   function isFixed(el) {
     for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
       // Pe calculator .page stă într-un container fix, dar conținutul ei derulează.
@@ -447,8 +465,32 @@
     }
     return false;
   }
-  function measureDoc() {
-    if (!coarse) return;
+  function pileList(filter, dx, dy) {
+    var list = [];
+    for (var i = 0; i < surfaces.length; i++) {
+      var el = surfaces[i], p = piles.get(el);
+      if (!p || p.total < 0.4 || visMap.get(el) === false || fixedMap.get(el) || (filter && !filter(el))) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width < 36 || r.height < 16 || r.bottom < -H || r.top > 2 * H) continue;
+      var pf = el.tagName === 'IMG' ? profMap.get(el) : null;
+      if (el.tagName === 'IMG' && !pf) continue;
+      list.push({ el: el, l: r.left + dx, t: r.top + dy, r: r.right + dx, w: r.width,
+        rad: pf ? 0 : (radMap.get(el) || 0), prof: pf, hh: r.height });
+    }
+    return list;
+  }
+  // Pânza acoperă ecranul plus câte unul deasupra și dedesubt, nu toată pagina,
+  // și se redesenează doar dacă s-a depus nea sau s-a mutat ceva.
+  function docPiles(now, scrolling) {
+    if (scrolling || now - lastDocDraw < 400) return;
+    lastDocDraw = now;
+    var y0 = window.scrollY || window.pageYOffset || 0;
+    var list = pileList(null, 0, y0);
+    var sig = Math.round(y0) + '|' + W + '|' + list.map(function (s) {
+      return Math.round(s.l) + ',' + Math.round(s.t) + ',' + piles.get(s.el).total.toFixed(1);
+    }).join(';');
+    if (sig === docSig) return;
+    docSig = sig;
     if (!docCanvas) {
       docCanvas = document.createElement('canvas');
       docCanvas.setAttribute('aria-hidden', 'true');
@@ -456,38 +498,21 @@
       dctx = docCanvas.getContext('2d');
       document.body.appendChild(docCanvas);
     }
-    // Îl micșorăm întâi, ca să nu împiedice pagina să se scurteze.
-    docCanvas.style.height = '0px';
-    var D = Math.min(9000, Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
-    var dd = Math.min(dpr, 2);
-    while (W * dd * D * dd > 14e6 && dd > 1) dd -= 0.25;
-    docCanvas.style.width = W + 'px';
-    docCanvas.style.height = D + 'px';
-    if (D !== docH || dd !== docDpr || docCanvas.width !== Math.round(W * dd)) {
-      docH = D; docDpr = dd;
-      docCanvas.width = Math.round(W * dd);
-      docCanvas.height = Math.round(D * dd);
-      docDirty = true;
-    }
-  }
-  function docPiles(now, scrolling) {
-    if (!dctx || scrolling || now - lastDocDraw < 120) return;
-    lastDocDraw = now;
-    var sy0 = window.scrollY || window.pageYOffset || 0;
-    var list = [];
-    for (var i = 0; i < surfaces.length; i++) {
-      var el = surfaces[i];
-      var p = piles.get(el);
-      if (!p || p.total < 0.4 || visMap.get(el) === false || fixedMap.get(el)) continue;
-      var r = el.getBoundingClientRect();
-      if (r.width < 36 || r.height < 16) continue;
-      var pf = el.tagName === 'IMG' ? profMap.get(el) : null;
-      if (el.tagName === 'IMG' && !pf) continue;
-      list.push({ el: el, l: r.left, t: r.top + sy0, r: r.right, w: r.width, rad: pf ? 0 : (radMap.get(el) || 0), prof: pf, hh: r.height });
-    }
-    dctx.setTransform(docDpr, 0, 0, docDpr, 0, 0);
-    dctx.clearRect(0, 0, W, docH);
+    docCanvas.style.display = 'none'; // să nu lungească pagina când o măsurăm
+    if (!list.length) return;
+    var D = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    var top = Math.max(0, y0 - H), h = Math.min(3 * H, D - top), d = Math.min(dpr, 1.5);
+    sizeCanvas(docCanvas, W, h, d);
+    docCanvas.style.top = top + 'px';
+    dctx.setTransform(d, 0, 0, d, 0, -top * d);
+    dctx.clearRect(0, top, W, h);
     drawPiles(dctx, list);
+    docCanvas.style.display = 'block';
+  }
+  function sizeCanvas(c, w, h, d) {
+    var cw = Math.round(w * d), ch = Math.round(h * d);
+    if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
+    c.style.width = w + 'px'; c.style.height = h + 'px';
   }
 
   /* ── Pe calculator: cât timp derulezi, stratul stă pe o pânză din .page ── */
@@ -503,26 +528,14 @@
     }
     pageCanvas.style.display = 'none'; // să nu intre în măsurarea paginii
     if (pageCanvas.parentNode !== host) host.appendChild(pageCanvas);
-    var hr = host.getBoundingClientRect(), top = host.scrollTop, list = [];
-    var PW = host.clientWidth, PH = Math.min(9000, host.scrollHeight), d = dpr;
-    while (PW * d * PH * d > 14e6 && d > 1) d -= 0.25;
-    for (var i = 0; i < surfaces.length; i++) {
-      var el = surfaces[i], p = piles.get(el);
-      if (!p || p.total < 0.4 || visMap.get(el) === false || fixedMap.get(el) || !host.contains(el)) continue;
-      var r = el.getBoundingClientRect();
-      if (r.width < 36 || r.height < 16) continue;
-      var pf = el.tagName === 'IMG' ? profMap.get(el) : null;
-      if (el.tagName === 'IMG' && !pf) continue;
-      list.push({ el: el, l: r.left - hr.left, t: r.top - hr.top + top, r: r.right - hr.left, w: r.width,
-        rad: pf ? 0 : (radMap.get(el) || 0), prof: pf, hh: r.height });
-    }
-    var cw = Math.round(PW * d), ch = Math.round(PH * d);
-    if (pageCanvas.width !== cw || pageCanvas.height !== ch) {
-      pageCanvas.width = cw; pageCanvas.height = ch;
-      pageCanvas.style.width = PW + 'px'; pageCanvas.style.height = PH + 'px';
-    }
-    pctx.setTransform(d, 0, 0, d, 0, 0);
-    pctx.clearRect(0, 0, PW, PH);
+    var hr = host.getBoundingClientRect(), st = host.scrollTop;
+    var list = pileList(function (el) { return host.contains(el); }, -hr.left, st - hr.top);
+    if (!list.length) return;
+    var PW = host.clientWidth, top = Math.max(0, st - H), PH = Math.min(3 * H, host.scrollHeight - top);
+    sizeCanvas(pageCanvas, PW, PH, 1);
+    pageCanvas.style.top = top + 'px';
+    pctx.setTransform(1, 0, 0, 1, 0, -top);
+    pctx.clearRect(0, top, PW, PH);
     drawPiles(pctx, list);
     pageCanvas.style.display = 'block';
   }
@@ -531,8 +544,7 @@
   function drawPiles(g, list) {
     g.globalAlpha = 1;
     g.fillStyle = 'rgba(255,255,255,0.97)';
-    g.shadowColor = lumina ? 'rgba(10,10,12,0.5)' : 'rgba(190,210,255,0.4)';
-    g.shadowBlur = 3;
+    // Fără shadowBlur: refăcut la fiecare cadru, era cel mai scump desen de aici.
     for (var m = 0; m < list.length; m++) {
       var sf = list[m], p = piles.get(sf.el);
       if (!p || p.total < 0.4) continue;
@@ -575,11 +587,11 @@
         c0 = c1 + 1;
       }
     }
-    g.shadowBlur = 0;
   }
 
   function loop(now) {
     if (!running) return;
+    lightenUp(now - last);
     var dt = Math.min(0.033, (now - last) / 1000 || 0.016);
     last = now; clock += dt;
 
@@ -597,8 +609,8 @@
     // Se oprește imediat când derulezi și repornește lin după.
     calm = scrolling ? 0 : Math.min(1, calm + dt * 1.6);
     if (!scrolling && pageCanvas && pageCanvas.style.display !== 'none') pageCanvas.style.display = 'none';
-    checkVisibility(now);
-    updateLive();
+    if (!scrolling) checkVisibility(now);
+    updateLive(now, scrolling);
 
     // Mouse-ul oprit nu mai suflă: viteza ținută minte se stinge repede.
     var still = Math.pow(0.004, dt);
@@ -617,7 +629,7 @@
     // Rafala mouse-ului: cu cât îl miști mai repede, cu atât învârte mai mult în jur.
     var gusty = hit ? Math.min(1, Math.sqrt(el2) / 30) * (reduce ? 0.4 : 1) : 0;
 
-    ctx.fillStyle = lumina ? 'rgb(205,208,214)' : '#fff';
+    ctx.fillStyle = '#fff';
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i], broken = false;
       var res = calm > 0 ? step(f, dt * calm, !scrolling) : null;
@@ -636,7 +648,7 @@
         f.x = rand(0, W); f.y = rand(broken ? -H * 0.4 : -30, -4); f.vx = 0; f.vy = rand(20, 40);
         depth(f);
       }
-      ctx.fillStyle = lumina ? f.colLumina : f.col;
+      ctx.fillStyle = f.col;
       ctx.globalAlpha = (0.4 + Math.min(0.45, f.r * 0.15)) * (0.5 + 0.5 * f.z);
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, 6.2832);
@@ -653,7 +665,7 @@
     }
 
     // Praful: zboară în toate părțile, se răsucește, cade puțin și se stinge.
-    ctx.fillStyle = lumina ? 'rgb(205,208,214)' : '#fff';
+    ctx.fillStyle = '#fff';
     var drag = Math.pow(0.12, dt);
     for (var c = shards.length - 1; c >= 0; c--) {
       var sh = shards[c];
@@ -684,23 +696,26 @@
   }
 
   function start() {
-    if (running || !enabled || document.hidden) return;
+    if (running || !enabled || lumina || document.hidden) return;
     running = true; last = performance.now();
     canvas.style.display = '';
     requestAnimationFrame(loop);
   }
   function stop() {
     running = false;
-    ctx.clearRect(0, 0, W, H);
+    canvas.style.display = 'none';
+    if (docCanvas) { docCanvas.style.display = 'none'; docSig = ''; }
+    if (pageCanvas) pageCanvas.style.display = 'none';
   }
 
   /* ── Butonul ❄ ── */
   var style = document.createElement('style');
   style.textContent =
     '.zapada-btn{position:fixed;left:14px;bottom:14px;z-index:8001;width:42px;height:42px;' +
-    'border-radius:50%;border:1px solid rgba(var(--cerneala),.2);background:rgba(var(--pastila),.72);' +
-    '-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;' +
+    'border-radius:50%;border:1px solid rgba(var(--cerneala),.2);background:rgba(var(--pastila),.9);' +
+    'display:grid;place-items:center;' +
     'cursor:pointer;padding:0;transition:transform .2s ease,opacity .2s ease,border-color .2s ease;}' +
+    'html[data-tema="light"] .zapada-btn,html[data-tema="light"] .zapada-toast{display:none;}' +
     '.zapada-btn:hover{transform:translateY(-2px);border-color:rgba(var(--cerneala),.45);}' +
     '.zapada-btn:focus-visible{outline:2px solid #5B8CFF;outline-offset:3px;}' +
     '.zapada-btn svg{width:22px;height:22px;stroke:var(--white);fill:none;stroke-width:1.6;stroke-linecap:round;}' +
@@ -768,10 +783,13 @@
   /* ── Pornire ── */
   resize();
   refreshSurfaces();
-  setInterval(function () { refreshSurfaces(); measureDoc(); }, 1500);
-  measureDoc();
+  setInterval(function () { if (running && performance.now() - lastScrollAt > 350) refreshSurfaces(); }, 1500);
   paintButton();
-  window.addEventListener('resize', function () { resize(); measureDoc(); });
+  window.addEventListener('resize', resize);
+  document.addEventListener('usl:tema', function () {
+    citesteTema();
+    if (lumina) stop(); else start();
+  });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stop(); else start();
   });

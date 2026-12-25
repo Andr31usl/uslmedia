@@ -1618,8 +1618,7 @@
 
   // ===== BANDA DE CLIENȚI — pauză cât timp nu se vede =====
   // Marchează banda ca inactivă când iese din ecran; CSS-ul oprește
-  // animația doar pe telefon, unde toate secțiunile sunt pe aceeași pagină
-  // și banda ar rula și la trei ecrane distanță.
+  // animația, ca banda să nu ruleze și la trei ecrane distanță.
   (function idleClientsMarquee() {
     var strip = document.querySelector('.clients-strip');
     if (!strip || !window.IntersectionObserver) return;

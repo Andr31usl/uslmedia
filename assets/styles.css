@@ -508,19 +508,11 @@ body::before {
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
-  will-change: transform;
 }
-.orb-1 { width: 1000px; height: 1000px; background: radial-gradient(closest-side, rgba(var(--tenta),0.18), rgba(var(--tenta),0.08) 40%, transparent); top: -400px; right: -350px; animation: orbFloat1 16s ease-in-out infinite; }
-.orb-2 { width: 760px; height: 760px; background: radial-gradient(closest-side, rgba(var(--tenta),0.12), rgba(var(--tenta),0.05) 40%, transparent); bottom: -280px; left: -280px; animation: orbFloat2 20s ease-in-out infinite; }
-
-@keyframes orbFloat1 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-60px, 50px) scale(1.08); }
-}
-@keyframes orbFloat2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(50px, -40px) scale(1.1); }
-}
+/* Halourile stau pe loc: două straturi de 1000px mutate la fiecare cadru dădeau
+   lag, iar mișcarea abia se vedea. */
+.orb-1 { width: 1000px; height: 1000px; background: radial-gradient(closest-side, rgba(var(--tenta),0.18), rgba(var(--tenta),0.08) 40%, transparent); top: -400px; right: -350px; }
+.orb-2 { width: 760px; height: 760px; background: radial-gradient(closest-side, rgba(var(--tenta),0.12), rgba(var(--tenta),0.05) 40%, transparent); bottom: -280px; left: -280px; }
 
 /* NAV */
 nav {
@@ -544,8 +536,8 @@ nav.is-scrolled {
   /* Bară mată: conținutul se vede blurat prin ea, pe ambele teme (Andrei,
      25 dec 2026). Blurul stă doar pe bara asta îngustă, cu rază mică. */
   background: rgba(var(--bara),0.6);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
-  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   border-bottom-color: var(--border);
   box-shadow: 0 10px 30px rgba(0,0,0,calc(0.35 * var(--umbra)));
 }
@@ -691,7 +683,9 @@ a.nav-cta {
    doar una are .active — acolo regula oprea animația de apariție
    (data-reveal) și lăsa invizibil conținutul celorlalte secțiuni. */
 @media (min-width: 769px) {
-  .page:not(.active) * { animation-play-state: paused !important; }
+  .page:not(.active) *,
+  .page:not(.active) *::before,
+  .page:not(.active) *::after { animation-play-state: paused !important; }
 }
 
 .page.active {
@@ -4001,10 +3995,11 @@ html.js [data-reveal].in-view {
   .orb-1 { width: 560px; height: 560px; top: -240px; right: -210px; }
   .orb-2 { width: 440px; height: 440px; bottom: -190px; left: -180px; }
 
-  /* Banda de logouri rulează non-stop, inclusiv când e la trei ecrane
-     distanță. O punem pe pauză cât timp nu se vede (clasa vine din JS). */
-  .clients-strip.is-idle .clients-group { animation-play-state: paused; }
 }
+
+/* Banda de logouri rulează non-stop, inclusiv când e la trei ecrane
+   distanță. O punem pe pauză cât timp nu se vede (clasa vine din JS). */
+.clients-strip.is-idle .clients-group { animation-play-state: paused; }
 
 /* will-change ține permanent un strat separat pentru fiecare card. Pe
    desktop e un câștig; pe telefon, cu toate secțiunile pe aceeași pagină,
