@@ -5718,3 +5718,21 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
   nav .logo { transition: opacity 160ms ease, visibility 160ms; }
   nav.is-scrolled:not(:has(.hamburger.open)) .logo { opacity: 0; visibility: hidden; }
 }
+
+/* „De la 10 € pe zi…” e atracția paginii (Andrei, 26 dec 2026): text mare, iar
+   prețul și mai mare. Pe telefon prețul stă singur pe rândul lui. */
+.pret-zi {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.7vw, 2.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--white);
+}
+.pret-zi span { color: #2251E0; font-weight: 800; font-size: 1.4em; white-space: nowrap; }
+.pret-zi--pachete { margin-top: 1.6rem; }
+@media (max-width: 768px) {
+  .pret-zi { font-size: clamp(1.3rem, 6vw, 2rem); }
+  .pret-zi span { display: block; font-size: clamp(2.4rem, 12.6vw, 4.6rem); line-height: 1.1; letter-spacing: -0.04em; }
+}
