@@ -1336,6 +1336,115 @@
     syncNavScrolled();
   })();
 
+  // ===== BARA DE STICLĂ LICHIDĂ (doar pe calculator, vezi styles.css) =====
+  (function sticlaLichida() {
+    var nav = document.querySelector('nav');
+    var lista = nav && nav.querySelector('.nav-links');
+    if (!lista) return;
+
+    // Picătura: stă pe pagina curentă, alunecă la linkul de sub mouse și se
+    // lungește pe drum. Marginea dinspre țintă pleacă prima, cealaltă o ajunge.
+    var pic = document.createElement('li');
+    pic.className = 'nav-picatura';
+    pic.setAttribute('aria-hidden', 'true');
+    lista.appendChild(pic);
+    nav.classList.add('cu-picatura');
+    var acum = null, miscare = null;
+    var bland = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function mergi(link, direct) {
+      if (isMobileNav()) return;
+      if (!link) { pic.style.opacity = '0'; acum = null; return; }
+      var li = link.parentElement;
+      var la = { x: li.offsetLeft, w: li.offsetWidth };
+      if (acum && la.x === acum.x && la.w === acum.w) return;
+      var de = acum;
+      if (de && miscare) {               // întreruptă pe drum: pornește de unde e
+        var r = pic.getBoundingClientRect();
+        de = { x: r.left - lista.getBoundingClientRect().left, w: r.width };
+        miscare.cancel();
+      }
+      acum = la;
+      pic.style.opacity = '1';
+      pic.style.transform = 'translateX(' + la.x + 'px)';
+      pic.style.width = la.w + 'px';
+      if (!de || direct || bland || !pic.animate) return;
+      var st = Math.min(de.x, la.x), dr = Math.max(de.x + de.w, la.x + la.w);
+      var spre = la.x > de.x ? 1 : -1;
+      var intins = (dr - st) * 0.82;
+      miscare = pic.animate([
+        { transform: 'translateX(' + de.x + 'px) scaleY(1)', width: de.w + 'px' },
+        { transform: 'translateX(' + (spre > 0 ? dr - intins : st) + 'px) scaleY(0.8)', width: intins + 'px', offset: 0.4 },
+        { transform: 'translateX(' + (la.x + spre * 4) + 'px) scaleY(1.06)', width: la.w + 'px', offset: 0.78 },
+        { transform: 'translateX(' + la.x + 'px) scaleY(1)', width: la.w + 'px' }
+      ], { duration: 620, easing: 'cubic-bezier(0.22,1,0.36,1)' });
+      miscare.onfinish = function () { miscare = null; };
+    }
+    function acasa(direct) { mergi(lista.querySelector('a.active'), direct); }
+
+    lista.addEventListener('pointerover', function (e) {
+      var a = e.target.closest('a');
+      if (a && e.pointerType === 'mouse') mergi(a);
+    });
+    lista.addEventListener('pointerleave', function () { acasa(); });
+    lista.addEventListener('focusin', function (e) { mergi(e.target.closest('a')); });
+    lista.addEventListener('focusout', function () { acasa(); });
+    new MutationObserver(function () { if (!lista.matches(':hover')) acasa(); })
+      .observe(lista, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    acasa(true);
+
+    // Refracția: harta de deplasare împinge spre interior ce se vede prin
+    // marginea capsulei. Se redesenează doar când bara își schimbă mărimea.
+    var chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some(function (b) { return b.brand === 'Chromium'; }));
+    var img = null, marime = '';
+    function harta() {
+      if (!chromium || isMobileNav()) return;
+      var st = getComputedStyle(nav, '::before');
+      var W = Math.round(parseFloat(st.width)), H = Math.round(parseFloat(st.height));
+      if (!(W > 40 && H > 20) || marime === W + 'x' + H) return;
+      marime = W + 'x' + H;
+      var c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      var cx = c.getContext('2d'), im = cx.createImageData(W, H), d = im.data;
+      var R = H / 2, banda = R * 0.7;
+      for (var y = 0, i = 0; y < H; y++) for (var x = 0; x < W; x++, i += 4) {
+        var px = x + 0.5, py = y + 0.5;
+        var vx = px - Math.min(Math.max(px, R), W - R), vy = py - R;
+        var l = Math.sqrt(vx * vx + vy * vy) || 1;
+        var t = Math.max(0, 1 - Math.max(0, R - l) / banda);
+        t = t * t;
+        d[i] = 128 - vx / l * t * 127;
+        d[i + 1] = 128 - vy / l * t * 127;
+        d[i + 2] = 128;
+        d[i + 3] = 255;
+      }
+      cx.putImageData(im, 0, 0);
+      if (!img) {
+        var cutie = document.createElement('div');
+        cutie.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+        cutie.setAttribute('aria-hidden', 'true');
+        cutie.innerHTML = '<svg width="0" height="0"><filter id="sticla" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+          '<feImage x="0" y="0" preserveAspectRatio="none" result="h"/>' +
+          '<feDisplacementMap in="SourceGraphic" in2="h" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
+        document.body.appendChild(cutie);
+        img = cutie.querySelector('feImage');
+      }
+      img.setAttribute('width', W);
+      img.setAttribute('height', H);
+      img.setAttribute('href', c.toDataURL());
+      nav.classList.add('lichid');
+    }
+    var ceas = 0;
+    function reasaza() {
+      clearTimeout(ceas);
+      ceas = setTimeout(function () { harta(); acum = null; acasa(true); }, 140);
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(reasaza).observe(nav);
+    window.addEventListener('resize', reasaza);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reasaza);
+    harta();
+  })();
+
   // ===== SCROLL-REVEAL =====
   // Blocurile de conținut intră când ajung în viewport, nu toate odată la
   // deschiderea paginii. IntersectionObserver, nu listener pe scroll; odată
@@ -1453,6 +1562,7 @@
   function runCounter(item) {
     if (item.done) return;
     item.done = true;
+    if (item.luni) { runLuni(item); return; }
     var t0 = 0;
     function step(now) {
       if (!t0) t0 = now;
@@ -1460,6 +1570,42 @@
       var eased = 1 - Math.pow(1 - p, 3);   // ease-out
       item.node.nodeValue = String(Math.round(item.target * eased));
       if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Experiența pleacă de la „1 Lună”, trece prin luni și ajunge la „1+ An”
+  // (data-din-luni în HTML). Eticheta își păstrează lățimea finală, ca
+  // „Luni de experiență”, mai lung, să nu împingă cifrele de lângă.
+  function arataLuna(item, n) {
+    item.node.nodeValue = String(n);
+    item.lbl.textContent = (n === 1 ? 'Lună' : 'Luni') + ' de experiență';
+  }
+  function pregatesteLuni(item) {
+    item.lbl = item.el.parentElement.querySelector('.stat-lbl');
+    item.plus = item.el.querySelector('span');
+    item.text = item.lbl.textContent;
+    item.lbl.style.cssText = 'display:flex;justify-content:center;white-space:nowrap;width:' + item.lbl.offsetWidth + 'px';
+    item.plus.style.visibility = 'hidden';
+    arataLuna(item, 1);
+  }
+  function runLuni(item) {
+    var t0 = 0;
+    function step(now) {
+      if (!t0) t0 = now;
+      var p = Math.min((now - t0) / (COUNT_MS + 300), 1);
+      if (p < 1) {
+        arataLuna(item, 1 + Math.min(10, Math.floor((1 - Math.pow(1 - p, 1.35)) * 11)));
+        requestAnimationFrame(step);
+        return;
+      }
+      item.node.nodeValue = String(item.target);
+      item.lbl.textContent = item.text;
+      item.lbl.style.cssText = '';
+      item.plus.style.visibility = '';
+      if (item.el.animate) item.el.animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(1.22)' }, { transform: 'scale(1)' }],
+        { duration: 600, easing: 'cubic-bezier(0.22,1,0.36,1)' });
     }
     requestAnimationFrame(step);
   }
@@ -1506,8 +1652,11 @@
       if (!node || node.nodeType !== 3) return;
       var target = parseInt(node.nodeValue, 10);
       if (!isFinite(target)) return;
-      counters.push({ el: el, node: node, target: target, done: false });
-      node.nodeValue = '0';
+      var item = { el: el, node: node, target: target, done: false,
+                   luni: el.parentElement.hasAttribute('data-din-luni') };
+      counters.push(item);
+      if (item.luni) pregatesteLuni(item);
+      else node.nodeValue = '0';
     });
     if (!counters.length) return;
 

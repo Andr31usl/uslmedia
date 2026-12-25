@@ -5736,3 +5736,72 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
   .pret-zi { font-size: clamp(1.3rem, 6vw, 2rem); }
   .pret-zi span { display: block; font-size: clamp(2.4rem, 12.6vw, 4.6rem); line-height: 1.1; letter-spacing: -0.04em; }
 }
+
+/* ── Bara de sus: sticlă lichidă (Andrei, 26 dec 2026: „fa bara asta liquid”) ──
+   Doar pe calculator. Capsula e nav::before, sub conținut; app.js adaugă
+   refracția la margini (clasa .lichid, doar în Chrome/Edge: Safari și Firefox
+   nu acceptă filtre SVG în backdrop-filter și rămân cu sticla simplă) și
+   picătura care alunecă între linkuri (.nav-picatura). Blur mic: bara trebuie
+   să se vadă transparentă, nu mată. */
+@media (min-width: 769px) {
+  nav { --st: 255,255,255; --st-dens: 10,11,16; --st-sus: 0.10; --st-jos: 0.04; --st-luciu: 0.38; --st-umbra: 0.45; }
+  html[data-tema="light"] nav:not(.pe-negru) { --st-dens: 247,248,250; --st-sus: 0.55; --st-jos: 0.22; --st-luciu: 1; --st-umbra: 0.13; }
+  nav::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 10px 1.5rem;
+    border-radius: 100px;
+    background: linear-gradient(180deg, rgba(var(--st),var(--st-sus)), rgba(var(--st),var(--st-jos)) 55%, rgba(var(--st),calc(var(--st-sus) * 0.7)));
+    -webkit-backdrop-filter: blur(6px) saturate(1.6);
+    backdrop-filter: blur(6px) saturate(1.6);
+    border: 1px solid rgba(var(--st),calc(var(--st-luciu) * 0.45));
+    box-shadow:
+      inset 0 1.5px 1px rgba(var(--st),var(--st-luciu)),
+      inset 0 -1px 1px rgba(var(--st),calc(var(--st-luciu) * 0.6)),
+      inset 0 0 16px rgba(var(--st),calc(var(--st-luciu) * 0.28)),
+      0 0 0 1px rgba(10,10,12,0.05),
+      0 10px 30px rgba(0,0,0,var(--st-umbra));
+    pointer-events: none;
+    transition: inset 350ms cubic-bezier(0.22,1,0.36,1);
+  }
+  nav.lichid::before { backdrop-filter: url(#sticla) blur(5px) saturate(1.6); }
+  nav.is-scrolled::before { top: 6px; bottom: 6px; }
+  /* La derulare trec titluri mari pe dedesubt: sticla e mai densă, în culoarea
+     paginii, ca meniul să se citească. */
+  nav.is-scrolled::before { background: linear-gradient(180deg, rgba(var(--st-dens),0.62), rgba(var(--st-dens),0.5) 55%, rgba(var(--st-dens),0.66)); }
+  nav.is-scrolled::before { -webkit-backdrop-filter: blur(8px) saturate(1.6); }
+  nav:not(.lichid).is-scrolled::before { backdrop-filter: blur(8px) saturate(1.6); }
+  nav.lichid.is-scrolled::before { backdrop-filter: url(#sticla) blur(8px) saturate(1.6); }
+  nav.is-scrolled .nav-links a:not(.active) { color: var(--white); }
+  /* Sticla desparte deja textul de pagină, deci fără halourile de la scroll. */
+  nav.is-scrolled .nav-links a, nav.is-scrolled .logo-tag { text-shadow: none; }
+  nav.is-scrolled .logo-mark { filter: none; }
+
+  .nav-links { position: relative; }
+  .nav-links li { position: relative; z-index: 1; }
+  .nav-links li.nav-picatura {
+    position: absolute; z-index: 0; top: 0; left: 0; height: 100%; width: 0; opacity: 0;
+    border-radius: 100px;
+    background: linear-gradient(180deg, rgba(var(--st),calc(var(--st-sus) * 1.5)), rgba(var(--st),var(--st-sus)));
+    box-shadow:
+      inset 0 1px 1px rgba(var(--st),var(--st-luciu)),
+      inset 0 -1px 2px rgba(var(--st),calc(var(--st-luciu) * 0.5)),
+      0 0 0 1px rgba(var(--cerneala),0.07),
+      0 3px 10px rgba(0,0,0,calc(var(--st-umbra) * 0.7));
+    pointer-events: none;
+    animation: none !important;
+  }
+  /* Fundalul linkurilor e picătura. */
+  nav.cu-picatura .nav-links a, nav.cu-picatura .nav-links a:hover,
+  nav.cu-picatura .nav-links a.active { background: transparent; }
+  @media (prefers-reduced-transparency: reduce) {
+    nav::before, nav.lichid::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--black); }
+  }
+}
+@media (min-width: 769px) and (max-width: 1199px) {
+  nav::before { left: 0.5rem; right: 0.5rem; }
+}
+/* Logoul stătea lipit de „Home”, acum că Home are picătura în jur. */
+@media (min-width: 1200px) and (max-width: 1599px) { .logo { margin-left: 0.5rem; } }
+@media (max-width: 768px) { .nav-picatura { display: none; } }
