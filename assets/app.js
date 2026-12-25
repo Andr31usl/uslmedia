@@ -1357,7 +1357,7 @@
     '.client-folder', '.footer-brand', '.footer-col', '.footer-bottom'
   ].join(',');
 
-  var REVEAL_STEP_MS = 110;   // decalajul dintre cardurile din același grup
+  var REVEAL_STEP_MS = 150;   // decalajul dintre cardurile din același grup
   var REVEAL_MAX_STEPS = 5;   // peste atât, ultimele ar aștepta prea mult
 
   var revealObserver = null;
@@ -1447,7 +1447,7 @@
   // "8+" urcă de la 0 când secțiunea intră în viewport. Sufixul stă în
   // <span> separat, deci atingem doar nodul de text dinaintea lui și
   // valoarea din HTML rămâne cea corectă dacă JS-ul nu rulează.
-  var COUNT_MS = 2000;
+  var COUNT_MS = 2700;
   var counters = [];
 
   function runCounter(item) {

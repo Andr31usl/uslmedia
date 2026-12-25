@@ -153,7 +153,7 @@ const REZULTATE = {
   // Albastrul site-ului; barele mai vechi sunt mai stinse, ultima e starea de acum.
   var C_BAR = '#2251E0';
   var C_BAR_HOVER = '#2251E0';
-  var C_BAR_OLD, C_TEXT, C_MUTED, C_GRID, C_TT_FOND, C_TT_TITLU;
+  var C_BAR_OLD, C_BAR_EVOL, C_TEXT, C_MUTED, C_GRID, C_TT_FOND, C_TT_TITLU;
   var grafice = [];
 
   // Chart.js desenează pe canvas, deci nu vede variabilele din CSS: culorile
@@ -161,8 +161,11 @@ const REZULTATE = {
   function culoriTema() {
     var lumina = document.documentElement.getAttribute('data-tema') === 'light';
     var c = lumina ? '10,10,12' : '255,255,255';
-    // Pe alb, albastrul transparent iese lila: barele vechi devin negre, cea nouă rămâne albastră.
-    C_BAR_OLD = lumina ? '#16171C' : 'rgba(34,81,224,0.55)';
+    // Pe alb, albastrul transparent iese lila, iar negrul arăta urât (Andrei,
+    // 26 dec 2026): evoluția e toată albastru plin, iar la comparații
+    // „înainte” e gri neutru, ca să se deosebească de „cu USL MEDIA”.
+    C_BAR_OLD = lumina ? '#9DA1AB' : 'rgba(34,81,224,0.55)';
+    C_BAR_EVOL = lumina ? C_BAR : C_BAR_OLD;
     C_TEXT = 'rgba(' + c + ',0.88)';
     C_MUTED = 'rgba(' + c + ',0.72)';
     C_GRID = 'rgba(' + c + ',' + (lumina ? '0.10' : '0.06') + ')';
@@ -180,7 +183,7 @@ const REZULTATE = {
   function cTtFond() { return C_TT_FOND; }
   function cTtTitlu() { return C_TT_TITLU; }
 
-  var COUNT_MS = 1600;
+  var COUNT_MS = 2200;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isPhone = function () { return window.matchMedia('(max-width: 768px)').matches; };
   var fmt = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 0 });
@@ -271,7 +274,7 @@ const REZULTATE = {
         labels: ig.evolutie.map(function (p) { return p.data; }),
         datasets: [{
           data: ig.evolutie.map(function (p) { return p.vizualizari; }),
-          backgroundColor: function (c) { return c.dataIndex === last ? C_BAR : C_BAR_OLD; },
+          backgroundColor: function (c) { return c.dataIndex === last ? C_BAR : C_BAR_EVOL; },
           hoverBackgroundColor: C_BAR_HOVER,
           borderRadius: { topLeft: 8, topRight: 8 },
           borderSkipped: 'bottom',
@@ -284,9 +287,9 @@ const REZULTATE = {
         maintainAspectRatio: false,
         layout: { padding: { top: 26 } },
         animation: reduceMotion ? false : {
-          duration: 900,
+          duration: 1300,
           easing: 'easeOutQuart',
-          delay: function (c) { return c.type === 'data' && c.mode === 'default' ? c.dataIndex * 150 + 250 : 0; }
+          delay: function (c) { return c.type === 'data' && c.mode === 'default' ? c.dataIndex * 200 + 250 : 0; }
         },
         scales: {
           x: {
@@ -403,9 +406,9 @@ const REZULTATE = {
         maintainAspectRatio: false,
         layout: { padding: { top: 26 } },
         animation: reduceMotion ? false : {
-          duration: 900,
+          duration: 1300,
           easing: 'easeOutQuart',
-          delay: function (c) { return c.type === 'data' && c.mode === 'default' ? (c.dataIndex * n + c.datasetIndex) * 150 + 250 : 0; }
+          delay: function (c) { return c.type === 'data' && c.mode === 'default' ? (c.dataIndex * n + c.datasetIndex) * 200 + 250 : 0; }
         },
         scales: {
           x: {
