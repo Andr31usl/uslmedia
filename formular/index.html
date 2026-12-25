@@ -53,8 +53,9 @@
     --error: #C81E1E;
     --green: #15803D;
   }
-  /* Logo-ul original e pentru negru, deci bara de sus rămâne neagră. */
-  html[data-tema="light"] header { --black: #000000; --white: #eef2f8; --text-dim: #B4BACB; --mid: #2A3145; --border: #000000; }
+  /* Bara e mată, ca pe restul site-ului; logo-ul original stă pe plăcuță neagră. */
+  html[data-tema="light"] header { background: rgba(255,255,255,0.6); }
+  html[data-tema="light"] .logo { --white: #FFFFFF; padding: 10px 14px; margin: -10px 0; background: #000; border-radius: 14px; }
   html[data-tema="light"] .orb, html[data-tema="light"] .sf-play { display: none; }
   html[data-tema="light"] .sf { border-color: rgba(10,10,12,0.1); }
   html[data-tema="light"] .sf-dot { background: #2251E0; }
@@ -110,7 +111,9 @@
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
-    background: var(--black);
+    background: rgba(6,6,8,0.6);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
     z-index: 100;
   }
 
@@ -146,6 +149,7 @@
   #step-counter { white-space: nowrap; }
   .progress-wrap { margin-left: 16px; }
   @media (max-width: 480px) { .logo-mark { width: 150px; } .logo-tag { font-size: 9.2px; letter-spacing: 0.02em; } .progress-bar { min-width: 0; flex-shrink: 1; } }
+  @media (max-width: 480px) { html[data-tema="light"] .logo { padding: 9px 11px; margin: -9px 0; } html[data-tema="light"] .logo-mark { width: 128px; } html[data-tema="light"] .logo-tag { font-size: 7.8px; } }
   .progress-wrap {
     display: flex;
     align-items: center;

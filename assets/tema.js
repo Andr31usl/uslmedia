@@ -35,6 +35,14 @@
     document.dispatchEvent(new CustomEvent('usl:tema', { detail: tema }));
   }
 
+  // Safari recitește culoarea la derulare: un pixel înainte și înapoi, doar pe telefon.
+  function reciteste() {
+    if (!window.matchMedia('(pointer: coarse)').matches) return;
+    var y = window.pageYOffset;
+    window.scrollTo({ top: y > 0 ? y - 1 : 1, behavior: 'instant' });
+    requestAnimationFrame(function () { window.scrollTo({ top: y, behavior: 'instant' }); });
+  }
+
   aplica(salvata());
   document.addEventListener('DOMContentLoaded', butoane);
 
@@ -43,12 +51,18 @@
     if (!b) return;
     var noua = root.getAttribute('data-tema') === 'light' ? 'dark' : 'light';
     try { localStorage.setItem(KEY, noua); } catch (err) {}
-    // Trecere lină între teme, unde browserul știe și omul nu a cerut mișcare redusă.
-    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.startViewTransition(function () { aplica(noua); });
-    } else {
-      aplica(noua);
-    }
+    // Fără startViewTransition și fără tranziții de culoare: Safari pe iPhone ia
+    // culoarea zonei ceasului din pagină chiar în clipa schimbării și rămânea pe
+    // cea veche (negru). Schimbarea e dintr-odată, apoi îl facem să se uite iar.
+    root.classList.add('tema-trece');
+    aplica(noua);
+    void root.offsetWidth;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        root.classList.remove('tema-trece');
+        reciteste();
+      });
+    });
   });
 
   // Altă filă deschisă sau întoarcerea cu „înapoi”: aceeași temă peste tot.

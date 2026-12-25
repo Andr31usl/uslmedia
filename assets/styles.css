@@ -541,9 +541,11 @@ nav {
               backdrop-filter 300ms ease, box-shadow 300ms ease;
 }
 nav.is-scrolled {
-  /* Fără backdrop-filter: blurul refăcut la fiecare cadru de scroll era
-     scump; un fundal aproape opac arată la fel peste fundalul închis. */
-  background: rgba(var(--bara),0.94);
+  /* Bară mată: conținutul se vede blurat prin ea, pe ambele teme (Andrei,
+     25 dec 2026). Blurul stă doar pe bara asta îngustă, cu rază mică. */
+  background: rgba(var(--bara),0.6);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
   border-bottom-color: var(--border);
   box-shadow: 0 10px 30px rgba(0,0,0,calc(0.35 * var(--umbra)));
 }
@@ -4162,15 +4164,6 @@ html.js [data-reveal].in-view {
   .orb-1 { width: 560px; height: 560px; top: -240px; right: -210px; }
   .orb-2 { width: 440px; height: 440px; bottom: -190px; left: -180px; }
 
-  /* Bara e lipită sus, deci blurul din spatele ei se recalculează cât
-     timp se scrollează. Îl scădem și compensăm cu un fundal mai opac —
-     diferența nu se vede, dar scroll-ul o simte. */
-  nav.is-scrolled {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    background: rgba(var(--bara),0.92);
-  }
-
   /* Mai puține forme care se mișcă în același timp. Rămân cele mari,
      care dau textura; dispar cele mărunte, care oricum se pierd. */
   .sf-ring-3, .sf-square-2, .sf-play-2, .sf-dot-4 { display: none; }
@@ -5714,7 +5707,7 @@ html[data-tema="light"] {
   --umbra: 0.2;
   --contur: 0.35;
   --plin: 4;
-  --bara: 0,0,0;
+  --bara: 255,255,255;
   --placa-1: 245,245,247;
   --placa-2: 245,245,247;
   --placa-3: 245,245,247;
@@ -5727,9 +5720,11 @@ html[data-tema="light"] {
   --panou: #FFFFFF;
 }
 /* Logourile (USL și ale clienților) sunt făcute pentru fundal negru și NU se
-   recolorează. Zonele care le conțin rămân negre și pe tema deschisă: headerul,
-   banda cu clienți și footerul își iau înapoi valorile întunecate. */
-html[data-tema="light"] nav,
+   recolorează. Zonele care le conțin rămân negre și pe tema deschisă: banda cu
+   clienți și footerul își iau înapoi valorile întunecate, iar în header doar
+   logoul stă pe o plăcuță neagră; bara e mată, deschisă. Bara nu mai are voie
+   să fie neagră aici: Safari pe iPhone colorează zona ceasului după ea și
+   rămânea neagră după trecerea pe tema deschisă. */
 html[data-tema="light"] .clients-strip,
 html[data-tema="light"] .page-footer {
   --black: #000000;
@@ -5747,7 +5742,30 @@ html[data-tema="light"] .page-footer {
   color: #FFFFFF;
   background: #000000;
 }
-html[data-tema="light"] nav.is-scrolled { background: #000000; box-shadow: 0 6px 18px rgba(0,0,0,0.14); }
+html[data-tema="light"] nav.is-scrolled { box-shadow: 0 6px 18px rgba(0,0,0,0.07); }
+/* Marginile negative țin bara la aceeași înălțime ca pe tema întunecată. */
+html[data-tema="light"] .logo {
+  --white: #FFFFFF;
+  padding: 0.6rem 0.85rem;
+  margin-top: -0.6rem;
+  margin-bottom: -0.6rem;
+  background: #000000;
+  border-radius: 14px;
+}
+@media (min-width: 371px) and (max-width: 768px) {
+  html[data-tema="light"] .logo-mark { width: 200px; }
+  html[data-tema="light"] nav.is-scrolled .logo-mark { width: 175px; }
+}
+@media (min-width: 769px) and (max-width: 959px) {
+  html[data-tema="light"] .logo { padding-left: 0.55rem; padding-right: 0.55rem; }
+  html[data-tema="light"] .logo-mark, html[data-tema="light"] nav.is-scrolled .logo-mark { width: 112px; }
+  html[data-tema="light"] .logo-tag { font-size: 7.5px; height: 7.5px; }
+}
+@media (min-width: 1440px) {
+  html[data-tema="light"] nav:not(.is-scrolled) .logo-mark { width: 265px; }
+}
+/* Pe durata schimbării temei culorile sar direct, fără stări intermediare. */
+html.tema-trece *, html.tema-trece *::before, html.tema-trece *::after { transition: none !important; }
 html[data-tema="light"] .clients-strip { padding-bottom: 1.2rem; border: 0; border-radius: 28px; }
 /* Pastile, etichete și iconițe: albastru plin cu alb, nu albastru diluat. */
 html[data-tema="light"] .page-label,
