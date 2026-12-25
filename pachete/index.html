@@ -254,7 +254,8 @@
          urmeaza sa intre animat, si o facem din primul cadru desenat, fara
          sa clipeasca. Fara JS pagina ramane vizibila ca pana acum. -->
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="/assets/styles.css?v=90062ab5">
+    <script src="/assets/tema.js?v=bb3cd777"></script>
+    <link rel="stylesheet" href="/assets/styles.css?v=bb3cd777">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -388,6 +389,11 @@
   <a class="nav-cta" href="/formular/">Hai să colaborăm</a>
   <button class="nav-cta nav-contact-secondary" onclick="navigateTo('contact')">✉ Contact</button>
 
+  <button class="tema-btn" type="button" data-tema-btn aria-label="Schimbă tema">
+    <svg class="tema-soare" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+    <svg class="tema-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+  </button>
+
   <button class="hamburger" id="hamburgerBtn" onclick="toggleDrawer()" aria-label="Meniu">
     <span></span>
     <span></span>
@@ -422,7 +428,7 @@
         <div class="page-label anim anim-1">Colaborare</div>
         <h1 class="page-h1 anim anim-2" style="font-size:clamp(2.5rem,5vw,4rem);">Pachete</h1>
         <p class="anim anim-3" style="color:var(--muted);font-weight:300;font-size:0.95rem;">Alege pachetul potrivit sau spune-mi ce ai nevoie și primești o ofertă în aceeași zi.</p>
-        <p class="anim anim-3" style="margin-top:1.4rem;font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(1.25rem,2.6vw,1.75rem);color:#fff;">De la <span style="color:#2251E0;">10 € pe zi</span> ai conținut pe toată luna.</p>
+        <p class="anim anim-3" style="margin-top:1.4rem;font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(1.25rem,2.6vw,1.75rem);color:var(--white);">De la <span style="color:#2251E0;">10 € pe zi</span> ai conținut pe toată luna.</p>
       </div>
       <div class="pkg-grid">
 
@@ -430,7 +436,7 @@
           <div class="pkg-badge b-default">Pentru început</div>
           <div class="pkg-name">Start</div>
           <div class="pkg-price-tag">300 €<span style="font-size:0.9rem;font-weight:400;color:var(--muted);"> / lună</span></div>
-          <div style="font-size:1.2rem;font-weight:600;color:#fff;margin-top:0.35rem;">adică <span style="color:#2251E0;">10 € pe zi</span></div>
+          <div style="font-size:1.2rem;font-weight:600;color:var(--white);margin-top:0.35rem;">adică <span style="color:#2251E0;">10 € pe zi</span></div>
           <p class="pkg-desc">Pentru afaceri care vor să fie prezente constant în online.</p>
           <hr class="pkg-divider">
           <ul class="pkg-feats">
@@ -448,7 +454,7 @@
           <div class="pkg-badge b-pop">Recomandat</div>
           <div class="pkg-name">Standard</div>
           <div class="pkg-price-tag">450 €<span style="font-size:0.9rem;font-weight:400;color:var(--muted);"> / lună</span></div>
-          <div style="font-size:1.2rem;font-weight:600;color:#fff;margin-top:0.35rem;">adică <span style="color:#2251E0;">15 € pe zi</span></div>
+          <div style="font-size:1.2rem;font-weight:600;color:var(--white);margin-top:0.35rem;">adică <span style="color:#2251E0;">15 € pe zi</span></div>
           <p class="pkg-desc">Pentru afaceri care vor să crească și să știe ce funcționează.</p>
           <hr class="pkg-divider">
           <ul class="pkg-feats">
@@ -465,7 +471,7 @@
           <div class="pkg-badge b-default">Prezență maximă</div>
           <div class="pkg-name">Plus</div>
           <div class="pkg-price-tag">700 €<span style="font-size:0.9rem;font-weight:400;color:var(--muted);"> / lună</span></div>
-          <div style="font-size:1.2rem;font-weight:600;color:#fff;margin-top:0.35rem;">adică <span style="color:#2251E0;">23 € pe zi</span></div>
+          <div style="font-size:1.2rem;font-weight:600;color:var(--white);margin-top:0.35rem;">adică <span style="color:#2251E0;">23 € pe zi</span></div>
           <p class="pkg-desc">Pentru afaceri care vor să fie prezente peste tot, cu două zile de filmare.</p>
           <hr class="pkg-divider">
           <ul class="pkg-feats">
@@ -607,9 +613,9 @@
 
 </div>
 
-<script src="/assets/app.js?v=90062ab5" defer></script>
-<script src="/assets/rezultate.js?v=90062ab5" defer></script>
-<script src="/assets/zapada.js?v=90062ab5" defer></script>
+<script src="/assets/app.js?v=bb3cd777" defer></script>
+<script src="/assets/rezultate.js?v=bb3cd777" defer></script>
+<script src="/assets/zapada.js?v=bb3cd777" defer></script>
 
 <!-- MODAL VIDEO – în afara page-wrapper, nu e afectat de blur -->
 <div class="video-modal-overlay" id="videoModalOverlay">

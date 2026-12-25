@@ -66,6 +66,12 @@
   var lastWinX = window.screenX, lastWinY = window.screenY;
   var running = false, last = 0, clock = 0;
 
+  // Pe tema deschisă neaua albă nu s-ar vedea: fulgii și straturile iau un albastru pal.
+  var lumina = false;
+  function citesteTema() { lumina = document.documentElement.getAttribute('data-tema') === 'light'; }
+  citesteTema();
+  document.addEventListener('usl:tema', citesteTema);
+
   function rand(a, b) { return a + Math.random() * (b - a); }
 
   function targetCount() {
@@ -83,6 +89,7 @@
     var grey = Math.random() < (z < 0.7 ? 0.7 : 0.3);
     var g = Math.round(rand(135, 195));
     f.col = grey ? 'rgb(' + g + ',' + g + ',' + (g + 8) + ')' : '#fff';
+    f.colLumina = grey ? 'rgb(150,172,222)' : 'rgb(104,140,222)';
   }
 
   function makeFlake(anywhere) {
@@ -523,8 +530,8 @@
   // Straturile de nea de pe butoane: movile moi, care urmăresc marginea rotunjită.
   function drawPiles(g, list) {
     g.globalAlpha = 1;
-    g.fillStyle = 'rgba(255,255,255,0.97)';
-    g.shadowColor = 'rgba(190,210,255,0.4)';
+    g.fillStyle = lumina ? 'rgba(207,221,250,0.98)' : 'rgba(255,255,255,0.97)';
+    g.shadowColor = lumina ? 'rgba(50,84,170,0.55)' : 'rgba(190,210,255,0.4)';
     g.shadowBlur = 3;
     for (var m = 0; m < list.length; m++) {
       var sf = list[m], p = piles.get(sf.el);
@@ -610,7 +617,7 @@
     // Rafala mouse-ului: cu cât îl miști mai repede, cu atât învârte mai mult în jur.
     var gusty = hit ? Math.min(1, Math.sqrt(el2) / 30) * (reduce ? 0.4 : 1) : 0;
 
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = lumina ? 'rgb(120,152,226)' : '#fff';
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i], broken = false;
       var res = calm > 0 ? step(f, dt * calm, !scrolling) : null;
@@ -629,7 +636,7 @@
         f.x = rand(0, W); f.y = rand(broken ? -H * 0.4 : -30, -4); f.vx = 0; f.vy = rand(20, 40);
         depth(f);
       }
-      ctx.fillStyle = f.col;
+      ctx.fillStyle = lumina ? f.colLumina : f.col;
       ctx.globalAlpha = (0.4 + Math.min(0.45, f.r * 0.15)) * (0.5 + 0.5 * f.z);
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, 6.2832);
@@ -646,7 +653,7 @@
     }
 
     // Praful: zboară în toate părțile, se răsucește, cade puțin și se stinge.
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = lumina ? 'rgb(120,152,226)' : '#fff';
     var drag = Math.pow(0.12, dt);
     for (var c = shards.length - 1; c >= 0; c--) {
       var sh = shards[c];
@@ -691,18 +698,18 @@
   var style = document.createElement('style');
   style.textContent =
     '.zapada-btn{position:fixed;left:14px;bottom:14px;z-index:8001;width:42px;height:42px;' +
-    'border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,24,.72);' +
+    'border-radius:50%;border:1px solid rgba(var(--cerneala),.2);background:rgba(var(--pastila),.72);' +
     '-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;' +
     'cursor:pointer;padding:0;transition:transform .2s ease,opacity .2s ease,border-color .2s ease;}' +
-    '.zapada-btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45);}' +
+    '.zapada-btn:hover{transform:translateY(-2px);border-color:rgba(var(--cerneala),.45);}' +
     '.zapada-btn:focus-visible{outline:2px solid #5B8CFF;outline-offset:3px;}' +
-    '.zapada-btn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;}' +
+    '.zapada-btn svg{width:22px;height:22px;stroke:var(--white);fill:none;stroke-width:1.6;stroke-linecap:round;}' +
     '.zapada-btn.is-off{opacity:.55;}' +
-    '.zapada-btn.is-off::after{content:"";position:absolute;width:26px;height:2px;background:#fff;' +
+    '.zapada-btn.is-off::after{content:"";position:absolute;width:26px;height:2px;background:var(--white);' +
     'transform:rotate(-45deg);border-radius:2px;}' +
     '.zapada-toast{position:fixed;left:14px;bottom:64px;z-index:8001;max-width:240px;padding:9px 13px;' +
-    'border-radius:12px;background:rgba(10,12,24,.92);border:1px solid rgba(255,255,255,.18);' +
-    'color:#fff;font:400 13.5px/1.4 "DM Sans",system-ui,sans-serif;opacity:0;transform:translateY(6px);' +
+    'border-radius:12px;background:rgba(var(--pastila),.92);border:1px solid rgba(var(--cerneala),.18);' +
+    'color:var(--white);font:400 13.5px/1.4 "DM Sans",system-ui,sans-serif;opacity:0;transform:translateY(6px);' +
     'transition:opacity .25s ease,transform .25s ease;pointer-events:none;}' +
     '.zapada-toast.show{opacity:1;transform:none;}';
   document.head.appendChild(style);

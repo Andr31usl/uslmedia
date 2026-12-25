@@ -254,7 +254,8 @@
          urmeaza sa intre animat, si o facem din primul cadru desenat, fara
          sa clipeasca. Fara JS pagina ramane vizibila ca pana acum. -->
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="/assets/styles.css?v=90062ab5">
+    <script src="/assets/tema.js?v=bb3cd777"></script>
+    <link rel="stylesheet" href="/assets/styles.css?v=bb3cd777">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -307,6 +308,11 @@
 
   <a class="nav-cta" href="/formular/">Hai să colaborăm</a>
   <button class="nav-cta nav-contact-secondary" onclick="navigateTo('contact')">✉ Contact</button>
+
+  <button class="tema-btn" type="button" data-tema-btn aria-label="Schimbă tema">
+    <svg class="tema-soare" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+    <svg class="tema-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+  </button>
 
   <button class="hamburger" id="hamburgerBtn" onclick="toggleDrawer()" aria-label="Meniu">
     <span></span>
@@ -444,9 +450,9 @@
   
 </div>
 
-<script src="/assets/app.js?v=90062ab5" defer></script>
-<script src="/assets/rezultate.js?v=90062ab5" defer></script>
-<script src="/assets/zapada.js?v=90062ab5" defer></script>
+<script src="/assets/app.js?v=bb3cd777" defer></script>
+<script src="/assets/rezultate.js?v=bb3cd777" defer></script>
+<script src="/assets/zapada.js?v=bb3cd777" defer></script>
 
 <!-- MODAL VIDEO – în afara page-wrapper, nu e afectat de blur -->
 <div class="video-modal-overlay" id="videoModalOverlay">

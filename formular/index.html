@@ -23,6 +23,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/icoane/sigla-512.png">
 <link rel="apple-touch-icon" href="/assets/icoane/sigla-180.png">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="/assets/tema.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@600&family=Inter:wght@300;400;500&display=swap');
 
@@ -38,6 +39,23 @@
     --border: #1e2d4a;
     --error: #f87171;
     --green: #34d399;
+  }
+  /* Tema deschisă, aleasă din butonul de pe site (assets/tema.js). */
+  html[data-tema="light"] {
+    color-scheme: light;
+    --black: #F5F7FC;
+    --white: #0B1020;
+    --accent-bg: #E3EAFF;
+    --grey: #FFFFFF;
+    --mid: #EDF1FB;
+    --text-dim: #55617C;
+    --border: #D3DBEC;
+    --error: #C81E1E;
+    --green: #15803D;
+  }
+  html[data-tema="light"] .logo-mark {
+    object-position: -9999px 0;
+    background: url(/assets/icoane/logo-orizontal-lat-site-inchis.png) center / 100% 100% no-repeat;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }

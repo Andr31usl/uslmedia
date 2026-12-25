@@ -154,9 +154,30 @@ const REZULTATE = {
   var C_BAR = '#2251E0';
   var C_BAR_OLD = 'rgba(34,81,224,0.55)';
   var C_BAR_HOVER = '#2251E0';
-  var C_TEXT = 'rgba(255,255,255,0.88)';
-  var C_MUTED = 'rgba(255,255,255,0.72)';
-  var C_GRID = 'rgba(255,255,255,0.06)';
+  var C_TEXT, C_MUTED, C_GRID, C_TT_FOND, C_TT_TITLU;
+  var grafice = [];
+
+  // Chart.js desenează pe canvas, deci nu vede variabilele din CSS: culorile
+  // neutre se aleg aici, iar la schimbarea temei graficele se redesenează.
+  function culoriTema() {
+    var lumina = document.documentElement.getAttribute('data-tema') === 'light';
+    var c = lumina ? '11,16,32' : '255,255,255';
+    C_TEXT = 'rgba(' + c + ',0.88)';
+    C_MUTED = 'rgba(' + c + ',0.72)';
+    C_GRID = 'rgba(' + c + ',' + (lumina ? '0.10' : '0.06') + ')';
+    C_TT_FOND = lumina ? 'rgba(255,255,255,0.98)' : 'rgba(8,9,14,0.96)';
+    C_TT_TITLU = lumina ? '#0B1020' : '#fff';
+  }
+  culoriTema();
+  document.addEventListener('usl:tema', function () {
+    culoriTema();
+    grafice.forEach(function (g) { g.update('none'); });
+  });
+  function cText() { return C_TEXT; }
+  function cMuted() { return C_MUTED; }
+  function cGrid() { return C_GRID; }
+  function cTtFond() { return C_TT_FOND; }
+  function cTtTitlu() { return C_TT_TITLU; }
 
   var COUNT_MS = 1600;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -269,24 +290,24 @@ const REZULTATE = {
         scales: {
           x: {
             grid: { display: false },
-            border: { color: C_GRID },
-            ticks: { color: C_MUTED, font: { family: '"DM Sans", sans-serif', size: 12 }, maxRotation: 0, autoSkip: false }
+            border: { color: cGrid },
+            ticks: { color: cMuted, font: { family: '"DM Sans", sans-serif', size: 12 }, maxRotation: 0, autoSkip: false }
           },
           y: withAxis ? {
             beginAtZero: true,
-            grid: { color: C_GRID },
+            grid: { color: cGrid },
             border: { display: false },
-            ticks: { color: C_MUTED, maxTicksLimit: 5, font: { family: '"DM Sans", sans-serif', size: 11 }, callback: function (v) { return fmt.format(v); } }
+            ticks: { color: cMuted, maxTicksLimit: 5, font: { family: '"DM Sans", sans-serif', size: 11 }, callback: function (v) { return fmt.format(v); } }
           } : { display: false, beginAtZero: true }
         },
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: 'rgba(8,9,14,0.96)',
+            backgroundColor: cTtFond,
             borderColor: 'rgba(34,81,224,0.45)',
             borderWidth: 1,
-            titleColor: '#fff',
-            bodyColor: C_TEXT,
+            titleColor: cTtTitlu,
+            bodyColor: cText,
             titleFont: { family: '"Syne", sans-serif', weight: '700', size: 13 },
             bodyFont: { family: '"DM Sans", sans-serif', size: 13 },
             padding: 12,
@@ -322,7 +343,7 @@ const REZULTATE = {
   }
 
   function drawChart(canvas, withAxis) {
-    loadChartJs().then(function (Chart) { barChart(Chart, canvas, withAxis); }, function () {
+    loadChartJs().then(function (Chart) { grafice.push(barChart(Chart, canvas, withAxis)); }, function () {
       var box = canvas.parentNode;
       box.innerHTML = '<p class="rez-chart-error">Graficul nu s-a putut încărca. Reîncarcă pagina.</p>';
     });
@@ -388,8 +409,8 @@ const REZULTATE = {
         scales: {
           x: {
             grid: { display: false },
-            border: { color: C_GRID },
-            ticks: { color: C_MUTED, font: { family: '"DM Sans", sans-serif', size: isPhone() && d.etichete.length > 3 ? 10 : 12 }, maxRotation: 0, autoSkip: false }
+            border: { color: cGrid },
+            ticks: { color: cMuted, font: { family: '"DM Sans", sans-serif', size: isPhone() && d.etichete.length > 3 ? 10 : 12 }, maxRotation: 0, autoSkip: false }
           },
           y: { display: false, beginAtZero: true }
         },
@@ -408,11 +429,11 @@ const REZULTATE = {
             }
           } : { display: false },
           tooltip: {
-            backgroundColor: 'rgba(8,9,14,0.96)',
+            backgroundColor: cTtFond,
             borderColor: 'rgba(34,81,224,0.45)',
             borderWidth: 1,
-            titleColor: '#fff',
-            bodyColor: C_TEXT,
+            titleColor: cTtTitlu,
+            bodyColor: cText,
             titleFont: { family: '"Syne", sans-serif', weight: '700', size: 13 },
             bodyFont: { family: '"DM Sans", sans-serif', size: 13 },
             padding: 12,
@@ -462,7 +483,7 @@ const REZULTATE = {
     whenShown(block.querySelector('.rez-kpis'), function () { countUp(nums); });
     whenShown(block.querySelector('.rez-charts'), function () {
       loadChartJs().then(function (Chart) {
-        canvases.forEach(function (cv) { var d = c[cv.dataset.rezChart]; if (d) clientChart(Chart, cv, d); });
+        canvases.forEach(function (cv) { var d = c[cv.dataset.rezChart]; if (d) grafice.push(clientChart(Chart, cv, d)); });
       }, function () {
         canvases.forEach(function (cv) {
           cv.parentNode.innerHTML = '<p class="rez-chart-error">Graficul nu s-a putut încărca. Reîncarcă pagina.</p>';

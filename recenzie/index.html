@@ -9,7 +9,7 @@
      site: pleacă pe email prin Formspree, cardul în „Ce spun clienții”
      se adaugă manual după verificare. Nu se indexează. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#000000" data-deschis="#F5F7FC">
 <meta property="og:title" content="Cum a fost colaborarea cu USL Media?">
 <meta property="og:description" content="Câteva rânduri sunt de ajuns. Mulțumesc!">
 <meta property="og:image" content="https://www.uslmedia.ro/assets/icoane/sigla-180.png">
@@ -17,6 +17,7 @@
 <link rel="apple-touch-icon" href="/assets/icoane/sigla-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap">
+<script src="/assets/tema.js"></script>
 <style>
   :root {
     --black: #000000;
@@ -29,6 +30,23 @@
     --error: #f87171;
     --green: #34d399;
   }
+  /* Tema deschisă, aleasă din butonul de pe site (assets/tema.js). */
+  html[data-tema="light"] {
+    color-scheme: light;
+    --black: #F5F7FC;
+    --white: #0B1020;
+    --grey: #FFFFFF;
+    --text-dim: #55617C;
+    --border: #D3DBEC;
+    --error: #C81E1E;
+    --green: #15803D;
+  }
+  html[data-tema="light"] .logo {
+    object-position: -9999px 0;
+    background: url(/assets/icoane/logo-complet-albastru-site-inchis.png) center / 100% 100% no-repeat;
+  }
+  html[data-tema="light"] .stea:not(.on) { color: #C3CDE3; }
+  html[data-tema="light"] .opt { color: #55617C; }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
