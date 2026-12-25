@@ -53,12 +53,20 @@
     --error: #C81E1E;
     --green: #15803D;
   }
-  /* Bara e mată, ca pe restul site-ului; logo-ul original stă pe plăcuță neagră. */
+  /* Bara e mată, ca pe restul site-ului; „USL”, alb, primește contur negru (vezi styles.css). */
   html[data-tema="light"] header { background: rgba(255,255,255,0.6); }
-  html[data-tema="light"] .logo { --white: #FFFFFF; padding: 10px 14px; margin: -10px 0; background: #000; border-radius: 14px; }
-  html[data-tema="light"] .orb, html[data-tema="light"] .sf-play { display: none; }
-  html[data-tema="light"] .sf { border-color: rgba(10,10,12,0.1); }
-  html[data-tema="light"] .sf-dot { background: #2251E0; }
+  html[data-tema="light"] .logo { position: relative; }
+  html[data-tema="light"] .logo::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1198 / 138;
+    background: url(/assets/icoane/logo-orizontal-lat-site.png) 0 0 / 100% auto no-repeat;
+    clip-path: inset(-3px 63% -3px -3px); pointer-events: none;
+    filter: drop-shadow(0 0 0.5px #0A0A0C) drop-shadow(0 0 0.5px #0A0A0C) drop-shadow(0 0 0.5px #0A0A0C) drop-shadow(0 0 0.4px #0A0A0C);
+  }
+  /* Ecrane obișnuite (1x): jumătatea de pixel nu se desenează, deci contur de 1px. */
+  @media (max-resolution: 1.4dppx) {
+    html[data-tema="light"] .logo::before { filter: drop-shadow(1px 0 0 #0A0A0C) drop-shadow(-1px 0 0 #0A0A0C) drop-shadow(0 1px 0 #0A0A0C) drop-shadow(0 -1px 0 #0A0A0C); }
+  }
+  html[data-tema="light"] .orb { display: none; }
   html[data-tema="light"] .container input, html[data-tema="light"] .container textarea { background: #fff; }
   html[data-tema="light"] .opt.selected { box-shadow: inset 0 0 0 1px #2251E0; }
 
@@ -149,7 +157,6 @@
   #step-counter { white-space: nowrap; }
   .progress-wrap { margin-left: 16px; }
   @media (max-width: 480px) { .logo-mark { width: 150px; } .logo-tag { font-size: 9.2px; letter-spacing: 0.02em; } .progress-bar { min-width: 0; flex-shrink: 1; } }
-  @media (max-width: 480px) { html[data-tema="light"] .logo { padding: 9px 11px; margin: -9px 0; } html[data-tema="light"] .logo-mark { width: 128px; } html[data-tema="light"] .logo-tag { font-size: 7.8px; } }
   .progress-wrap {
     display: flex;
     align-items: center;
@@ -537,85 +544,10 @@
     .options.three { grid-template-columns: 1fr 1fr; }
     .vol-track { flex-direction: column; }
   }
-  /* Obiecte plutitoare — aceleași ca pe restul site-ului (pagina asta are
-     stiluri proprii, inline, nu încarcă assets/styles.css). */
-  .site-floaters {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .sf { position: absolute; border: 1px solid rgba(34,81,224,0.22); }
-  .sf-ring { border-radius: 50%; }
-  .sf-ring-1 { width: 128px; height: 128px; top: 16%; left: 3%; animation: sfFloat 21s ease-in-out infinite; }
-  .sf-ring-2 { width: 74px; height: 74px; bottom: 14%; right: 7%; animation: sfFloat 25s ease-in-out infinite reverse; }
-  .sf-ring-3 { width: 46px; height: 46px; top: 62%; right: 3%; animation: sfFloat 18s ease-in-out infinite 2s; }
-  .sf-square { border-radius: 16px; }
-  .sf-square-1 { width: 80px; height: 80px; top: 24%; right: 5%; animation: sfFloat 27s ease-in-out infinite reverse; }
-  .sf-square-2 { width: 44px; height: 44px; bottom: 24%; left: 7%; animation: sfFloat 23s ease-in-out infinite 1.5s; }
-  .sf-play {
-    border: 0;
-    background: rgba(34,81,224,0.16);
-    clip-path: polygon(14% 4%, 94% 50%, 14% 96%);
-  }
-  .sf-play-1 { width: 44px; height: 44px; top: 46%; left: 5%; animation: sfFloat 24s ease-in-out infinite; }
-  .sf-play-2 { width: 26px; height: 26px; bottom: 34%; right: 16%; animation: sfFloat 20s ease-in-out infinite 3s; }
-  .sf-dot {
-    position: absolute;
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: rgba(34,81,224,0.55);
-  }
-  .sf-dot-1 { top: 30%; left: 14%; animation: sfBob 12s ease-in-out infinite; }
-  .sf-dot-2 { top: 74%; left: 22%; animation: sfBob 15s ease-in-out infinite 1.2s; }
-  .sf-dot-3 { top: 18%; right: 20%; animation: sfBob 13s ease-in-out infinite 2.4s; }
-  .sf-dot-4 { top: 56%; right: 12%; animation: sfBob 17s ease-in-out infinite 0.6s; }
-  .sf-dot-5 { top: 88%; right: 34%; animation: sfBob 14s ease-in-out infinite 3.6s; }
-  @keyframes sfFloat {
-    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-    50%      { transform: translate3d(0, -26px, 0) rotate(10deg); }
-  }
-  @keyframes sfBob {
-    0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.25; }
-    50%      { transform: translate3d(0, -20px, 0); opacity: 0.9; }
-  }
-  @media (max-width: 768px) {
-    .sf-ring-1 { width: 84px; height: 84px; top: 18%; left: -18px; }
-    .sf-ring-2 { width: 52px; height: 52px; bottom: 12%; right: -14px; }
-    .sf-ring-3 { width: 32px; height: 32px; top: 64%; right: 4%; }
-    .sf-square-1 { width: 54px; height: 54px; top: 26%; right: -16px; }
-    .sf-square-2 { width: 32px; height: 32px; bottom: 26%; left: 4%; }
-    .sf-play-1 { width: 30px; height: 30px; top: 48%; left: 3%; }
-    .sf-play-2 { width: 20px; height: 20px; bottom: 36%; right: 10%; }
-    .sf-dot-1 { left: 8%; }
-    .sf-dot-2 { left: 12%; }
-    .sf-dot-3 { right: 10%; }
-    .sf-dot-5 { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .sf, .sf-dot { animation: none; }
-  }
 </style>
 </head>
 <body>
 
-
-<!-- Obiecte plutitoare, ca pe restul site-ului. Decor, aria-hidden. -->
-<div class="site-floaters" aria-hidden="true">
-  <span class="sf sf-ring sf-ring-1"></span>
-  <span class="sf sf-ring sf-ring-2"></span>
-  <span class="sf sf-ring sf-ring-3"></span>
-  <span class="sf sf-square sf-square-1"></span>
-  <span class="sf sf-square sf-square-2"></span>
-  <span class="sf sf-play sf-play-1"></span>
-  <span class="sf sf-play sf-play-2"></span>
-  <span class="sf-dot sf-dot-1"></span>
-  <span class="sf-dot sf-dot-2"></span>
-  <span class="sf-dot sf-dot-3"></span>
-  <span class="sf-dot sf-dot-4"></span>
-  <span class="sf-dot sf-dot-5"></span>
-</div>
 
 <header>
   <a class="logo" href="/" aria-label="USL Media — înapoi la pagina principală">

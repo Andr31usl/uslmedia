@@ -3231,8 +3231,7 @@ html {
 body.modal-open .page-wrapper,
 body.modal-open nav,
 body.modal-open .orb-1,
-body.modal-open .orb-2,
-body.modal-open .site-floaters {
+body.modal-open .orb-2 {
   filter: blur(14px);
   transition: filter 0.3s ease;
   pointer-events: none;
@@ -3551,144 +3550,13 @@ body.modal-open .site-floaters {
      ar rămâne peste folder și ar acoperi „Toți clienții”. Cât e deschis
      folderul, bara dispare: ieșirea e butonul. */
   body.client-lock nav { display: none !important; }
-  body.client-lock .site-floaters { display: none; }
 }
 
-/* ===== OBIECTE PLUTITOARE PE TOT SITE-UL =====
-   Același limbaj vizual ca decorul din hero (inel, pătrat rotunjit, triunghi
-   de play, puncte), dar într-un strat fix la nivel de <body>, ca .orb — deci
-   apare pe toate secțiunile, inclusiv pe scroll-ul continuu de pe telefon.
-   z-index 0: sub .page-wrapper (z-index 1), peste fundalul negru. */
-.site-floaters {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.sf {
-  position: absolute;
-  border: 1px solid rgba(var(--tenta),calc(0.22 * var(--contur)));
-  will-change: transform;
-}
-.sf-ring { border-radius: 50%; }
-.sf-ring-1 { width: 128px; height: 128px; top: 16%;    left: 3%;   animation: sfFloat 21s ease-in-out infinite; }
-.sf-ring-2 { width: 74px;  height: 74px;  bottom: 14%; right: 7%;  animation: sfFloat 25s ease-in-out infinite reverse; }
-.sf-ring-3 { width: 46px;  height: 46px;  top: 62%;    right: 3%;  animation: sfFloat 18s ease-in-out infinite 2s; }
-
-.sf-square { border-radius: 16px; }
-.sf-square-1 { width: 80px; height: 80px; top: 24%;    right: 5%;  animation: sfFloat 27s ease-in-out infinite reverse; }
-.sf-square-2 { width: 44px; height: 44px; bottom: 24%; left: 7%;   animation: sfFloat 23s ease-in-out infinite 1.5s; }
-
-/* Triunghi de play, pentru că despre video e vorba. */
-.sf-play {
-  border: 0;
-  background: rgba(var(--tenta),0.16);
-  clip-path: polygon(14% 4%, 94% 50%, 14% 96%);
-}
-.sf-play-1 { width: 44px; height: 44px; top: 46%;    left: 5%;   animation: sfFloat 24s ease-in-out infinite; }
-.sf-play-2 { width: 26px; height: 26px; bottom: 34%; right: 16%; animation: sfFloat 20s ease-in-out infinite 3s; }
-
-.sf-dot {
-  position: absolute;
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: rgba(var(--tenta),0.55);
-}
-.sf-dot-1 { top: 30%; left: 14%;  animation: sfBob 12s ease-in-out infinite; }
-.sf-dot-2 { top: 74%; left: 22%;  animation: sfBob 15s ease-in-out infinite 1.2s; }
-.sf-dot-3 { top: 18%; right: 20%; animation: sfBob 13s ease-in-out infinite 2.4s; }
-.sf-dot-4 { top: 56%; right: 12%; animation: sfBob 17s ease-in-out infinite 0.6s; }
-.sf-dot-5 { top: 88%; right: 34%; animation: sfBob 14s ease-in-out infinite 3.6s; }
-
-/* Doar transform și opacity, ca animațiile să stea pe compositor. */
-@keyframes sfFloat {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50%      { transform: translate3d(0, -26px, 0) rotate(10deg); }
-}
-@keyframes sfBob {
-  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.25; }
-  50%      { transform: translate3d(0, -20px, 0); opacity: 0.9; }
-}
-
-@media (max-width: 768px) {
-  /* Pe telefon ecranul e strâmt: formele rămân, dar mai mici și mai spre
-     margini, ca să nu treacă peste text. */
-  .sf-ring-1 { width: 84px; height: 84px; top: 18%; left: -18px; }
-  .sf-ring-2 { width: 52px; height: 52px; bottom: 12%; right: -14px; }
-  .sf-ring-3 { width: 32px; height: 32px; top: 64%; right: 4%; }
-  .sf-square-1 { width: 54px; height: 54px; top: 26%; right: -16px; }
-  .sf-square-2 { width: 32px; height: 32px; bottom: 26%; left: 4%; }
-  .sf-play-1 { width: 30px; height: 30px; top: 48%; left: 3%; }
-  .sf-play-2 { width: 20px; height: 20px; bottom: 36%; right: 10%; }
-  .sf-dot-1 { left: 8%; }
-  .sf-dot-2 { left: 12%; }
-  .sf-dot-3 { right: 10%; }
-  .sf-dot-5 { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sf, .sf-dot { animation: none; }
-}
-
-/* ===== OBIECTE PLUTITOARE ÎN HERO =====
-   Decor, atât. Containerul NU taie nimic: hero-ul are max-width 1100px, iar
-   o tăietură pe conturul lui ar reteza petele difuze fix acolo și ar desena
-   cutia ca pe un dreptunghi mai deschis. Le las să se stingă natural — .page
-   are overflow-x: hidden și ține toată lățimea, deci clipul cade la marginea
-   ecranului, unde nu se vede. pointer-events: none, ca să nu prindă clicuri
-   destinate butoanelor. */
-.hero-floaters {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-/* Textul hero-ului rămâne deasupra decorului. Fără asta, un element
-   poziționat ar fi desenat peste frații lui nepoziționați. */
-.home-hero > *:not(.hero-floaters) {
+/* Formele plutitoare (cercuri, pătrate, triunghiuri, puncte) au fost scoase
+   de tot la cererea lui Andrei, 26 dec 2026. Nu le pune la loc. */
+.home-hero > * {
   position: relative;
   z-index: 1;
-}
-
-.hf-glow {
-  /* Gradientele sunt deja moi; filter: blur(70px) peste ele, animat, costa
-     mult și nu se vedea diferența. */
-  position: absolute;
-  border-radius: 50%;
-  will-change: transform;
-}
-.hf-glow-1 {
-  width: 560px; height: 560px;
-  top: -240px; left: -270px;
-  background: radial-gradient(closest-side, rgba(var(--tenta),0.40), rgba(var(--tenta),0.18) 45%, transparent);
-  animation: hfDrift1 22s ease-in-out infinite alternate;
-}
-.hf-glow-2 {
-  width: 500px; height: 500px;
-  bottom: -240px; right: -250px;
-  background: radial-gradient(closest-side, rgba(var(--tenta),0.55), rgba(var(--tenta),0.24) 45%, transparent);
-  animation: hfDrift2 27s ease-in-out infinite alternate;
-}
-
-/* Doar transform și opacity, ca animațiile să stea pe compositor. */
-@keyframes hfDrift1 {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(70px, 45px, 0) scale(1.15); }
-}
-@keyframes hfDrift2 {
-  from { transform: translate3d(0, 0, 0) scale(1.1); }
-  to   { transform: translate3d(-55px, -40px, 0) scale(1); }
-}
-
-@media (max-width: 768px) {
-  .hf-glow-1 { width: 240px; height: 240px; top: -110px; left: -110px; }
-  .hf-glow-2 { width: 210px; height: 210px; bottom: -110px; right: -100px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hf-glow { animation: none; }
 }
 
 
@@ -3724,37 +3592,6 @@ body.is-loaded .home-h1      { transition-delay: 100ms; }
 body.is-loaded .home-sub     { transition-delay: 200ms; }
 body.is-loaded .home-btns    { transition-delay: 300ms; }
 body.is-loaded .home-stats   { transition-delay: 400ms; }
-
-/* ─── Puncte decorative care plutesc în hero ───
-   Textură, nu distragere: trei puncte mici, mișcare lentă pe verticală
-   și opacitate care respiră. */
-.hero-dot {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--blue-glow);
-  box-shadow: 0 0 12px rgba(var(--tenta),calc(0.6 * var(--umbra)));
-  opacity: 0.4;
-  will-change: transform, opacity;
-}
-.hero-dot-1 { top: 24%; left: 11%; animation: heroDotFloat 4.5s ease-in-out infinite; }
-.hero-dot-2 { top: 66%; left: 86%; animation: heroDotFloat 6s   ease-in-out infinite 1.1s; }
-.hero-dot-3 { top: 44%; left: 93%; animation: heroDotFloat 5.2s ease-in-out infinite 2.3s; }
-
-@keyframes heroDotFloat {
-  0%, 100% { transform: translate3d(0, 10px, 0);  opacity: 0.4; }
-  50%      { transform: translate3d(0, -10px, 0); opacity: 1; }
-}
-
-@media (max-width: 768px) {
-  /* Pe telefon hero-ul e îngust: punctele stau mai spre margini, ca să nu
-     cadă peste titlu. */
-  .hero-dot-1 { top: 18%; left: 5%; }
-  .hero-dot-2 { top: 72%; left: 92%; }
-  .hero-dot-3 { display: none; }
-}
-
 
 /* ─── BUTOANE: ridicare la hover ───
    Regulile de paletă de la începutul fișierului scriu transform cu
@@ -3877,7 +3714,7 @@ html.js [data-reveal].in-view {
   html { scroll-behavior: auto; }
 
   /* Fără plutire, puls sau glow care respiră. */
-  .hero-dot, .orb, .hf-glow, .sf, .sf-dot,
+  .orb,
   .eyebrow-dot, .clients-label::before, .testimoniale-label::before,
   .video-play-btn::before, .video-play-btn::after, .pkg.custom::after, .pkg-btn-custom {
     animation: none !important;
@@ -4163,10 +4000,6 @@ html.js [data-reveal].in-view {
      arată aproape la fel și costă de câteva ori mai puțin. */
   .orb-1 { width: 560px; height: 560px; top: -240px; right: -210px; }
   .orb-2 { width: 440px; height: 440px; bottom: -190px; left: -180px; }
-
-  /* Mai puține forme care se mișcă în același timp. Rămân cele mari,
-     care dau textura; dispar cele mărunte, care oricum se pierd. */
-  .sf-ring-3, .sf-square-2, .sf-play-2, .sf-dot-4 { display: none; }
 
   /* Banda de logouri rulează non-stop, inclusiv când e la trei ecrane
      distanță. O punem pe pauză cât timp nu se vede (clasa vine din JS). */
@@ -5721,8 +5554,8 @@ html[data-tema="light"] {
 }
 /* Logourile (USL și ale clienților) sunt făcute pentru fundal negru și NU se
    recolorează. Zonele care le conțin rămân negre și pe tema deschisă: banda cu
-   clienți și footerul își iau înapoi valorile întunecate, iar în header doar
-   logoul stă pe o plăcuță neagră; bara e mată, deschisă. Bara nu mai are voie
+   clienți și footerul își iau înapoi valorile întunecate, iar în header
+   logoul are un contur (mai jos); bara e mată, deschisă. Bara nu mai are voie
    să fie neagră aici: Safari pe iPhone colorează zona ceasului după ea și
    rămânea neagră după trecerea pe tema deschisă. */
 html[data-tema="light"] .clients-strip,
@@ -5743,26 +5576,24 @@ html[data-tema="light"] .page-footer {
   background: #000000;
 }
 html[data-tema="light"] nav.is-scrolled { box-shadow: 0 6px 18px rgba(0,0,0,0.07); }
-/* Marginile negative țin bara la aceeași înălțime ca pe tema întunecată. */
-html[data-tema="light"] .logo {
-  --white: #FFFFFF;
-  padding: 0.6rem 0.85rem;
-  margin-top: -0.6rem;
-  margin-bottom: -0.6rem;
-  background: #000000;
-  border-radius: 14px;
+/* Logoul original, fără plăcuță: literele albe „USL” primesc doar un contur
+   negru, ca să se vadă pe alb. E aceeași imagine pusă încă o dată peste, tăiată
+   la „USL” (primele 37% din lățime); MEDIA și fișierul rămân neatinse. */
+html[data-tema="light"] .logo { position: relative; }
+html[data-tema="light"] .logo::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  aspect-ratio: 1198 / 138;
+  background: url(/assets/icoane/logo-orizontal-lat-site.png) 0 0 / 100% auto no-repeat;
+  clip-path: inset(-3px 63% -3px -3px);
+  filter: drop-shadow(0 0 0.5px #0A0A0C) drop-shadow(0 0 0.5px #0A0A0C) drop-shadow(0 0 0.5px #0A0A0C) drop-shadow(0 0 0.4px #0A0A0C);
+  pointer-events: none;
 }
-@media (min-width: 371px) and (max-width: 768px) {
-  html[data-tema="light"] .logo-mark { width: 200px; }
-  html[data-tema="light"] nav.is-scrolled .logo-mark { width: 175px; }
-}
-@media (min-width: 769px) and (max-width: 959px) {
-  html[data-tema="light"] .logo { padding-left: 0.55rem; padding-right: 0.55rem; }
-  html[data-tema="light"] .logo-mark, html[data-tema="light"] nav.is-scrolled .logo-mark { width: 112px; }
-  html[data-tema="light"] .logo-tag { font-size: 7.5px; height: 7.5px; }
-}
-@media (min-width: 1440px) {
-  html[data-tema="light"] nav:not(.is-scrolled) .logo-mark { width: 265px; }
+/* Ecrane obișnuite (1x): jumătatea de pixel nu se desenează, deci contur de 1px. */
+@media (max-resolution: 1.4dppx) {
+  html[data-tema="light"] .logo::before { filter: drop-shadow(1px 0 0 #0A0A0C) drop-shadow(-1px 0 0 #0A0A0C) drop-shadow(0 1px 0 #0A0A0C) drop-shadow(0 -1px 0 #0A0A0C); }
 }
 /* Pe durata schimbării temei culorile sar direct, fără stări intermediare. */
 html.tema-trece *, html.tema-trece *::before, html.tema-trece *::after { transition: none !important; }
@@ -5827,12 +5658,8 @@ html[data-tema="light"] .rez-kpi-accent {
 html[data-tema="light"] .pkg.featured { border: 2px solid #2251E0; }
 /* Poza are fundal alb: un contur subțire îi păstrează cercul pe pagina albă. */
 html[data-tema="light"] .despre-photo { box-shadow: 0 0 0 1px rgba(10,10,12,0.16); }
-/* Decorul: puncte albastre pline, fără triunghiuri gri. */
-html[data-tema="light"] .sf-play { display: none; }
-html[data-tema="light"] .sf-dot { background: #2251E0; box-shadow: none; }
 /* Strălucirile și liniile în degrade sunt efecte de fundal negru. */
 html[data-tema="light"] .orb,
-html[data-tema="light"] .hf-glow,
 html[data-tema="light"] .nl-card::before,
 html[data-tema="light"] .rev-card::before,
 html[data-tema="light"] .serv-card::before,
