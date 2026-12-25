@@ -45,6 +45,8 @@
 
   aplica(salvata());
   document.addEventListener('DOMContentLoaded', butoane);
+  // Logoul cu „USL” negru e pregătit dinainte, ca să nu clipească la schimbare.
+  window.addEventListener('load', function () { new Image().src = '/assets/icoane/logo-orizontal-lat-negru-site.png'; });
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-tema-btn]');

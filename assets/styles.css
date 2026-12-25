@@ -237,7 +237,6 @@
   --plin: 1;
   --contur: 1;
   --tenta: 34,81,224;
-  --bara: 6,6,8;
   --placa-1: 12,21,40;
   --placa-2: 8,14,28;
   --placa-3: 6,8,22;
@@ -523,24 +522,18 @@ nav {
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 3rem;
-  /* Sus de tot bara e transparenta, ca hero-ul sa curga pana sub ea. Fundalul
-     si blurul apar abia dupa ~50px de scroll, prin clasa .is-scrolled pusa din
-     JS. Bordura ramane declarata mereu, doar transparenta, altfel tranzitia
-     ar sari cu 1px. */
-  border-bottom: 1px solid transparent;
+  /* Bara e transparentă mereu, fără blur, fundal, linie sau umbră (Andrei,
+     26 dec 2026). La scroll (.is-scrolled, din app.js) doar se strânge, iar
+     textele ei primesc un halou în culoarea paginii, ca să se citească peste
+     conținutul care trece pe dedesubt. */
   background: transparent;
-  transition: background 300ms ease, border-color 300ms ease,
-              backdrop-filter 300ms ease, box-shadow 300ms ease;
 }
-nav.is-scrolled {
-  /* Bară mată: conținutul se vede blurat prin ea, pe ambele teme (Andrei,
-     25 dec 2026). Blurul stă doar pe bara asta îngustă, cu rază mică. */
-  background: rgba(var(--bara),0.6);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border-bottom-color: var(--border);
-  box-shadow: 0 10px 30px rgba(0,0,0,calc(0.35 * var(--umbra)));
+nav.is-scrolled .nav-links a,
+nav.is-scrolled .logo-tag {
+  text-shadow: 0 0 3px var(--black), 0 0 6px var(--black), 0 0 10px var(--black);
 }
+nav.is-scrolled .logo-mark { filter: drop-shadow(0 0 2px var(--black)) drop-shadow(0 0 5px var(--black)); }
+nav.is-scrolled .nav-links a.active { background: var(--black); }
 /* Logo-ul e un lockup pe două rânduri, deci se ține strâns de două lucruri:
    rândurile au aceeași lățime, iar între ele nu rămâne aer. Numele nu e în
    Syne, ca restul titlurilor, ci în DM Sans 700 — clientul a cerut explicit
@@ -5083,6 +5076,12 @@ a[x-apple-data-detectors], a[href^="tel:"].contact-plain {
 @media (max-width: 768px) {
   .next-page--duo { flex-direction: column; align-items: stretch; }
   .next-page--duo .next-page-btn { justify-content: center; }
+  /* Portofoliu, doar pe telefon (Andrei, 26 dec 2026): „Pachete” plin,
+     „Rezultate” doar cu contur albastru. Pe calculator rămâne „Rezultate”, plin. */
+  .next-page-btn--contur { background: transparent; border: 1.5px solid #2251E0; color: var(--white); box-shadow: none; }
+}
+@media (min-width: 769px) {
+  .next-page-btn--telefon { display: none; }
 }
 
 /* Contact: butoanele de Instagram și telefon — alb, scris albastru, fără contur */
@@ -5319,8 +5318,7 @@ nav.is-scrolled > .nav-cta { padding-top: 0.45rem; padding-bottom: 0.45rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   nav {
-    transition: background 300ms ease, border-color 300ms ease, backdrop-filter 300ms ease,
-                padding 350ms cubic-bezier(0.22,1,0.36,1);
+    transition: padding 350ms cubic-bezier(0.22,1,0.36,1);
   }
   .logo-mark { transition: width 350ms cubic-bezier(0.22,1,0.36,1); }
   .logo-tag {
@@ -5517,32 +5515,34 @@ nav.is-scrolled > .nav-cta { padding-top: 0.55rem; padding-bottom: 0.55rem; }
    rgba(var(--cerneala), x), carduri = var(--navy-card). #fff rămâne scris
    direct doar pe albastru sau peste clipuri și poze.
    ============================================================ */
-/* Regula de culoare: doar albastrul plin #2251E0, negru, alb și gri neutru.
+/* Suprafețe: pagina e gri deschis, cardurile alb curat cu contur vizibil, iar
+   ce stă în card (câmpuri, cifre) e iar gri. Invers, carduri gri pe pagină albă,
+   totul se amesteca (Andrei, 26 dec 2026: „contrastele sunt aiurea”).
+   Regula de culoare: doar albastrul plin #2251E0, negru, alb și gri neutru.
    Niciun albastru transparent pe alb (iese lila spălăcit). */
 html[data-tema="light"] {
   color-scheme: light;
-  --black: #FFFFFF;
+  --black: #EDEFF3;
   --navy: #FFFFFF;
-  --navy-mid: #F5F5F7;
-  --navy-card: #F5F5F7;
+  --navy-mid: #FFFFFF;
+  --navy-card: #FFFFFF;
   --white: #0A0A0C;
   --white-dim: #0A0A0C;
-  --muted: rgba(10,10,12,0.82);
-  --border: rgba(10,10,12,0.12);
+  --muted: rgba(10,10,12,0.88);
+  --border: rgba(10,10,12,0.2);
   --border-blue: #2251E0;
   --cerneala: 10,10,12;
   --tenta: 10,10,12;
   --umbra: 0.2;
-  --contur: 0.35;
+  --contur: 0.6;
   --plin: 4;
-  --bara: 255,255,255;
-  --placa-1: 245,245,247;
-  --placa-2: 245,245,247;
-  --placa-3: 245,245,247;
-  --placa-4: 245,245,247;
-  --placa-5: 245,245,247;
-  --placa-6: 245,245,247;
-  --placa-7: 245,245,247;
+  --placa-1: 255,255,255;
+  --placa-2: 255,255,255;
+  --placa-3: 255,255,255;
+  --placa-4: 255,255,255;
+  --placa-5: 255,255,255;
+  --placa-6: 255,255,255;
+  --placa-7: 255,255,255;
   --pastila: 255,255,255;
   --fereastra: #FFFFFF;
   --panou: #FFFFFF;
@@ -5550,11 +5550,12 @@ html[data-tema="light"] {
 /* Logourile (USL și ale clienților) sunt făcute pentru fundal negru și NU se
    recolorează. Zonele care le conțin rămân negre și pe tema deschisă: banda cu
    clienți și footerul își iau înapoi valorile întunecate, iar în header
-   logoul are un contur (mai jos); bara e mată, deschisă. Bara nu mai are voie
+   „USL” e negru (mai jos); bara e transparentă. Bara nu mai are voie
    să fie neagră aici: Safari pe iPhone colorează zona ceasului după ea și
    rămânea neagră după trecerea pe tema deschisă. */
 html[data-tema="light"] .clients-strip,
-html[data-tema="light"] .page-footer {
+html[data-tema="light"] .page-footer,
+html[data-tema="light"] nav.pe-negru {
   --black: #000000;
   --navy-card: #101219;
   --white: #FFFFFF;
@@ -5568,28 +5569,13 @@ html[data-tema="light"] .page-footer {
   --contur: 1;
   --plin: 1;
   color: #FFFFFF;
-  background: #000000;
 }
-html[data-tema="light"] nav.is-scrolled { box-shadow: 0 6px 18px rgba(0,0,0,0.07); }
-/* Logoul original, fără plăcuță: literele albe „USL” primesc doar un contur
-   negru, ca să se vadă pe alb. E aceeași imagine pusă încă o dată peste, tăiată
-   la „USL” (primele 37% din lățime); MEDIA și fișierul rămân neatinse. */
-html[data-tema="light"] .logo { position: relative; }
-html[data-tema="light"] .logo::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%;
-  aspect-ratio: 1198 / 138;
-  background: url(/assets/icoane/logo-orizontal-lat-site.png) 0 0 / 100% auto no-repeat;
-  clip-path: inset(-3px 63% -3px -3px);
-  filter: drop-shadow(0 0 0.5px #0A0A0C) drop-shadow(0 0 0.5px #0A0A0C) drop-shadow(0 0 0.5px #0A0A0C) drop-shadow(0 0 0.4px #0A0A0C);
-  pointer-events: none;
-}
-/* Ecrane obișnuite (1x): jumătatea de pixel nu se desenează, deci contur de 1px. */
-@media (max-resolution: 1.4dppx) {
-  html[data-tema="light"] .logo::before { filter: drop-shadow(1px 0 0 #0A0A0C) drop-shadow(-1px 0 0 #0A0A0C) drop-shadow(0 1px 0 #0A0A0C) drop-shadow(0 -1px 0 #0A0A0C); }
-}
+html[data-tema="light"] .clients-strip,
+html[data-tema="light"] .page-footer { background: #000000; }
+/* Pe deschis „USL” e negru în loc de alb, la cererea lui Andrei (26 dec 2026);
+   formele și albastrul sunt aceleași ca în logoul original. */
+/* nav.pe-negru (app.js): bara e deasupra unei zone negre, deci trece pe alb. */
+html[data-tema="light"] nav:not(.pe-negru) .logo-mark { content: url(/assets/icoane/logo-orizontal-lat-negru-site.png); }
 /* Pe durata schimbării temei culorile sar direct, fără stări intermediare. */
 html.tema-trece *, html.tema-trece *::before, html.tema-trece *::after { transition: none !important; }
 html[data-tema="light"] .clients-strip { padding-bottom: 1.2rem; border: 0; border-radius: 28px; }
@@ -5630,6 +5616,7 @@ html[data-tema="light"] .contact-mini-icon svg [fill="#2251E0"] { fill: #fff; }
 /* Butonul secundar: alb cu contur și scris albastru plin. */
 html[data-tema="light"] .btn-ghost,
 html[data-tema="light"] .home-rez-btns .btn-link,
+html[data-tema="light"] .pkg-btn.outline,
 html[data-tema="light"] .next-page-btn--outline {
   background: #fff !important;
   border: 1.5px solid #2251E0 !important;
@@ -5638,7 +5625,16 @@ html[data-tema="light"] .next-page-btn--outline {
 }
 html[data-tema="light"] .btn-ghost:hover,
 html[data-tema="light"] .home-rez-btns .btn-link:hover,
+html[data-tema="light"] .pkg-btn.outline:hover,
 html[data-tema="light"] .next-page-btn--outline:hover { background: #2251E0 !important; color: #fff !important; }
+/* Carduri și butoane mici care erau transparente: albe, ca restul. */
+html[data-tema="light"] .dovada-card,
+html[data-tema="light"] .dda-card,
+html[data-tema="light"] nav:not(.pe-negru) .hamburger,
+html[data-tema="light"] nav:not(.pe-negru) .tema-btn,
+html[data-tema="light"] .porto-filter:not([aria-pressed="true"]) { background: #fff; border-color: rgba(10,10,12,0.22); }
+html[data-tema="light"] .porto-filter .porto-filter-count { opacity: 0.85; }
+html[data-tema="light"] .rez-split-track { background: #DDE0E6; }
 html[data-tema="light"] .ig-link { border: 1.5px solid #2251E0 !important; }
 /* Cifra principală din rezultate: card albastru plin. */
 html[data-tema="light"] .rez-kpi-accent {
@@ -5663,13 +5659,13 @@ html[data-tema="light"] .home-rez-stat::before { display: none; }
 html[data-tema="light"] .home-rez-grid,
 html[data-tema="light"] .despre-cta-strip { background: var(--navy-card); }
 html[data-tema="light"] .home-rez-stat,
-html[data-tema="light"] .home-rez-chart { background: #fff; }
+html[data-tema="light"] .home-rez-chart { background: #F3F4F7; }
 html[data-tema="light"] .rez-badge { color: #166534; background: #DCFCE7; border-color: #86EFAC; }
-/* Câmpurile din cardurile gri sunt albe, ca să se vadă că se scrie în ele. */
+/* Câmpurile din cardurile albe sunt gri, cu contur, ca să se vadă că se scrie în ele. */
 html[data-tema="light"] #page-contact input,
 html[data-tema="light"] #page-contact textarea,
-html[data-tema="light"] #page-contact select { background: #fff; }
-html[data-tema="light"] ::placeholder { color: rgba(10,10,12,0.55); }
+html[data-tema="light"] #page-contact select { background: #F3F4F7; border-color: rgba(10,10,12,0.28); }
+html[data-tema="light"] ::placeholder { color: rgba(10,10,12,0.62); }
 html[data-tema="light"] .field-error-tip,
 html[data-tema="light"] .colab-field label::after,
 html[data-tema="light"] .cnf-field label::after { color: #C81E1E; }
@@ -5692,6 +5688,8 @@ html[data-tema="light"] .cnf-field label::after { color: #C81E1E; }
   transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
 }
 html.js .tema-btn { display: grid; }
+/* Bara e transparentă: cât derulezi, butoanele au fond plin. */
+nav.is-scrolled .tema-btn, nav.is-scrolled .hamburger { background: var(--black); }
 .tema-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tema-btn .tema-luna { display: none; }
 html[data-tema="light"] .tema-btn .tema-luna { display: block; }

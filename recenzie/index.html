@@ -9,7 +9,7 @@
      site: pleacă pe email prin Formspree, cardul în „Ce spun clienții”
      se adaugă manual după verificare. Nu se indexează. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#000000" data-deschis="#FFFFFF">
+<meta name="theme-color" content="#000000" data-deschis="#EDEFF3">
 <meta property="og:title" content="Cum a fost colaborarea cu USL Media?">
 <meta property="og:description" content="Câteva rânduri sunt de ajuns. Mulțumesc!">
 <meta property="og:image" content="https://www.uslmedia.ro/assets/icoane/sigla-180.png">
@@ -33,16 +33,16 @@
   /* Tema deschisă, aleasă din butonul de pe site (assets/tema.js). */
   html[data-tema="light"] {
     color-scheme: light;
-    --black: #FFFFFF;
+    --black: #EDEFF3;
     --white: #0A0A0C;
-    --grey: #F5F5F7;
-    --text-dim: #55575E;
-    --border: #D6D7DB;
+    --grey: #FFFFFF;
+    --text-dim: #45474E;
+    --border: #BFC2CA;
     --error: #C81E1E;
     --green: #15803D;
   }
-  /* Logo-ul original e pentru negru: stă pe o plăcuță neagră. */
-  html[data-tema="light"] .logo-link { width: 174px; padding: 18px 22px; background: #000; border-radius: 18px; }
+  /* Pe deschis „USL” e negru în loc de alb (vezi styles.css). */
+  html[data-tema="light"] .logo { content: url(/assets/icoane/logo-complet-negru-site.png); }
   html[data-tema="light"] .stea:not(.on) { color: #C9CACF; }
   html[data-tema="light"] .opt { color: #55575E; }
 

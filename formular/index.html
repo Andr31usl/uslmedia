@@ -43,29 +43,18 @@
   /* Tema deschisă, aleasă din butonul de pe site (assets/tema.js). */
   html[data-tema="light"] {
     color-scheme: light;
-    --black: #FFFFFF;
+    --black: #EDEFF3;
     --white: #0A0A0C;
     --accent-bg: #FFFFFF;
-    --grey: #F5F5F7;
-    --mid: #ECECEF;
-    --text-dim: #55575E;
-    --border: #D6D7DB;
+    --grey: #FFFFFF;
+    --mid: #E3E5EA;
+    --text-dim: #45474E;
+    --border: #BFC2CA;
     --error: #C81E1E;
     --green: #15803D;
   }
-  /* Bara e mată, ca pe restul site-ului; „USL”, alb, primește contur negru (vezi styles.css). */
-  html[data-tema="light"] header { background: rgba(255,255,255,0.6); }
-  html[data-tema="light"] .logo { position: relative; }
-  html[data-tema="light"] .logo::before {
-    content: ''; position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1198 / 138;
-    background: url(/assets/icoane/logo-orizontal-lat-site.png) 0 0 / 100% auto no-repeat;
-    clip-path: inset(-3px 63% -3px -3px); pointer-events: none;
-    filter: drop-shadow(0 0 0.5px #0A0A0C) drop-shadow(0 0 0.5px #0A0A0C) drop-shadow(0 0 0.5px #0A0A0C) drop-shadow(0 0 0.4px #0A0A0C);
-  }
-  /* Ecrane obișnuite (1x): jumătatea de pixel nu se desenează, deci contur de 1px. */
-  @media (max-resolution: 1.4dppx) {
-    html[data-tema="light"] .logo::before { filter: drop-shadow(1px 0 0 #0A0A0C) drop-shadow(-1px 0 0 #0A0A0C) drop-shadow(0 1px 0 #0A0A0C) drop-shadow(0 -1px 0 #0A0A0C); }
-  }
+  /* Pe deschis „USL” e negru (vezi styles.css). */
+  html[data-tema="light"] .logo-mark { content: url(/assets/icoane/logo-orizontal-lat-negru-site.png); }
   html[data-tema="light"] .orb { display: none; }
   html[data-tema="light"] .container input, html[data-tema="light"] .container textarea { background: #fff; }
   html[data-tema="light"] .opt.selected { box-shadow: inset 0 0 0 1px #2251E0; }
@@ -92,12 +81,9 @@
     justify-content: space-between;
     align-items: center;
     padding: 24px 48px;
-    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
-    background: rgba(6,6,8,0.6);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    background: transparent; /* ca bara de pe restul site-ului */
     z-index: 100;
   }
 

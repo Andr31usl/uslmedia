@@ -7,7 +7,7 @@
 <!-- Pagină ascunsă: se ajunge aici doar din codul QR (conectare/qr-conectare.png, afișat pe /conectare/cod/).
      Nu e legată din site, nu e în sitemap și nu se indexează. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#000000" data-deschis="#FFFFFF">
+<meta name="theme-color" content="#000000" data-deschis="#EDEFF3">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icoane/sigla-32.png">
 <link rel="apple-touch-icon" href="/assets/icoane/sigla-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,16 +29,16 @@
   /* Tema deschisă, aleasă din butonul de pe site (assets/tema.js). */
   html[data-tema="light"] {
     color-scheme: light;
-    --black: #FFFFFF;
+    --black: #EDEFF3;
     --white: #0A0A0C;
-    --grey: #F5F5F7;
-    --text-dim: #55575E;
-    --border: #D6D7DB;
+    --grey: #FFFFFF;
+    --text-dim: #45474E;
+    --border: #BFC2CA;
     --error: #C81E1E;
     --green: #15803D;
   }
-  /* Logo-ul original e pentru negru: stă pe o plăcuță neagră. */
-  html[data-tema="light"] .logo-link { width: 174px; padding: 18px 22px; background: #000; border-radius: 18px; }
+  /* Pe deschis „USL” e negru în loc de alb (vezi styles.css). */
+  html[data-tema="light"] .logo { content: url(/assets/icoane/logo-complet-negru-site.png); }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 

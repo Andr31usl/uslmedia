@@ -1308,6 +1308,15 @@
     var navEl = document.querySelector('nav');
     if (!navEl) return;
     navEl.classList.toggle('is-scrolled', navScrollTop() > SCROLLED_AT);
+    // Bara e transparentă: pe tema deschisă, peste banda cu clienți și footer
+    // (negre) textele ei trebuie să fie albe.
+    var y = navEl.offsetHeight / 2;
+    navEl.classList.toggle('pe-negru', [].some.call(document.querySelectorAll('.clients-strip, .page-footer'), function (z) {
+      var pg = z.closest('.page');
+      if (!isMobileNav() && pg && !pg.classList.contains('active')) return false;
+      var r = z.getBoundingClientRect();
+      return r.height > 0 && r.top <= y && r.bottom >= y;
+    }));
   }
 
   (function stickyNav() {
