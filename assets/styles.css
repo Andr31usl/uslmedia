@@ -4814,18 +4814,17 @@ html.js [data-reveal].in-view {
   .home-rez-stat { padding: 1.1rem 0.85rem 1rem; }
 }
 
-/* Butonul secundar („Vezi pachetele”, pe tot site-ul): umplere albastră
-   transparentă + contur plin, ca să se vadă clar lângă butonul principal. */
+/* Butonul secundar („Vezi portofoliu” din hero): doar contur albastru, fără
+   umplere, lângă „Vezi pachetele” plin (Andrei, 26 dec 2026). */
 .btn-ghost {
-  background: rgba(var(--tenta),0.34) !important;
+  background: transparent !important;
   border: 1.5px solid #2251E0 !important;
   color: var(--white) !important;
   padding: calc(1rem - 1.5px) 2.2rem;
-  box-shadow: 0 0 22px rgba(var(--tenta),calc(0.22 * var(--umbra)));
   font-weight: 600;
 }
 .btn-ghost:hover {
-  background: rgba(var(--tenta),0.50) !important;
+  background: rgba(var(--tenta),0.34) !important;
   border-color: #2251E0 !important;
 }
 
