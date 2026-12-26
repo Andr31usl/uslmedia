@@ -26,7 +26,6 @@
   var SNOW_UNTIL = new Date('2027-01-10T23:59:59+02:00');
   if (Date.now() > SNOW_UNTIL) return;
 
-  var KEY_OFF = 'zapada-oprita';
   var KEY_MOTION = 'zapada-miscare';
   var SURFACES = '.btn-primary, .btn-ghost, .pkg-btn, .pkg-btn-custom, .next-page-btn, ' +
     '.nav-cta, .nav-contact-secondary, .ig-link, .btn-link, .nl-btn, .rev-btn, ' +
@@ -45,7 +44,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var coarse = window.matchMedia('(pointer: coarse)').matches;
   var enabled = true;
-  try { enabled = localStorage.getItem(KEY_OFF) !== '1'; } catch (e) {}
+  // Oprirea nu se salvează (Andrei, 26 dec 2026): la fiecare încărcare ninge din nou.
 
   var canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
@@ -756,16 +755,19 @@
   }
   function setEnabled(on) {
     enabled = on;
-    try { localStorage.setItem(KEY_OFF, on ? '0' : '1'); } catch (e) {}
     paintButton();
     if (on) start(); else stop();
   }
 
+  var intrebat = false;   // cerută o dată pe pagină; și la refuz, următoarea apăsare oprește zăpada
   btn.addEventListener('click', function () {
     // iPhone: scuturarea cere o permisiune, iar ea se poate cere doar la o atingere.
-    var asked = false;
-    try { asked = localStorage.getItem(KEY_MOTION) === '1'; } catch (e) {}
-    if (enabled && needsMotionPermission() && !asked) {
+    // Doar pe telefon: și Chrome pe calculator are requestPermission, iar acolo
+    // prima apăsare cerea permisiunea în loc să oprească zăpada.
+    var asked = intrebat;
+    try { asked = asked || localStorage.getItem(KEY_MOTION) === '1'; } catch (e) {}
+    if (enabled && coarse && needsMotionPermission() && !asked) {
+      intrebat = true;
       window.DeviceMotionEvent.requestPermission().then(function (res) {
         if (res === 'granted') {
           try { localStorage.setItem(KEY_MOTION, '1'); } catch (e) {}
@@ -790,6 +792,7 @@
     citesteTema();
     if (lumina) stop(); else start();
   });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && !enabled) setEnabled(true); });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stop(); else start();
   });

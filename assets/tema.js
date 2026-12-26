@@ -2,18 +2,18 @@
  *
  * Se încarcă în <head>, fără defer, înaintea foii de stil: pune data-tema pe
  * <html> înainte să se deseneze ceva, ca pagina să nu clipească din negru în alb.
- * Orice element cu [data-tema-btn] schimbă tema la apăsare. Alegerea rămâne
- * salvată în browser și e aceeași pe toate paginile. Graficele și zăpada
- * ascultă evenimentul „usl:tema”, fiindcă își desenează singure culorile.
+ * Orice element cu [data-tema-btn] schimbă tema la apăsare.
+ * Alegerea NU se salvează (Andrei, 26 dec 2026): fiecare încărcare pornește pe
+ * tema neagră, cu zăpadă. Graficele și zăpada ascultă evenimentul „usl:tema”,
+ * fiindcă își desenează singure culorile.
  */
 (function () {
   'use strict';
-  var KEY = 'usl-tema';
   var root = document.documentElement;
 
-  function salvata() {
-    try { return localStorage.getItem(KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; }
-  }
+  // Ce s-a salvat pe vremea când alegerea se ținea minte.
+  try { localStorage.removeItem('usl-tema'); localStorage.removeItem('zapada-oprita'); } catch (e) {}
+
   function butoane() {
     var lumina = root.getAttribute('data-tema') === 'light';
     var text = lumina ? 'Treci pe tema întunecată' : 'Treci pe tema deschisă';
@@ -43,7 +43,7 @@
     requestAnimationFrame(function () { window.scrollTo({ top: y, behavior: 'instant' }); });
   }
 
-  aplica(salvata());
+  aplica('dark');
   document.addEventListener('DOMContentLoaded', butoane);
   // Logoul cu „USL” negru e pregătit dinainte, ca să nu clipească la schimbare.
   window.addEventListener('load', function () { new Image().src = '/assets/icoane/logo-orizontal-lat-negru-site.png'; });
@@ -52,7 +52,6 @@
     var b = e.target.closest && e.target.closest('[data-tema-btn]');
     if (!b) return;
     var noua = root.getAttribute('data-tema') === 'light' ? 'dark' : 'light';
-    try { localStorage.setItem(KEY, noua); } catch (err) {}
     // Fără startViewTransition și fără tranziții de culoare: Safari pe iPhone ia
     // culoarea zonei ceasului din pagină chiar în clipa schimbării și rămânea pe
     // cea veche (negru). Schimbarea e dintr-odată, apoi îl facem să se uite iar.
@@ -67,7 +66,6 @@
     });
   });
 
-  // Altă filă deschisă sau întoarcerea cu „înapoi”: aceeași temă peste tot.
-  window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) aplica(salvata()); });
-  window.addEventListener('pageshow', function (e) { if (e.persisted) aplica(salvata()); });
+  // La „înapoi” browserul poate readuce pagina exact cum era: și ea se resetează.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) aplica('dark'); });
 })();
