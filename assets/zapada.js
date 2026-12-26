@@ -76,8 +76,9 @@
   function rand(a, b) { return a + Math.random() * (b - a); }
 
   function targetCount() {
-    var n = Math.round(Math.min(150, Math.max(45, W / 9)));
-    if (coarse) n = Math.min(n, 75);
+    // Cu 30% mai mulți fulgi (Andrei, 26 dec 2026: „să ningă un pic mai tare”).
+    var n = Math.round(Math.min(195, Math.max(58, W / 7)));
+    if (coarse) n = Math.min(n, 98);
     if (reduce) n = Math.round(n * 0.5);
     if (light) n = Math.round(n * 0.5);
     return n;
@@ -412,8 +413,9 @@
         var top = base - p.h[b] * edgeOf(s, b, p.n);
         if (py <= top && f.y >= top - 0.5) {
           if (p.h[b] < s.pmax) {
-            // Se depune încet (Andrei, 20 dec 2026): cam o treime din cât era.
-            var add = (0.7 + f.r * 0.45) * 0.35;
+            // Se depune încet (Andrei, 20 dec 2026), dar un pic mai repede (26 dec):
+            // 0.35 -> 0.4, plus fulgii în plus = cam 1,5x.
+            var add = (0.7 + f.r * 0.45) * 0.4;
             p.h[b] = Math.min(s.pmax, p.h[b] + add);
             if (b > 0) p.h[b - 1] = Math.min(s.pmax, p.h[b - 1] + add * 0.3);
             if (b < p.n - 1) p.h[b + 1] = Math.min(s.pmax, p.h[b + 1] + add * 0.3);
