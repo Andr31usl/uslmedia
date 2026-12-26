@@ -1343,62 +1343,10 @@
     syncNavScrolled();
   })();
 
-  // ===== BARA DE STICLĂ LICHIDĂ (vezi styles.css; picătura și refracția doar pe calculator) =====
+  // ===== BARA DE STICLĂ LICHIDĂ (vezi styles.css; refracția doar pe calculator) =====
   (function sticlaLichida() {
     var nav = document.querySelector('nav');
-    var lista = nav && nav.querySelector('.nav-links');
-    if (!lista) return;
-
-    // Picătura: stă pe pagina curentă, alunecă la linkul de sub mouse și se
-    // lungește pe drum. Marginea dinspre țintă pleacă prima, cealaltă o ajunge.
-    var pic = document.createElement('li');
-    pic.className = 'nav-picatura';
-    pic.setAttribute('aria-hidden', 'true');
-    lista.appendChild(pic);
-    nav.classList.add('cu-picatura');
-    var acum = null, miscare = null;
-    var bland = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function mergi(link, direct) {
-      if (isMobileNav()) return;
-      if (!link) { pic.style.opacity = '0'; acum = null; return; }
-      var li = link.parentElement;
-      var la = { x: li.offsetLeft, w: li.offsetWidth };
-      if (acum && la.x === acum.x && la.w === acum.w) return;
-      var de = acum;
-      if (de && miscare) {               // întreruptă pe drum: pornește de unde e
-        var r = pic.getBoundingClientRect();
-        de = { x: r.left - lista.getBoundingClientRect().left, w: r.width };
-        miscare.cancel();
-      }
-      acum = la;
-      pic.style.opacity = '1';
-      pic.style.transform = 'translateX(' + la.x + 'px)';
-      pic.style.width = la.w + 'px';
-      if (!de || direct || bland || !pic.animate) return;
-      var st = Math.min(de.x, la.x), dr = Math.max(de.x + de.w, la.x + la.w);
-      var spre = la.x > de.x ? 1 : -1;
-      var intins = (dr - st) * 0.82;
-      miscare = pic.animate([
-        { transform: 'translateX(' + de.x + 'px) scaleY(1)', width: de.w + 'px' },
-        { transform: 'translateX(' + (spre > 0 ? dr - intins : st) + 'px) scaleY(0.8)', width: intins + 'px', offset: 0.4 },
-        { transform: 'translateX(' + (la.x + spre * 4) + 'px) scaleY(1.06)', width: la.w + 'px', offset: 0.78 },
-        { transform: 'translateX(' + la.x + 'px) scaleY(1)', width: la.w + 'px' }
-      ], { duration: 620, easing: 'cubic-bezier(0.22,1,0.36,1)' });
-      miscare.onfinish = function () { miscare = null; };
-    }
-    function acasa(direct) { mergi(lista.querySelector('a.active'), direct); }
-
-    lista.addEventListener('pointerover', function (e) {
-      var a = e.target.closest('a');
-      if (a && e.pointerType === 'mouse') mergi(a);
-    });
-    lista.addEventListener('pointerleave', function () { acasa(); });
-    lista.addEventListener('focusin', function (e) { mergi(e.target.closest('a')); });
-    lista.addEventListener('focusout', function () { acasa(); });
-    new MutationObserver(function () { if (!lista.matches(':hover')) acasa(); })
-      .observe(lista, { subtree: true, attributes: true, attributeFilter: ['class'] });
-    acasa(true);
+    if (!nav) return;
 
     // Refracția: harta de deplasare împinge spre interior ce se vede prin
     // marginea capsulei. Se redesenează doar când bara își schimbă mărimea.
@@ -1446,7 +1394,7 @@
       if (isMobileNav()) nav.classList.remove('lichid');
       else if (img) nav.classList.add('lichid');
       clearTimeout(ceas);
-      ceas = setTimeout(function () { harta(); acum = null; acasa(true); }, 140);
+      ceas = setTimeout(function () { harta(); }, 140);
     }
     if ('ResizeObserver' in window) new ResizeObserver(reasaza).observe(nav);
     window.addEventListener('resize', reasaza);

@@ -5728,8 +5728,7 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
 /* ── Bara de sus: sticlă lichidă (Andrei, 26 dec 2026: „fa bara asta liquid”) ──
    Capsula e nav::before, sub conținut; app.js adaugă
    refracția la margini (clasa .lichid, doar în Chrome/Edge: Safari și Firefox
-   nu acceptă filtre SVG în backdrop-filter și rămân cu sticla simplă) și
-   picătura care alunecă între linkuri (.nav-picatura). Blur mic: bara trebuie
+   nu acceptă filtre SVG în backdrop-filter și rămân cu sticla simplă). Blur mic: bara trebuie
    să se vadă transparentă, nu mată. */
 @media all {
   nav { --st: 255,255,255; --st-dens: 10,11,16; --st-sus: 0.10; --st-jos: 0.04; --st-luciu: 0.38; --st-umbra: 0.45; }
@@ -5766,23 +5765,10 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
   nav.is-scrolled .nav-links a, nav.is-scrolled .logo-tag { text-shadow: none; }
   nav.is-scrolled .logo-mark { filter: none; }
 
-  .nav-links { position: relative; }
-  .nav-links li { position: relative; z-index: 1; }
-  .nav-links li.nav-picatura {
-    position: absolute; z-index: 0; top: 0; left: 0; height: 100%; width: 0; opacity: 0;
-    border-radius: 100px;
-    background: linear-gradient(180deg, rgba(var(--st),calc(var(--st-sus) * 1.5)), rgba(var(--st),var(--st-sus)));
-    box-shadow:
-      inset 0 1px 1px rgba(var(--st),var(--st-luciu)),
-      inset 0 -1px 2px rgba(var(--st),calc(var(--st-luciu) * 0.5)),
-      0 0 0 1px rgba(var(--cerneala),0.07),
-      0 3px 10px rgba(0,0,0,calc(var(--st-umbra) * 0.7));
-    pointer-events: none;
-    animation: none !important;
-  }
-  /* Fundalul linkurilor e picătura. */
-  nav.cu-picatura .nav-links a, nav.cu-picatura .nav-links a:hover,
-  nav.cu-picatura .nav-links a.active { background: transparent; }
+  /* Fără bulă pe linkuri (Andrei, 27 dec 2026): pagina curentă are textul și
+     linia albastre, linkul de sub mouse doar linia. */
+  .nav-links a, .nav-links a:hover, .nav-links a.active,
+  nav.is-scrolled .nav-links a.active { background: transparent; }
   @media (prefers-reduced-transparency: reduce) {
     nav::before, nav.lichid::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--black); }
   }
@@ -5790,13 +5776,12 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
 @media (min-width: 769px) and (max-width: 1199px) {
   nav::before { left: 0.5rem; right: 0.5rem; }
 }
-/* Logoul stătea lipit de „Home”, acum că Home are picătura în jur. */
+/* Logoul stătea lipit de „Home”. */
 @media (min-width: 1200px) and (max-width: 1599px) { .logo { margin-left: 0.5rem; } }
 /* Pe telefon: aceeași sticlă, mai densă și cu blur mai mare, fiindcă textul
    paginii trece pe sub logo și nu trebuie să se încurce cu el. Fără refracție
    (app.js), ca derularea să rămână ușoară. */
 @media (max-width: 768px) {
-  .nav-links li.nav-picatura { display: none; }
   nav::before, nav.is-scrolled::before {
     inset: 7px 8px;
     border-radius: 30px;
