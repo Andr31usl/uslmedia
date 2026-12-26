@@ -419,7 +419,7 @@ body::before {
 
 /* ANDREI gradient text on hero */
 .home-h1 .line2 {
-  color: var(--white) !important;   /* alb; rândul de sus e albastru (Andrei, 26 dec 2026) */
+  color: #2251E0 !important;
   -webkit-text-stroke: 0 !important;
   display: block;
 }
