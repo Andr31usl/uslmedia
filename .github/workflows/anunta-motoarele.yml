@@ -1,0 +1,50 @@
+# După fiecare publicare: verifică din afară că site-ul se deschide (și pentru
+# ChatGPT) și anunță Bing și celelalte motoare din IndexNow că paginile sunt noi.
+# Cheia nu e secretă: IndexNow cere să fie publică, în rădăcina site-ului.
+name: Anunță motoarele de căutare
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml', '.github/workflows/anunta-motoarele.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: anunta-motoarele
+  cancel-in-progress: true
+jobs:
+  anunta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      CHEIE: 7f86e3580c45bb98a9dd77c5a26519b1
+      SITE: https://www.uslmedia.ro
+    steps:
+      - uses: actions/checkout@v4
+      - name: Așteaptă publicarea
+        run: |
+          for i in $(seq 40); do
+            curl -fsS "$SITE/sitemap.xml?v=$GITHUB_SHA-$i" -o /tmp/s.xml && cmp -s /tmp/s.xml sitemap.xml \
+              && [ "$(curl -fsS "$SITE/$CHEIE.txt?v=$i")" = "$CHEIE" ] && exit 0
+            sleep 8
+          done
+          echo "Site-ul nu s-a actualizat la timp"; exit 1
+      - name: Se deschide site-ul?
+        run: |
+          for h in uslmedia.ro www.uslmedia.ro; do for t in A AAAA CAA DS; do
+            echo "$h $t: $(curl -sS "https://dns.google/resolve?name=$h&type=$t" | jq -c '{Status,AD,r:[.Answer[]?.data]}')"
+          done; done
+          bun=0
+          for a in 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot' 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot'; do
+            for u in http://uslmedia.ro/ https://uslmedia.ro/ http://www.uslmedia.ro/ $(grep -oP '(?<=<loc>)[^<]+' sitemap.xml); do
+              r=$(curl -sSL -m 20 -A "$a" -o /dev/null -w '%{http_code} %{url_effective} %{num_redirects} redirectari' "$u") || true
+              echo "$u -> $r"; case "$r" in 200*) ;; *) bun=1;; esac
+            done
+          done
+          exit $bun
+      - name: Anunță prin IndexNow
+        if: always()
+        run: |
+          grep -oP '(?<=<loc>)[^<]+' sitemap.xml | jq -R . | jq -s --arg k "$CHEIE" '{host:"www.uslmedia.ro",key:$k,urlList:.}' > /tmp/i.json
+          cod=$(curl -sS -o /tmp/r.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' -d @/tmp/i.json https://api.indexnow.org/indexnow)
+          echo "IndexNow: $cod $(cat /tmp/r.txt)"; case "$cod" in 200|202) ;; *) exit 1;; esac
