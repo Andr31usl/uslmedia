@@ -44,7 +44,11 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var coarse = window.matchMedia('(pointer: coarse)').matches;
   var enabled = true;
-  // Oprirea nu se salvează (Andrei, 26 dec 2026): la fiecare încărcare ninge din nou.
+  // Oprirea ține doar cât umbli prin site; la o vizită nouă ninge iar (vezi tema.js).
+  function opritaInVizita() {
+    try { return sessionStorage.getItem('usl-zapada') === '0'; } catch (e) { return false; }
+  }
+  enabled = !opritaInVizita();
 
   var canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
@@ -732,6 +736,7 @@
   }
   function setEnabled(on) {
     enabled = on;
+    try { sessionStorage.setItem('usl-zapada', on ? '1' : '0'); } catch (e) {}
     paintButton();
     if (on) start(); else stop();
   }
@@ -769,7 +774,7 @@
     citesteTema();
     if (lumina) stop(); else start();
   });
-  window.addEventListener('pageshow', function (e) { if (e.persisted && !enabled) setEnabled(true); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && enabled === opritaInVizita()) setEnabled(!enabled); });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stop(); else start();
   });

@@ -3,8 +3,9 @@
  * Se încarcă în <head>, fără defer, înaintea foii de stil: pune data-tema pe
  * <html> înainte să se deseneze ceva, ca pagina să nu clipească din negru în alb.
  * Orice element cu [data-tema-btn] schimbă tema la apăsare.
- * Alegerea NU se salvează (Andrei, 26 dec 2026): fiecare încărcare pornește pe
- * tema neagră, cu zăpadă. Graficele și zăpada ascultă evenimentul „usl:tema”,
+ * Alegerea ține doar cât umbli prin site (Andrei, 26 dec 2026): pe telefon
+ * fiecare secțiune e o pagină nouă, deci trece prin sessionStorage. La o vizită
+ * nouă sau la reîncărcare site-ul pornește iar pe negru, cu zăpadă. Graficele și zăpada ascultă evenimentul „usl:tema”,
  * fiindcă își desenează singure culorile.
  */
 (function () {
@@ -13,6 +14,22 @@
 
   // Ce s-a salvat pe vremea când alegerea se ținea minte.
   try { localStorage.removeItem('usl-tema'); localStorage.removeItem('zapada-oprita'); } catch (e) {}
+
+  // Continuăm vizita doar dacă vii dintr-o pagină a site-ului sau cu „înapoi”.
+  // Tot aici se uită și zăpada oprită (zapada.js citește „usl-zapada”).
+  var KEY = 'usl-tema';
+  function aceeasiVizita() {
+    var n = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (n && n.type === 'reload') return false;
+    if (n && n.type === 'back_forward') return true;
+    return document.referrer.indexOf(location.origin + '/') === 0;
+  }
+  function dinVizita() {
+    try { return sessionStorage.getItem(KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; }
+  }
+  try {
+    if (!aceeasiVizita()) { sessionStorage.removeItem(KEY); sessionStorage.removeItem('usl-zapada'); }
+  } catch (e) {}
 
   function butoane() {
     var lumina = root.getAttribute('data-tema') === 'light';
@@ -43,7 +60,7 @@
     requestAnimationFrame(function () { window.scrollTo({ top: y, behavior: 'instant' }); });
   }
 
-  aplica('dark');
+  aplica(dinVizita());
   document.addEventListener('DOMContentLoaded', butoane);
   // Logoul cu „USL” negru e pregătit dinainte, ca să nu clipească la schimbare.
   window.addEventListener('load', function () { new Image().src = '/assets/icoane/logo-orizontal-lat-negru-site.png'; });
@@ -52,6 +69,7 @@
     var b = e.target.closest && e.target.closest('[data-tema-btn]');
     if (!b) return;
     var noua = root.getAttribute('data-tema') === 'light' ? 'dark' : 'light';
+    try { sessionStorage.setItem(KEY, noua); } catch (err) {}
     // Fără startViewTransition și fără tranziții de culoare: Safari pe iPhone ia
     // culoarea zonei ceasului din pagină chiar în clipa schimbării și rămânea pe
     // cea veche (negru). Schimbarea e dintr-odată, apoi îl facem să se uite iar.
@@ -66,6 +84,6 @@
     });
   });
 
-  // La „înapoi” browserul poate readuce pagina exact cum era: și ea se resetează.
-  window.addEventListener('pageshow', function (e) { if (e.persisted) aplica('dark'); });
+  // La „înapoi” browserul poate readuce pagina exact cum era: îi punem tema de acum.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) aplica(dinVizita()); });
 })();
