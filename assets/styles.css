@@ -5808,3 +5808,31 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
   nav.is-scrolled::before { background: linear-gradient(180deg, rgba(var(--st-dens),0.78), rgba(var(--st-dens),0.66) 55%, rgba(var(--st-dens),0.8)); }
   nav .tema-btn, nav .hamburger { border-radius: 100px; }
 }
+
+/* ── Accentul portocaliu (ales de Andrei, 26 dec 2026) ─────────────────────────
+   Un singur rol: „aici e oferta”. Doar prețul „10 € pe zi”, butoanele „Hai să
+   colaborăm” și eticheta „Recomandat”; restul rămâne albastru. Folosit peste
+   tot, nu mai atrage atenția.
+   Pe portocaliu se scrie cu negru (contrast 8; albul ar avea 2,6). Pe tema
+   deschisă textul portocaliu e mai închis, altfel nu se citește (2,3 -> 4,5). */
+:root { --accent: #FF7A1A; --accent-hover: #FF8F3D; --accent-text: #FF7A1A; }
+html[data-tema="light"] { --accent-text: #C2410C; }
+.pret-zi span { color: var(--accent-text); }
+.btn-accent,
+html[data-tema] .btn-accent {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #000 !important;
+}
+.btn-accent:hover,
+html[data-tema] .btn-accent:hover {
+  background: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+  box-shadow: 0 10px 26px rgba(255,122,26,0.30) !important;
+}
+html .pkg .pkg-badge.b-pop,
+html[data-tema="light"] .pkg .pkg-badge.b-pop {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #000 !important;
+}
