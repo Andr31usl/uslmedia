@@ -155,6 +155,7 @@
       "cat": "horeca",
       "logo": "/assets/clienti/corks.png",
       "descriere": "Prezentarea barului, reels de la degustările de vin și serile tematice.",
+      "link": { "text": "Vezi studiul de caz", "href": "/rezultate/corks-cozy-bar/" },
       "clipuri": [
         {
           "slug": "restaurant-corks",
@@ -221,11 +222,7 @@
       "cat": "horeca",
       "logo": "/assets/clienti/la-paninoteca.png",
       "descriere": "Reels cu sandwich-urile, cafeaua și clienții. Cifrele din primele 20 de zile sunt în studiul de caz.",
-      "link": {
-        "text": "Vezi studiul de caz",
-        "href": "/rezultate/",
-        "page": "rezultate"
-      },
+      "link": { "text": "Vezi studiul de caz", "href": "/rezultate/la-paninoteca/" },
       "clipuri": [
         {
           "slug": "paninoteca-provocarea-20-secunde",
@@ -283,6 +280,7 @@
       "cat": "produse",
       "logo": "/assets/clienti/herta-bioapicole.svg",
       "descriere": "Serie de clipuri despre miere și carusele pentru Facebook și Instagram, programate lunar.",
+      "link": { "text": "Vezi studiul de caz", "href": "/rezultate/herta-bio-apicole/" },
       "clipuri": [
         {
           "slug": "herta-bio-apicole-miere-falsa",
@@ -414,6 +412,7 @@
       "cat": "produse",
       "logo": "/assets/clienti/la-rosa.png",
       "descriere": "Reels cu săpunurile și cremele naturale, plus carusele pentru Facebook și Instagram.",
+      "link": { "text": "Vezi studiul de caz", "href": "/rezultate/la-rosa/" },
       "clipuri": [
         {
           "slug": "la-rosa-reel-02",

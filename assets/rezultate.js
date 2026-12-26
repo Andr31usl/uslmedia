@@ -143,7 +143,8 @@ const REZULTATE = {
 (function rezultate() {
   'use strict';
 
-  var page = document.getElementById('page-rezultate');
+  // /rezultate/ și studiile de caz (/rezultate/<client>/) au aceleași blocuri.
+  var page = document.querySelector('#page-rezultate, .page[id^="page-studiu-"]');
   var home = document.getElementById('homeRez');
   if (!page && !home) return;
 
@@ -520,13 +521,15 @@ const REZULTATE = {
     var pageCanvas = page.querySelector('#rezBarChart');
     if (pageCanvas) chartAria(pageCanvas);
 
-    var kpiNums = prepCounters(page.querySelector('.rez-kpis') || page);
+    // Doar blocul La Paninoteca; ceilalți clienți au .rez-client, tratat mai jos.
+    var kpis = page.querySelector('.rez-wrap > .rez-kpis');
+    var kpiNums = prepCounters(kpis || document.createElement('div'));
 
     page.querySelectorAll('[data-rez-client]').forEach(initClient);
-    whenShown(page.querySelector('.rez-kpis'), function () { countUp(kpiNums); });
+    whenShown(kpis, function () { countUp(kpiNums); });
 
     var bigNums = prepCounters(page.querySelector('.rez-chart-split') || document.createElement('div'));
-    whenShown(page.querySelector('.rez-charts'), function () {
+    whenShown(page.querySelector('.rez-wrap > .rez-charts'), function () {
       if (pageCanvas) drawChart(pageCanvas, true);
       countUp(bigNums);
       if (split) split.querySelectorAll('.rez-split-fill').forEach(function (f) { f.style.width = f.dataset.w + '%'; });

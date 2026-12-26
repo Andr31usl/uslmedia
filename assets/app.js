@@ -41,7 +41,12 @@
     'colaboram':        '/colaboram/',
     'colaboram-custom': '/colaboram-custom/',
     'contact':          '/contact/',
-    'drepturi':         '/drepturi-de-autor/'
+    'drepturi':         '/drepturi-de-autor/',
+    // Studiile de caz (tools/studii-de-caz.mjs)
+    'studiu-la-paninoteca':     '/rezultate/la-paninoteca/',
+    'studiu-corks-cozy-bar':    '/rezultate/corks-cozy-bar/',
+    'studiu-la-rosa':           '/rezultate/la-rosa/',
+    'studiu-herta-bio-apicole': '/rezultate/herta-bio-apicole/'
   };
   const PATH_PAGES = Object.keys(PAGE_PATHS).reduce(function (map, page) {
     map[PAGE_PATHS[page]] = page;
@@ -104,10 +109,12 @@
   function setActivePage(page) {
     currentPage = page;
     document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-    const navA = document.getElementById('nav-' + page);
+    // Studiile de caz țin de Rezultate în meniu.
+    const inMeniu = page.indexOf('studiu-') === 0 ? 'rezultate' : page;
+    const navA = document.getElementById('nav-' + inMeniu);
     if (navA) navA.classList.add('active');
     document.querySelectorAll('.mobile-drawer-links a').forEach(a => a.classList.remove('active'));
-    const mobA = document.getElementById('mob-' + page);
+    const mobA = document.getElementById('mob-' + inMeniu);
     if (mobA) mobA.classList.add('active');
     try { sessionStorage.setItem('uslmedia_page', page); } catch (e) {}
     // Pe Despre, sub logo apare numele (cererea lui Andrei) în loc de

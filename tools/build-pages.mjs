@@ -18,6 +18,7 @@
 
 // Folderele de clienți din Portofoliu se regenerează întâi, ca paginile să le copieze.
 import './build-portofoliu.mjs';
+import { sectiuniStudii } from './studii-de-caz.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -60,9 +61,9 @@ const SECTIONS = [
     slug: 'rezultate',
     navId: 'nav-rezultate',
     breadcrumb: 'Rezultate',
-    title: 'Rezultate Reale Social Media — Studiu de Caz La Paninoteca | USL Media',
+    title: 'Rezultate Social Media: La Paninoteca, Corks, La Rosa, Herța | USL Media',
     description:
-      'Studiu de caz real: La Paninoteca, sandwich shop din București. În primele 20 de zile de la primul clip: 26.860 vizualizări pe Instagram, 8.327 conturi atinse, 693 interacțiuni, 97% din Reels.'
+      'Cifre reale pe patru clienți: La Paninoteca (26.860 de vizualizări în 20 de zile), Corks Cozy Bar (33.346 în 18 zile), Herța Bio Apicole (28.721) și La Rosa (24.154).'
   },
   {
     id: 'preturi',
@@ -93,7 +94,9 @@ const SECTIONS = [
     title: 'Contact | USL Media — Conținut video București',
     description:
       'Contactează USL Media pentru conținut video în București. Telefon 0771 300 127, email contact@uslmedia.ro.'
-  }
+  },
+  // Câte o pagină pe client, la /rezultate/<client>/ (tools/studii-de-caz.mjs).
+  ...sectiuniStudii
 ];
 
 /**
@@ -164,8 +167,8 @@ function keepOnlySection(html, id) {
   return out + html.slice(cursor);
 }
 
-/** Adaugă o secțiune din tools/pagini/, cu footerul luat din index.html. */
-function addPartial(html, file) {
+/** Adaugă o secțiune care nu e în index.html, cu footerul luat de acolo. */
+function addPartial(html, section) {
   const from = html.indexOf('<div class="page" id="page-preturi">');
   const footer = html.indexOf('    <div class="page-footer">', from);
   const next = html.indexOf('\n  <div class="page" id="page-', footer);
@@ -173,7 +176,6 @@ function addPartial(html, file) {
   if (from < 0 || footer < 0 || next < 0 || end < 0) {
     throw new Error('build-pages: nu mai găsesc footerul paginii Pachete în index.html.');
   }
-  const section = readFileSync(join(ROOT, file), 'utf8').replace(/\r\n/g, '\n');
   return html.slice(0, end + 1) + section + html.slice(footer, next).trimEnd() + html.slice(end);
 }
 
@@ -221,7 +223,10 @@ function buildPage(section) {
   const url = `${ORIGIN}/${section.slug}/`;
   const title = escapeAttr(section.title);
   const description = escapeAttr(section.description);
-  let html = section.partial ? addPartial(src, section.partial) : src;
+  const markup = section.markup
+    ? section.markup(src)
+    : section.partial && readFileSync(join(ROOT, section.partial), 'utf8').replace(/\r\n/g, '\n');
+  let html = markup ? addPartial(src, markup) : src;
 
   html = replaceOnce(html, /<title>[\s\S]*?<\/title>/, `<title>${title}</title>`, '<title>');
 
@@ -287,10 +292,14 @@ function buildPage(section) {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Acasă", "item": "${ORIGIN}/" },
-        { "@type": "ListItem", "position": 2, "name": ${JSON.stringify(section.breadcrumb)}, "item": "${url}" }
+${section.parinte ? `        { "@type": "ListItem", "position": 2, "name": ${JSON.stringify(section.parinte.name)}, "item": "${section.parinte.item}" },
+        { "@type": "ListItem", "position": 3,` : `        { "@type": "ListItem", "position": 2,`} "name": ${JSON.stringify(section.breadcrumb)}, "item": "${url}" }
       ]
     }
-    </script>
+    </script>${section.schema ? `
+    <script type="application/ld+json">
+${JSON.stringify(section.schema, null, 2)}
+    </script>` : ''}
 `;
   html = replaceOnce(html, /(\r?\n\s*<\/head>)/, `${breadcrumb}$1`, '</head>');
 

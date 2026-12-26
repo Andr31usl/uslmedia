@@ -5841,3 +5841,41 @@ html[data-tema="light"] .pkg .pkg-badge.b-pop {
 @media (min-width: 769px) {
   #page-despre .back-btn { display: flex !important; width: fit-content; margin-bottom: 1.25rem; }
 }
+
+/* ── Studiile de caz (/rezultate/<client>/, din tools/studii-de-caz.mjs) ── */
+.rez-studiu { margin: 1.25rem 0 3.5rem; }
+.rez-client .rez-studiu { margin-bottom: 0; }
+.studiu .page-h1 { max-width: 17em; margin-left: auto; margin-right: auto; font-size: clamp(2rem, 4.2vw, 3.3rem); text-wrap: balance; }
+@media (min-width: 769px) { .studiu .page-h1 strong { white-space: nowrap; } }
+.studiu a.back-btn { text-decoration: none; }
+.studiu .rez-cta-text { text-wrap: balance; }
+.studiu-lead { max-width: 42em; margin: 1.25rem auto 0; font-size: 1.05rem; line-height: 1.7; color: rgba(var(--cerneala),0.88); }
+.studiu-h2 {
+  margin: 0 0 1.25rem;
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--white);
+}
+.studiu-fapte { max-width: none; margin: 0 0 3.5rem; }
+.studiu-fapte th { width: 30%; vertical-align: top; color: rgba(var(--cerneala),0.78); }
+.studiu-fapte td { text-align: left; white-space: normal; }
+.studiu-fapte tr:last-child th, .studiu-fapte tr:last-child td { border-top-color: rgba(var(--cerneala),0.12); }
+.studiu-fapte tr:last-child th { font-weight: 400; }
+.studiu-fapte tr:last-child td { font-weight: 600; }
+.studiu .rez-step h3 { margin: 0 0 0.4rem; font-family: 'Rubik', sans-serif; font-size: 1.02rem; font-weight: 700; color: var(--white); }
+.studiu .faq { max-width: none; margin-top: 0; }
+.studiu-masurat { margin: 2rem 0 3.5rem; font-size: 0.88rem; line-height: 1.65; color: rgba(var(--cerneala),0.78); }
+.studiu-altele { margin-top: 4rem; }
+.studiu-altele ul { list-style: none; margin: 0; padding: 0; }
+.studiu-altele li { border-top: 1px solid rgba(var(--cerneala),0.12); }
+.studiu-altele li:last-child { border-bottom: 1px solid rgba(var(--cerneala),0.12); }
+.studiu-altele li a { display: block; padding: 1rem 0; font-weight: 600; line-height: 1.45; color: var(--white); text-decoration: none; }
+.studiu-altele li a:focus-visible { outline: 2px solid #2251E0; outline-offset: 3px; border-radius: 6px; }
+@media (hover: hover) { .studiu-altele li a:hover { text-decoration: underline; text-decoration-color: #2251E0; text-underline-offset: 4px; } }
+@media (max-width: 768px) {
+  .studiu-lead { font-size: 1rem; }
+  .rez-studiu, .studiu-fapte { margin-bottom: 2.5rem; }
+}

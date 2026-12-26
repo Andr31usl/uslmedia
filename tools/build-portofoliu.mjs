@@ -25,7 +25,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const data = JSON.parse(readFileSync(join(ROOT, 'tools/portofoliu-clienti.json'), 'utf8'));
+export const data = JSON.parse(readFileSync(join(ROOT, 'tools/portofoliu-clienti.json'), 'utf8'));
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -94,7 +94,7 @@ function folderCard(client) {
         </button>`;
 }
 
-function videoCard(client, clip) {
+export function videoCard(client, clip) {
   const { src, poster } = clipPaths(client, clip);
   const title = `${clip.titlu}`;
   return `            <div class="video-card" data-cat="${client.cat}" data-clip="${esc(clip.slug)}" onclick="openVideoModal('${jsStr(src)}', '${jsStr(client.nume + ' · ' + title)}', '${jsStr(clip.slug)}')">
