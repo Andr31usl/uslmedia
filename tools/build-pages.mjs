@@ -34,7 +34,7 @@ const SECTIONS = [
     slug: 'despre',
     navId: 'nav-despre',
     breadcrumb: 'Despre',
-    title: 'Despre USL Media | Andrei Ușurelu, video pentru afaceri din București',
+    title: 'Andrei Ușurelu, videograf în București | Despre USL Media',
     description:
       'Cine e în spatele USL Media: Ușurelu Radu Andrei, videograf și specialist marketing digital din București. Certificat HubSpot Academy în digital marketing.'
   },
