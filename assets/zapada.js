@@ -64,7 +64,6 @@
   var wind = 0, windTarget = 0;
   var pointer = { x: -999, y: -999, vx: 0, vy: 0, on: false, t: 0 };
   var sweep = { x: 0, y: 0, on: false }; // unde era mouse-ul la cadrul trecut
-  var calm = 1;             // 1 = ninge normal, 0 = pe loc (cât timp derulezi)
   var lastScroll = window.scrollY || 0;
   var lastShake = 0;
   var lastWinX = window.screenX, lastWinY = window.screenY;
@@ -361,40 +360,18 @@
   window.addEventListener('touchend', function () { pointer.on = false; pointer.vx = pointer.vy = 0; touchScrolling = false; }, { passive: true });
   window.addEventListener('touchcancel', function () { pointer.on = false; }, { passive: true });
 
-  // Zăpada nu reacționează la derulare, nici pe telefon, nici pe calculator
-  // (Andrei, 20 dec 2026): fără vânt și fără paralaxă când dai în jos sau sus.
-  // Pe calculator paginile derulează în propriul container (.page), nu în
-  // fereastră, deci ascultăm derularea oricărui element (capture). Cât timp
-  // derulezi, stratul de nea se mută pe o pânză din pagină (pagePiles), ca să
-  // rămână lipit de butoane fără să tremure.
-  // Cât timp derulezi, fulgii nu mai cad (Andrei, 22 dec 2026): vezi calm în loop.
-  // Fulgii merg odată cu pagina (Andrei, 21 dec 2026): când derulezi, peisajul
-  // se schimbă ca și cum ninsoarea ar fi în pagină. Cei din față (z mare) urcă
-  // aproape cât textul, cei din spate mai puțin (adâncime). Ce iese pe o parte
-  // intră pe cealaltă, ca să nu se golească ecranul.
-  var scrollPos = new WeakMap();
-  function scrollTopOf(t) {
-    return (t === document || t === document.documentElement || t === document.body)
-      ? (window.scrollY || window.pageYOffset || 0) : (t.scrollTop || 0);
-  }
-  document.addEventListener('scroll', function (e) {
+  // Fulgii cad la fel și cât derulezi, fără să se miște odată cu pagina (Andrei,
+  // 26 dec 2026; pe 22 dec ceruse invers). Doar nu se așază pe elemente până nu
+  // se oprește derularea, fiindcă pozițiile măsurate nu mai sunt bune.
+  // Pe calculator derulează containerul .page, nu fereastra, deci ascultăm orice
+  // element (capture); stratul de nea trece atunci pe o pânză din pagină (pagePiles).
+  document.addEventListener('scroll', function () {
     if (!running) return;
     var started = performance.now() - lastScrollAt > 350;
     lastScrollAt = performance.now();
     if (!coarse && started) pagePiles();
     if (coarse) { touchScrolling = true; pointer.on = false; pointer.vx = pointer.vy = 0; }
-    var t = e.target && e.target.nodeType === 1 ? e.target : document;
-    var y = scrollTopOf(t), prev = scrollPos.has(t) ? scrollPos.get(t) : y;
-    scrollPos.set(t, y);
-    var dy = y - prev;
-    if (!dy || Math.abs(dy) > H) return;
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      f.y -= dy * (0.35 + 0.65 * f.z);
-      if (f.y < -30 && dy > 0) f.y += H + 40;
-      else if (f.y > H + 10) f.y -= H + 40;
-    }
-    shards.length = 0;
+    if (started) shards.length = 0;
   }, { passive: true, capture: true });
 
   /* ── Simularea ── */
@@ -591,7 +568,7 @@
   function loop(now) {
     if (!running) return;
     lightenUp(now - last);
-    var dt = Math.min(0.033, (now - last) / 1000 || 0.016);
+    var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now; clock += dt;
 
     windTarget *= Math.pow(0.35, dt);
@@ -605,8 +582,6 @@
     if (wd > 28 && wd < 800 && Date.now() - lastShake > 350) { lastShake = Date.now(); shake(360); }
 
     var scrolling = now - lastScrollAt < 350;
-    // Se oprește imediat când derulezi și repornește lin după.
-    calm = scrolling ? 0 : Math.min(1, calm + dt * 1.6);
     if (!scrolling && pageCanvas && pageCanvas.style.display !== 'none') pageCanvas.style.display = 'none';
     if (!scrolling) checkVisibility(now);
     updateLive(now, scrolling);
@@ -631,7 +606,7 @@
     ctx.fillStyle = '#fff';
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i], broken = false;
-      var res = calm > 0 ? step(f, dt * calm, !scrolling) : null;
+      var res = step(f, dt, !scrolling);
       // Mouse-ul (nu degetul) sparge fulgul pe care îl atinge (Andrei, 21 dec 2026).
       if (hit && res !== 'landed') {
         var d2 = pathDist2(f.x, f.y, ax, ay, ex, ey, el2), hr = f.r + 14;
@@ -655,7 +630,7 @@
     }
     for (var j = bits.length - 1; j >= 0; j--) {
       var b2 = bits[j];
-      var r2 = calm > 0 ? step(b2, dt * calm, !scrolling) : null;
+      var r2 = step(b2, dt, !scrolling);
       if (r2 === 'landed' || b2.y > H + 12 || b2.x < -40 || b2.x > W + 40) { bits.splice(j, 1); continue; }
       ctx.globalAlpha = 0.9;
       ctx.beginPath();
