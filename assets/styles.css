@@ -80,7 +80,7 @@
 }
 
 .nl-tag {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -90,7 +90,7 @@
 }
 
 .nl-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.55rem;
   font-weight: 700;
   color: var(--white);
@@ -145,7 +145,7 @@
   text-decoration: none;
   background: linear-gradient(135deg, #2251E0, #2251E0);
   color: #fff;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -189,7 +189,7 @@
   to   { transform: scale(1);   opacity: 1; }
 }
 .nl-success p { color: rgba(var(--cerneala),0.95); font-size: 0.88rem; }
-.nl-success strong { font-family: 'Syne', sans-serif; font-size: 1.1rem; color: var(--white); }
+.nl-success strong { font-family: 'Rubik', sans-serif; font-size: 1.1rem; color: var(--white); }
 
 @media (max-width: 480px) {
   .nl-card { padding: 2rem 1.5rem 1.75rem; border-radius: 20px; }
@@ -549,8 +549,8 @@ nav.is-scrolled .nav-links a.active { background: var(--black); }
   /* Acelasi format ca titlurile de sectiune (banda de clienti, recenzii):
      Syne 800 cu tracking strans. Footerul si logoul din tranzitie erau deja
      pe Syne; navigatia era singura ramasa pe DM Sans. */
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 900;
   font-size: 1.5rem;
   line-height: 1;
   letter-spacing: -0.025em;
@@ -706,8 +706,8 @@ a.nav-cta {
   transform-origin: bottom;
 }
 .t-logo {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 900;
   font-size: 1.4rem;
   letter-spacing: 0.1em;
   color: var(--white);
@@ -769,17 +769,14 @@ a.nav-cta {
 @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
 
 .home-h1 {
-  font-family: 'Syne', sans-serif;
-  /* "CARE VINDE" ocupă ~9.97x font-size în lățime cu Syne 800. Dimensiunile
-     de dinainte erau calibrate pentru fontul de sistem, mai îngust, așa că
-     după încărcarea lui Syne titlul se rupea pe două rânduri. Împărțim
-     lățimea utilă a containerului (viewport minus padding, plafonată de
-     max-width-ul hero-ului) la 13.2 — destul cât să încapă pe un rând cu
-     marjă bună și să nu se întindă dintr-o margine în alta. */
-  font-size: min(calc((100vw - 96px) / 13.2), 4.6rem);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-family: 'Rubik', sans-serif;
+  /* Rubik 900 (Andrei, 26 dec 2026; înainte Syne). „CONȚINUT CARE SPUNE” are
+     ~11.8x font-size în lățime, deci împărțim lățimea la 12.6 ca să încapă pe
+     un rând pe calculator. Pe telefon se rupe în două (vezi mai jos). */
+  font-size: min(calc((100vw - 96px) / 12.6), 4.8rem);
+  font-weight: 900;
+  line-height: 1.06;   /* sub 1.05 virgula de la Ț atinge rândul de jos */
+  letter-spacing: -0.03em;
   color: var(--white);
   margin-bottom: 1.75rem;
 }
@@ -892,9 +889,9 @@ a.footer-cta {
 }
 .stat-item {}
 .stat-num {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 2rem;
-  font-weight: 800;
+  font-weight: 900;
   color: var(--white);
   letter-spacing: -0.03em;
 }
@@ -1043,15 +1040,16 @@ a.footer-cta {
   margin-bottom: 2rem;
 }
 .page-h1 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: clamp(2.25rem, 4.4vw, 3.9rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.98;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
   color: var(--white);
   margin-bottom: 2.5rem;
+  text-wrap: balance;   /* fără un cuvânt singur pe ultimul rând */
 }
-.page-h1 strong { color: var(--blue-glow); font-weight: 800; }
+.page-h1 strong { color: var(--blue-glow); font-weight: 900; }
 
 .despre-grid {
   display: grid;
@@ -1083,7 +1081,7 @@ a.footer-cta {
 }
 .aside-card:hover { border-color: var(--border-blue); }
 .aside-card-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.5rem; }
-.aside-card-val { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); }
+.aside-card-val { font-family: 'Rubik', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); }
 
 .values-grid {
   display: grid;
@@ -1107,7 +1105,7 @@ a.footer-cta {
   margin-bottom: 1rem;
 }
 .value-icon svg { width: 20px; height: 20px; stroke: var(--blue-glow); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.value-title { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
+.value-title { font-family: 'Rubik', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
 .value-desc { font-size: 0.82rem; color: var(--muted); font-weight: 300; line-height: 1.55; }
 
 /* --- Despre: hero badge pe poză, lead paragraph --- */
@@ -1140,8 +1138,8 @@ a.footer-cta {
 /* --- Despre: traseul (journey) --- */
 .journey-section { margin-bottom: 3rem; }
 .journey-title-main {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 900;
   font-size: clamp(1.3rem, 2.4vw, 1.7rem);
   color: var(--white);
   letter-spacing: -0.02em;
@@ -1175,7 +1173,7 @@ a.footer-cta {
   font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--blue-glow); margin-bottom: 0.4rem;
 }
-.journey-step-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 0.4rem; }
+.journey-step-title { font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 0.4rem; }
 .journey-desc { font-size: 0.84rem; line-height: 1.6; color: var(--muted); }
 
 /* --- Despre: CTA de final --- */
@@ -1187,7 +1185,7 @@ a.footer-cta {
   padding: 1.8rem 2rem;
   margin-top: 3rem;
 }
-.despre-cta-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--white); margin-bottom: 0.3rem; }
+.despre-cta-title { font-family: 'Rubik', sans-serif; font-weight: 900; font-size: 1.2rem; color: var(--white); margin-bottom: 0.3rem; }
 .despre-cta-desc { font-size: 0.85rem; color: var(--muted); }
 
 @media (max-width: 768px) {
@@ -1210,7 +1208,7 @@ a.footer-cta {
 }
 .cert-card:hover { border-color: var(--border-blue); }
 .cert-img { width: 100%; border-radius: 12px; display: block; border: 1px solid var(--border); }
-.cert-title { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: 0.35rem; }
+.cert-title { font-family: 'Rubik', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: 0.35rem; }
 .cert-issuer { font-size: 0.78rem; color: var(--blue-glow); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.75rem; }
 .cert-desc { font-size: 0.87rem; color: rgba(var(--cerneala),0.95); font-weight: 300; line-height: 1.6; margin-bottom: 0.75rem; }
 .cert-meta { font-size: 0.78rem; color: var(--muted); font-weight: 300; }
@@ -1300,7 +1298,7 @@ a.footer-cta {
 }
 
 .serv-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.2rem;
   font-weight: 700;
   margin-bottom: 0.75rem;
@@ -1381,7 +1379,7 @@ a.footer-cta {
 }
 
 .process-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1rem;
   color: var(--white);
   margin-bottom: 0.5rem;
@@ -1532,7 +1530,7 @@ a.footer-cta {
   object-fit: cover;
 }
 .video-info { padding: 0.85rem 1.1rem 1.1rem; }
-.video-title { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
+.video-title { font-family: 'Rubik', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
 .video-tag { font-size: 0.68rem; color: var(--blue-glow); font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; }
 
 /* ===== PRETURI PAGE ===== */
@@ -1566,8 +1564,8 @@ a.footer-cta {
 .pkg-badge { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.28rem 0.8rem; border-radius: 100px; width: fit-content; }
 .b-default { background: rgba(var(--tenta),0.12); color: var(--blue-glow); border: 1px solid rgba(var(--tenta),calc(0.2 * var(--contur))); }
 .b-pop { background: rgba(var(--tenta),0.22); color: var(--blue-glow); border: 1px solid rgba(var(--tenta),calc(0.35 * var(--contur))); }
-.pkg-name { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--white); margin: 0.3rem 0 0; }
-.pkg-price { font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800; color: var(--white); letter-spacing: -0.03em; line-height: 1; }
+.pkg-name { font-family: 'Rubik', sans-serif; font-size: 1.3rem; font-weight: 900; color: var(--white); margin: 0.3rem 0 0; }
+.pkg-price { font-family: 'Rubik', sans-serif; font-size: 2.4rem; font-weight: 900; color: var(--white); letter-spacing: -0.03em; line-height: 1; }
 .pkg-price span { font-size: 1rem; color: var(--muted); font-weight: 300; font-family: 'DM Sans', sans-serif; }
 .pkg-desc { font-size: 0.82rem; color: var(--muted); font-weight: 300; line-height: 1.5; margin: 0.2rem 0 0.5rem; }
 .pkg-divider { border: none; border-top: 1px solid var(--border); margin: 0.5rem 0; }
@@ -1643,7 +1641,7 @@ a.pkg-btn, a.pkg-btn-custom { text-decoration: none; }
 .success-wrap { display: none; text-align: center; padding: 3rem 0; }
 .success-icon { width: 60px; height: 60px; background: rgba(var(--tenta),0.12); border: 1px solid rgba(var(--tenta),calc(0.3 * var(--contur))); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; }
 .success-icon svg { width: 26px; height: 26px; stroke: #2251E0; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.success-wrap h3 { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+.success-wrap h3 { font-family: 'Rubik', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
 .success-wrap p { font-size: 0.9rem; color: var(--muted); font-weight: 300; }
 
 
@@ -1662,7 +1660,7 @@ a.pkg-btn, a.pkg-btn-custom { text-decoration: none; }
 }
 
 .contact-info-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.6rem;
   margin-bottom: 1rem;
   color: var(--white);
@@ -1769,7 +1767,7 @@ a.pkg-btn, a.pkg-btn-custom { text-decoration: none; }
 }
 
 .contact-mini-title{
-  font-family:'Syne',sans-serif;
+  font-family:'Rubik',sans-serif;
   font-size:1.3rem;
   margin-bottom:0.5rem;
   color:var(--white);
@@ -2032,7 +2030,7 @@ a.pkg-btn, a.pkg-btn-custom { text-decoration: none; }
 }
 
 .contact-info-card-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--white);
@@ -2340,8 +2338,8 @@ a.pkg-btn, a.pkg-btn-custom { text-decoration: none; }
   display: block;
 }
 .footer-logo-name {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 900;
   font-size: 1.25rem;
   letter-spacing: 0.03em;
   background: var(--gradient);
@@ -2356,7 +2354,7 @@ a.pkg-btn, a.pkg-btn-custom { text-decoration: none; }
   margin-bottom: 1.15rem;
 }
 .footer-tagline {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-weight: 700;
   font-size: 0.82rem;
   letter-spacing: 0.05em;
@@ -2366,7 +2364,7 @@ a.pkg-btn, a.pkg-btn-custom { text-decoration: none; }
 
 /* --- Coloane link-uri / social --- */
 .footer-heading {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -2537,7 +2535,7 @@ a.pkg-btn, a.pkg-btn-custom { text-decoration: none; }
   margin-bottom: 2rem;
 }
 .mobile-drawer-links a {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.6rem;
   font-weight: 700;
   color: rgba(var(--cerneala),0.95);
@@ -2610,7 +2608,8 @@ a.pkg-btn, a.pkg-btn-custom { text-decoration: none; }
   .home-stats { padding: 2rem 1.25rem; gap: 1.5rem; flex-wrap: wrap; }
   .float-badge { display: none; }
   /* Pe telefon hero-ul are 1.25rem padding pe fiecare parte. */
-  .home-h1 { font-size: calc((100vw - 40px) / 12); }
+  /* „POVESTEA TA”, rândul cel mai lat, are ~6.8x font-size. */
+  .home-h1 { font-size: calc((100vw - 40px) / 7.4); }
 
   .despre-wrap,
   .porto-wrap,
@@ -2651,7 +2650,7 @@ a.pkg-btn, a.pkg-btn-custom { text-decoration: none; }
 
   .back-btn { margin-bottom: 1.5rem; }
   .contact-header { margin-bottom: 1.5rem; }
-  .page-h1 { font-size: clamp(1.8rem, 6vw, 2.5rem) !important; margin-bottom: 1.25rem; }
+  .page-h1 { font-size: clamp(1.9rem, 8.6vw, 3rem) !important; margin-bottom: 1.25rem; }
 
   .servicii-grid { grid-template-columns: 1fr; }
   .process-line { grid-template-columns: 1fr; }
@@ -2749,9 +2748,9 @@ html {
   margin: 0.2rem 0 0;
 }
 .cust-price-val {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 2.4rem;
-  font-weight: 800;
+  font-weight: 900;
   color: var(--white);
   letter-spacing: -0.03em;
   line-height: 1;
@@ -2803,7 +2802,7 @@ html {
   font-family: 'DM Sans', sans-serif; font-weight: 600; line-height: 1;
 }
 .cust-count-btn:hover { background: rgba(var(--tenta),0.15); }
-.cust-count-val { font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--white); min-width: 22px; text-align: center; }
+.cust-count-val { font-family: 'Rubik', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--white); min-width: 22px; text-align: center; }
 
 /* Pills */
 .cust-pills { display: flex; gap: 0.28rem; flex-wrap: wrap; justify-content: flex-end; }
@@ -2841,7 +2840,7 @@ html {
 .pkg-btn-custom:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(var(--tenta),calc(0.42 * var(--umbra))); }
 
 .pkg-price-tag {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--white);
@@ -2860,7 +2859,7 @@ html {
   gap: 1.1rem;
 }
 .cq-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -2966,7 +2965,7 @@ html {
 }
 /* Numele stă sub logo; fără fişierul de logo rămâne singur. */
 .client-name {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-weight: 700;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
@@ -3097,8 +3096,8 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 900;
   font-size: 1.05rem;
   color: #fff;
   flex-shrink: 0;
@@ -3321,7 +3320,7 @@ body.modal-open .orb-2 {
   position: fixed;
   top: 22px;
   left: 22px;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   color: rgba(255,255,255,0.95);
@@ -3344,7 +3343,7 @@ body.modal-open .orb-2 {
   border: 1px solid rgba(255,255,255,0.20);
   border-radius: 999px;
   color: #fff;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -3746,7 +3745,7 @@ html.js [data-reveal].in-view {
   margin-top: 2.2rem;
 }
 .testi-cta-text {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--white);
@@ -3758,7 +3757,7 @@ html.js [data-reveal].in-view {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
   color: #fff;
@@ -3837,7 +3836,7 @@ html.js [data-reveal].in-view {
 .rev-close:hover { background: rgba(var(--cerneala),0.14); transform: scale(1.1); }
 
 .rev-tag {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -3846,7 +3845,7 @@ html.js [data-reveal].in-view {
   margin-bottom: 0.55rem;
 }
 .rev-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--white);
@@ -3965,7 +3964,7 @@ html.js [data-reveal].in-view {
   box-shadow: 0 8px 24px rgba(var(--tenta),calc(0.4 * var(--umbra)));
   animation: nlPop 0.4s cubic-bezier(0.22,1,0.36,1);
 }
-.rev-success strong { font-family: 'Syne', sans-serif; font-size: 1.15rem; color: var(--white); }
+.rev-success strong { font-family: 'Rubik', sans-serif; font-size: 1.15rem; color: var(--white); }
 .rev-success p { color: rgba(var(--cerneala),0.95); font-size: 0.88rem; }
 
 @media (max-width: 480px) {
@@ -4008,7 +4007,7 @@ html.js [data-reveal].in-view {
 /* ─── TITLURILE SECȚIUNILOR DE PE HOME ───
    Erau etichete de 0.68rem, cu majuscule, tracking larg și un punct
    albastru în față — se citeau ca o notă de subsol deasupra conținutului.
-   Acum sunt titluri la scara celorlalte din site: Syne 800, tracking
+   Acum sunt titluri la scara celorlalte din site: Rubik 900, tracking
    strâns, centrate, cu ultimul cuvânt pe albastru (accentul stă în <span>,
    în HTML). Bloc, nu flex: între două elemente flex, spațiul dinaintea
    span-ului s-ar pierde. */
@@ -4016,9 +4015,9 @@ html.js [data-reveal].in-view {
 .testimoniale-label {
   display: block;
   text-align: center;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: clamp(1.5rem, 3.2vw, 2.25rem);
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.025em;
   line-height: 1.15;
   text-transform: none;
@@ -4088,7 +4087,7 @@ html.js [data-reveal].in-view {
   flex-wrap: wrap;
   gap: 0.3rem 0.55rem;
   margin: 0 0 0.9rem;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--white);
@@ -4138,9 +4137,9 @@ html.js [data-reveal].in-view {
   margin-bottom: 0.6rem;
 }
 .rez-kpi-now {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: clamp(1.7rem, 2.6vw, 2.3rem);
-  font-weight: 800;
+  font-weight: 900;
   color: var(--white);
   letter-spacing: -0.02em;
   line-height: 1.05;
@@ -4171,7 +4170,7 @@ html.js [data-reveal].in-view {
 }
 .rez-chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem; }
 .rez-chart-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--white);
@@ -4198,9 +4197,9 @@ html.js [data-reveal].in-view {
 
 /* Defalcarea pe formate — bare orizontale în CSS, fără Chart.js. */
 .rez-big {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 2.6rem;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1;
   color: var(--white);
@@ -4230,9 +4229,9 @@ html.js [data-reveal].in-view {
 .rez-tt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
 .rez-tt-stat { border-left: 2px solid rgba(var(--tenta),calc(0.45 * var(--contur))); padding: 0.15rem 0 0.15rem 0.85rem; min-width: 0; }
 .rez-tt-num {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.02em;
   color: var(--white);
   font-variant-numeric: tabular-nums;
@@ -4242,9 +4241,9 @@ html.js [data-reveal].in-view {
 /* Ce am făcut */
 .rez-steps { margin-bottom: 3.5rem; }
 .rez-steps-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.4rem;
-  font-weight: 800;
+  font-weight: 900;
   color: var(--white);
   text-align: center;
   margin: 0 0 1.5rem;
@@ -4262,9 +4261,9 @@ html.js [data-reveal].in-view {
 }
 .rez-step-num {
   display: inline-block;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 900;
   color: var(--blue-glow);
   background: rgba(var(--tenta),0.12);
   border: 1px solid rgba(var(--tenta),calc(0.3 * var(--contur)));
@@ -4273,7 +4272,7 @@ html.js [data-reveal].in-view {
   margin-bottom: 0.9rem;
 }
 .rez-step h4 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.02rem;
   font-weight: 700;
   color: var(--white);
@@ -4284,7 +4283,7 @@ html.js [data-reveal].in-view {
 /* CTA */
 .rez-cta { text-align: center; }
 .rez-cta-text {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: clamp(1.2rem, 2.4vw, 1.6rem);
   font-weight: 700;
   color: var(--white);
@@ -4330,9 +4329,9 @@ html.js [data-reveal].in-view {
 .rez-client { margin-bottom: 3.5rem; }
 .rez-client-head { margin-bottom: 1.1rem; }
 .rez-client-name {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: clamp(1.4rem, 2.4vw, 1.9rem);
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.02em;
   color: var(--white);
   margin: 0 0 0.3rem;
@@ -4382,9 +4381,9 @@ html.js [data-reveal].in-view {
   align-items: center;
 }
 .home-rez-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: clamp(1.9rem, 3.4vw, 2.8rem);
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.035em;
   line-height: 1.02;
   color: var(--white);
@@ -4421,9 +4420,9 @@ html.js [data-reveal].in-view {
   box-shadow: 0 18px 45px rgba(0,0,0,calc(0.45 * var(--umbra))), 0 0 40px rgba(var(--tenta),calc(0.12 * var(--umbra)));
 }
 .home-rez-num {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: clamp(1.3rem, 2vw, 1.75rem);
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1;
   color: var(--white);
@@ -4452,7 +4451,7 @@ html.js [data-reveal].in-view {
   min-width: 0;
 }
 .home-rez-chart-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
-.home-rez-chart-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white); }
+.home-rez-chart-title { font-family: 'Rubik', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white); }
 .home-rez-chart-box { position: relative; height: 240px; }
 .home-rez-chart-note { margin: 0.5rem 0 0; font-size: 0.72rem; color: var(--muted); font-weight: 300; }
 
@@ -4605,8 +4604,8 @@ html.js [data-reveal].in-view {
   object-fit: contain;
 }
 .client-folder-logo span, .client-detail-logo span {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 900;
   font-size: 1.05rem;
   color: #fff;
   letter-spacing: 0.02em;
@@ -4614,7 +4613,7 @@ html.js [data-reveal].in-view {
 .client-folder-logo [hidden], .client-detail-logo [hidden] { display: none; }
 .client-folder-text { display: flex; flex-direction: column; min-width: 0; }
 .client-folder-name {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.2;
@@ -4652,8 +4651,8 @@ html.js [data-reveal].in-view {
   margin-bottom: 0.35rem;
 }
 .client-detail-title {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 900;
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   line-height: 1.1;
   color: var(--white);
@@ -4675,7 +4674,7 @@ html.js [data-reveal].in-view {
   border-bottom: 1px solid var(--blue-bright);
 }
 .client-detail-sub {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -4719,7 +4718,7 @@ html.js [data-reveal].in-view {
 .carousel-card-title {
   display: block;
   padding: 0.75rem 1rem 0.9rem;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-weight: 700;
   font-size: 0.85rem;
   color: var(--white);
@@ -4784,9 +4783,9 @@ html.js [data-reveal].in-view {
 .home-rez-label {
   display: block;
   text-align: center;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: clamp(1.7rem, 3.6vw, 2.6rem);
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.025em;
   line-height: 1.15;
   text-transform: none;
@@ -4949,7 +4948,7 @@ html.js [data-reveal].in-view {
 .sv-row:last-child { border-bottom: 1px solid rgba(var(--cerneala),0.12); }
 .sv-row:hover { border-top-color: #2251E0; }
 .sv-num {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.06em;
@@ -4957,7 +4956,7 @@ html.js [data-reveal].in-view {
   font-variant-numeric: tabular-nums;
 }
 .sv-name {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.2;
@@ -4981,9 +4980,9 @@ html.js [data-reveal].in-view {
 .sv-note a:hover, .sv-link:hover { text-decoration-color: var(--white); }
 .sv-process { margin-top: 5rem; }
 .sv-h2 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: clamp(1.5rem, 2.6vw, 2rem);
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1.1;
   color: var(--white);
@@ -4996,7 +4995,7 @@ html.js [data-reveal].in-view {
 }
 .sv-step { border-top: 1px solid rgba(var(--cerneala),0.12); padding-top: 1.1rem; }
 .sv-step-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-size: 1.02rem;
   font-weight: 700;
   color: var(--white);
@@ -5116,7 +5115,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 
 /* Prețul de pornire, vizibil încă din prima pagină */
 .home-price {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-weight: 700;
   font-size: clamp(1.2rem, 3.4vw, 1.6rem);
   color: var(--white);
@@ -5423,7 +5422,7 @@ nav.is-scrolled > .nav-cta { padding-top: 0.55rem; padding-bottom: 0.55rem; }
   display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 1.6rem 2rem;
   border: 1px solid rgba(var(--tenta),calc(0.4 * var(--contur))); border-radius: 20px; color: var(--white); text-decoration: none;
 }
-.dovada-cifra { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; line-height: 1.1; color: #2251E0; }
+.dovada-cifra { font-family: 'Rubik', sans-serif; font-size: 2rem; font-weight: 900; line-height: 1.1; color: #2251E0; }
 .dovada-text, .dovada-card blockquote { margin: 0; font-size: 1rem; line-height: 1.55; color: rgba(var(--cerneala),0.95); }
 .dovada-link, .dovada-card figcaption { margin-top: auto; padding-top: 0.4rem; font-size: 0.9rem; font-weight: 600; }
 @media (hover: hover) { a.dovada-card:hover { border-color: #2251E0; } }
@@ -5711,7 +5710,7 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
 /* „De la 10 € pe zi…” e atracția paginii (Andrei, 26 dec 2026): text mare, iar
    prețul și mai mare. Pe telefon prețul stă singur pe rândul lui. */
 .pret-zi {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Rubik', sans-serif;
   font-weight: 700;
   font-size: clamp(1.5rem, 2.7vw, 2.45rem);
   line-height: 1.15;
@@ -5719,11 +5718,11 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
   text-align: center;
   color: var(--white);
 }
-.pret-zi span { color: #2251E0; font-weight: 800; font-size: 1.4em; white-space: nowrap; }
+.pret-zi span { color: #2251E0; font-weight: 900; font-size: 1.6em; white-space: nowrap; }
 .pret-zi--pachete { margin-top: 1.6rem; }
 @media (max-width: 768px) {
   .pret-zi { font-size: clamp(1.3rem, 6vw, 2rem); }
-  .pret-zi span { display: block; font-size: clamp(2.4rem, 12.6vw, 4.6rem); line-height: 1.1; letter-spacing: -0.04em; }
+  .pret-zi span { display: block; font-size: clamp(3.2rem, 17.5vw, 6rem); line-height: 1.08; letter-spacing: -0.03em; }
 }
 
 /* ── Bara de sus: sticlă lichidă (Andrei, 26 dec 2026: „fa bara asta liquid”) ──
@@ -5815,24 +5814,30 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
    tot, nu mai atrage atenția.
    Pe portocaliu se scrie cu negru (contrast 8; albul ar avea 2,6). Pe tema
    deschisă textul portocaliu e mai închis, altfel nu se citește (2,3 -> 4,5). */
-:root { --accent: #FF7A1A; --accent-hover: #FF8F3D; --accent-text: #FF7A1A; }
-html[data-tema="light"] { --accent-text: #C2410C; }
-.pret-zi span { color: var(--accent-text); }
+/* Nu „--accent”: numele acela mai apare la poza din Despre (.despre-photo). */
+:root { --oferta: #FF7A1A; --oferta-hover: #FF8F3D; --oferta-text: #FF7A1A; }
+html[data-tema="light"] { --oferta-text: #C2410C; }
+.pret-zi span { color: var(--oferta-text); }
 .btn-accent,
 html[data-tema] .btn-accent {
-  background: var(--accent) !important;
-  border-color: var(--accent) !important;
+  background: var(--oferta) !important;
+  border-color: var(--oferta) !important;
   color: #000 !important;
 }
 .btn-accent:hover,
 html[data-tema] .btn-accent:hover {
-  background: var(--accent-hover) !important;
-  border-color: var(--accent-hover) !important;
+  background: var(--oferta-hover) !important;
+  border-color: var(--oferta-hover) !important;
   box-shadow: 0 10px 26px rgba(255,122,26,0.30) !important;
 }
 html .pkg .pkg-badge.b-pop,
 html[data-tema="light"] .pkg .pkg-badge.b-pop {
-  background: var(--accent) !important;
-  border-color: var(--accent) !important;
+  background: var(--oferta) !important;
+  border-color: var(--oferta) !important;
   color: #000 !important;
+}
+
+/* Despre, pe calculator: „Înapoi” stătea lipit de eticheta „Povestea mea”. */
+@media (min-width: 769px) {
+  #page-despre .back-btn { display: flex !important; width: fit-content; margin-bottom: 1.25rem; }
 }
