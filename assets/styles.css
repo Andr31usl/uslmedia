@@ -3473,8 +3473,11 @@ body.modal-open .orb-2 {
   .transition-overlay { display: none !important; }
   /* Nu mai e nevoie de buton "Înapoi" — se scrollează liber */
   .back-btn { display: none !important; }
-  /* Un singur footer, la finalul întregului site (nu unul per secțiune) */
-  .page:not(#page-contact) .page-footer { display: none !important; }
+  /* Un singur footer, la finalul întregului site (nu unul per secțiune).
+     Doar cu JS: fără el meniul de telefon nu se deschide, iar linkurile din
+     footer sunt singura navigare, deci footerul rămâne și butonul mort dispare. */
+  html.js .page:not(#page-contact) .page-footer { display: none !important; }
+  html:not(.js) .hamburger { display: none; }
 
   /* Formularele "Hai să colaborăm" și "Colaborare custom" nu fac parte
      din scroll-ul continuu — se deschid ca fereastră separată, doar
