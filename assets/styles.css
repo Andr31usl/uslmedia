@@ -5726,10 +5726,11 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
 }
 
 /* ── Bara de sus: sticlă lichidă (Andrei, 26 dec 2026: „fa bara asta liquid”) ──
-   Capsula e nav::before, sub conținut; app.js adaugă
-   refracția la margini (clasa .lichid, doar în Chrome/Edge: Safari și Firefox
-   nu acceptă filtre SVG în backdrop-filter și rămân cu sticla simplă). Blur mic: bara trebuie
-   să se vadă transparentă, nu mată. */
+   Capsula e nav::before, sub conținut. Blur mic: bara trebuie să se vadă
+   transparentă, nu mată. Blurul se pornește doar după ce derulezi: sus nu e
+   nimic sub bară, iar cu ninsoarea peste el browserul îl refăcea la fiecare
+   cadru (27 dec 2026, „se mișcă greu”). Tot de aceea nu mai are refracția la
+   margini, care nu se vedea sub sticla densă de la derulare. */
 @media all {
   nav { --st: 255,255,255; --st-dens: 10,11,16; --st-sus: 0.10; --st-jos: 0.04; --st-luciu: 0.38; --st-umbra: 0.45; }
   html[data-tema="light"] nav:not(.pe-negru) { --st-dens: 247,248,250; --st-sus: 0.55; --st-jos: 0.22; --st-luciu: 1; --st-umbra: 0.13; }
@@ -5740,8 +5741,6 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
     inset: 10px 1.5rem;
     border-radius: 100px;
     background: linear-gradient(180deg, rgba(var(--st),var(--st-sus)), rgba(var(--st),var(--st-jos)) 55%, rgba(var(--st),calc(var(--st-sus) * 0.7)));
-    -webkit-backdrop-filter: blur(6px) saturate(1.6);
-    backdrop-filter: blur(6px) saturate(1.6);
     border: 1px solid rgba(var(--st),calc(var(--st-luciu) * 0.45));
     box-shadow:
       inset 0 1.5px 1px rgba(var(--st),var(--st-luciu)),
@@ -5752,14 +5751,11 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
     pointer-events: none;
     transition: inset 350ms cubic-bezier(0.22,1,0.36,1);
   }
-  nav.lichid::before { backdrop-filter: url(#sticla) blur(5px) saturate(1.6); }
   nav.is-scrolled::before { top: 6px; bottom: 6px; }
   /* La derulare trec titluri mari pe dedesubt: sticla e mai densă, în culoarea
      paginii, ca meniul să se citească. */
   nav.is-scrolled::before { background: linear-gradient(180deg, rgba(var(--st-dens),0.62), rgba(var(--st-dens),0.5) 55%, rgba(var(--st-dens),0.66)); }
-  nav.is-scrolled::before { -webkit-backdrop-filter: blur(8px) saturate(1.6); }
-  nav:not(.lichid).is-scrolled::before { backdrop-filter: blur(8px) saturate(1.6); }
-  nav.lichid.is-scrolled::before { backdrop-filter: url(#sticla) blur(8px) saturate(1.6); }
+  nav.is-scrolled::before { -webkit-backdrop-filter: blur(8px) saturate(1.6); backdrop-filter: blur(8px) saturate(1.6); }
   nav.is-scrolled .nav-links a:not(.active) { color: var(--white); }
   /* Sticla desparte deja textul de pagină, deci fără halourile de la scroll. */
   nav.is-scrolled .nav-links a, nav.is-scrolled .logo-tag { text-shadow: none; }
@@ -5770,7 +5766,7 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
   .nav-links a, .nav-links a:hover, .nav-links a.active,
   nav.is-scrolled .nav-links a.active { background: transparent; }
   @media (prefers-reduced-transparency: reduce) {
-    nav::before, nav.lichid::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--black); }
+    nav.is-scrolled::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--black); }
   }
 }
 @media (min-width: 769px) and (max-width: 1199px) {
@@ -5785,10 +5781,8 @@ html[data-tema="light"] .tema-btn .tema-soare { display: none; }
   nav::before, nav.is-scrolled::before {
     inset: 7px 8px;
     border-radius: 30px;
-    -webkit-backdrop-filter: blur(14px) saturate(1.7);
-    backdrop-filter: blur(14px) saturate(1.7);
   }
-  nav:not(.lichid).is-scrolled::before { backdrop-filter: blur(14px) saturate(1.7); }
+  nav.is-scrolled::before { -webkit-backdrop-filter: blur(10px) saturate(1.7); backdrop-filter: blur(10px) saturate(1.7); }
   nav.is-scrolled::before { background: linear-gradient(180deg, rgba(var(--st-dens),0.78), rgba(var(--st-dens),0.66) 55%, rgba(var(--st-dens),0.8)); }
   nav .tema-btn, nav .hamburger { border-radius: 100px; }
 }

@@ -1344,65 +1344,6 @@
     syncNavScrolled();
   })();
 
-  // ===== BARA DE STICLĂ LICHIDĂ (vezi styles.css; refracția doar pe calculator) =====
-  (function sticlaLichida() {
-    var nav = document.querySelector('nav');
-    if (!nav) return;
-
-    // Refracția: harta de deplasare împinge spre interior ce se vede prin
-    // marginea capsulei. Se redesenează doar când bara își schimbă mărimea.
-    var chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some(function (b) { return b.brand === 'Chromium'; }));
-    var img = null, marime = '';
-    function harta() {
-      if (!chromium || isMobileNav()) return;
-      var st = getComputedStyle(nav, '::before');
-      var W = Math.round(parseFloat(st.width)), H = Math.round(parseFloat(st.height));
-      if (!(W > 40 && H > 20) || marime === W + 'x' + H) return;
-      marime = W + 'x' + H;
-      var c = document.createElement('canvas');
-      c.width = W; c.height = H;
-      var cx = c.getContext('2d'), im = cx.createImageData(W, H), d = im.data;
-      var R = H / 2, banda = R * 0.7;
-      for (var y = 0, i = 0; y < H; y++) for (var x = 0; x < W; x++, i += 4) {
-        var px = x + 0.5, py = y + 0.5;
-        var vx = px - Math.min(Math.max(px, R), W - R), vy = py - R;
-        var l = Math.sqrt(vx * vx + vy * vy) || 1;
-        var t = Math.max(0, 1 - Math.max(0, R - l) / banda);
-        t = t * t;
-        d[i] = 128 - vx / l * t * 127;
-        d[i + 1] = 128 - vy / l * t * 127;
-        d[i + 2] = 128;
-        d[i + 3] = 255;
-      }
-      cx.putImageData(im, 0, 0);
-      if (!img) {
-        var cutie = document.createElement('div');
-        cutie.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-        cutie.setAttribute('aria-hidden', 'true');
-        cutie.innerHTML = '<svg width="0" height="0"><filter id="sticla" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
-          '<feImage x="0" y="0" preserveAspectRatio="none" result="h"/>' +
-          '<feDisplacementMap in="SourceGraphic" in2="h" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
-        document.body.appendChild(cutie);
-        img = cutie.querySelector('feImage');
-      }
-      img.setAttribute('width', W);
-      img.setAttribute('height', H);
-      img.setAttribute('href', c.toDataURL());
-      nav.classList.add('lichid');
-    }
-    var ceas = 0;
-    function reasaza() {
-      if (isMobileNav()) nav.classList.remove('lichid');
-      else if (img) nav.classList.add('lichid');
-      clearTimeout(ceas);
-      ceas = setTimeout(function () { harta(); }, 140);
-    }
-    if ('ResizeObserver' in window) new ResizeObserver(reasaza).observe(nav);
-    window.addEventListener('resize', reasaza);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reasaza);
-    harta();
-  })();
-
   // ===== SCROLL-REVEAL =====
   // Blocurile de conținut intră când ajung în viewport, nu toate odată la
   // deschiderea paginii. IntersectionObserver, nu listener pe scroll; odată

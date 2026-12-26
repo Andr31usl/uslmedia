@@ -19,6 +19,11 @@
  * Fluiditate (Andrei, 26 dec 2026, „foarte lăguit”): nicio pânză nu e mai mare
  * decât trei ecrane, straturile de nea se redesenează doar când se schimbă, iar
  * pe un aparat care nu ține pasul ninge mai rar (vezi lightenUp).
+ * Din 27 dec 2026 („se mișcă greu”): fulgii se desenează de ~30 de ori pe
+ * secundă, nu la fiecare cadru al ecranului (cad ~1 px pe cadru, nu se vede),
+ * din imagini gata făcute în loc de cercuri. La viteză plină doar cât mișcă
+ * mouse-ul sau zboară praf. Fiecare desen obliga browserul să refacă tot
+ * ecranul, cu tot cu sticla barei de sus.
  */
 (function () {
   'use strict';
@@ -71,7 +76,7 @@
   var lastScroll = window.scrollY || 0;
   var lastShake = 0;
   var lastWinX = window.screenX, lastWinY = window.screenY;
-  var running = false, last = 0, clock = 0;
+  var running = false, last = 0, lastTick = 0, clock = 0;
 
   var lumina = false;
   function citesteTema() { lumina = document.documentElement.getAttribute('data-tema') === 'light'; }
@@ -95,8 +100,19 @@
     f.r = Math.max(0.8, rand(1, 3.2) * (0.55 + 0.45 * z));
     var grey = Math.random() < (z < 0.7 ? 0.7 : 0.3);
     var g = Math.round(rand(135, 195));
-    f.col = grey ? 'rgb(' + g + ',' + g + ',' + (g + 8) + ')' : '#fff';
+    f.img = grey ? sprites[1 + Math.min(3, Math.floor((g - 135) / 15))] : sprites[0];
+    f.a = (0.4 + Math.min(0.45, f.r * 0.15)) * (0.5 + 0.5 * z);
   }
+
+  // Un cerc alb și patru griuri, desenate o dată: drawImage e mult mai ieftin
+  // decât un arc nou pentru fiecare fulg, la fiecare cadru.
+  var sprites = ['#fff', 142, 157, 172, 187].map(function (g) {
+    var c = document.createElement('canvas'); c.width = c.height = 16;
+    var x = c.getContext('2d');
+    x.fillStyle = typeof g === 'string' ? g : 'rgb(' + g + ',' + g + ',' + (g + 8) + ')';
+    x.beginPath(); x.arc(8, 8, 7.5, 0, 6.2832); x.fill();
+    return c;
+  });
 
   function makeFlake(anywhere) {
     var f = {
@@ -118,7 +134,7 @@
   function resize() {
     var nw = window.innerWidth, nh = window.innerHeight;
     // Fulgii sunt moi, deci pe ecrane mari și dense nu se vede diferența.
-    dpr = light ? 1 : Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.4e6 / (nw * nh))));
+    dpr = light ? 1 : Math.max(1, Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(2.4e6 / (nw * nh))));
     // Pe telefon bara de adrese apare și dispare la derulare și schimbă înălțimea
     // ferestrei: păstrăm cea mai mare înălțime, ca pânza să nu se reseteze la fiecare scroll.
     if (coarse && W === nw && nh < H) nh = H;
@@ -579,7 +595,12 @@
 
   function loop(now) {
     if (!running) return;
-    lightenUp(now - last);
+    lightenUp(now - lastTick);
+    lastTick = now;
+    if (now - last < 30 && !shards.length && !(pointer.on && !coarse && performance.now() - pointer.t < 300)) {
+      requestAnimationFrame(loop);
+      return;
+    }
     var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now; clock += dt;
 
@@ -634,11 +655,8 @@
         f.x = rand(0, W); f.y = rand(broken ? -H * 0.4 : -30, -4); f.vx = 0; f.vy = rand(20, 40);
         depth(f);
       }
-      ctx.fillStyle = f.col;
-      ctx.globalAlpha = (0.4 + Math.min(0.45, f.r * 0.15)) * (0.5 + 0.5 * f.z);
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, 6.2832);
-      ctx.fill();
+      ctx.globalAlpha = f.a;
+      ctx.drawImage(f.img, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
     }
     for (var j = bits.length - 1; j >= 0; j--) {
       var b2 = bits[j];
@@ -683,7 +701,7 @@
 
   function start() {
     if (running || !enabled || lumina || document.hidden) return;
-    running = true; last = performance.now();
+    running = true; last = lastTick = performance.now();
     canvas.style.display = '';
     requestAnimationFrame(loop);
   }
