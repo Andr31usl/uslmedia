@@ -42,6 +42,7 @@
     'colaboram-custom': '/colaboram-custom/',
     'contact':          '/contact/',
     'drepturi':         '/drepturi-de-autor/',
+    'recenzii':         '/recenzii/',
     // Studiile de caz (tools/studii-de-caz.mjs)
     'studiu-la-paninoteca':     '/rezultate/la-paninoteca/',
     'studiu-corks-cozy-bar':    '/rezultate/corks-cozy-bar/',

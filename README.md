@@ -19,6 +19,7 @@ colaboram-custom/      |
 contact/              /
 formular/             chestionarul de client (pagină separată, independentă)
 tools/build-pages.mjs generatorul paginilor pe secțiuni
+tools/recenzii.mjs    pagina /recenzii/, cu cardurile din „Ce spun clienții” (index.html)
 tools/studii-de-caz.mjs textele studiilor de caz (/rezultate/<client>/)
 ```
 

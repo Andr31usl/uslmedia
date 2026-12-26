@@ -5860,6 +5860,14 @@ html[data-tema="light"] .pkg .pkg-badge.b-pop {
 .studiu-altele li a { display: block; padding: 1rem 0; font-weight: 600; line-height: 1.45; color: var(--white); text-decoration: none; }
 .studiu-altele li a:focus-visible { outline: 2px solid #2251E0; outline-offset: 3px; border-radius: 6px; }
 @media (hover: hover) { .studiu-altele li a:hover { text-decoration: underline; text-decoration-color: #2251E0; text-underline-offset: 4px; } }
+/* ── /recenzii/ (tools/recenzii.mjs): aceleași carduri ca pe Home, cu text mai mare ── */
+#page-recenzii .rez-cta { margin-top: 4rem; }
+.testi-cta-text { text-wrap: balance; }
+.studiu .testi-card { display: flex; flex-direction: column; }
+.studiu .testi-text { font-size: 0.98rem; line-height: 1.7; }
+.studiu .testi-author { margin-top: auto; }
+.testi-lucrare { align-self: flex-start; margin-top: 1.25rem; }
+.testi-nota { font-size: 0.88rem; line-height: 1.6; text-align: center; color: rgba(var(--cerneala),0.78); }
 @media (max-width: 768px) {
   .studiu-lead { font-size: 1rem; }
   .rez-studiu, .studiu-fapte { margin-bottom: 2.5rem; }

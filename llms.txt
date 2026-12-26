@@ -66,6 +66,7 @@ Completezi formularul de pe site și te contactez în maximum 2 ore. Poți scrie
 - [Studiu de caz: Corks Cozy Bar](https://www.uslmedia.ro/rezultate/corks-cozy-bar/): bar din București, 33.346 de vizualizări pe TikTok în 18 zile
 - [Studiu de caz: La Rosa](https://www.uslmedia.ro/rezultate/la-rosa/): cosmetice naturale, de 3,9 ori mai multe vizualizări pe lună
 - [Studiu de caz: Herța Bio Apicole](https://www.uslmedia.ro/rezultate/herta-bio-apicole/): miere, 28.721 de vizualizări cu 15 clipuri și 15 carusele
+- [Recenzii](https://www.uslmedia.ro/recenzii/): ce spun clienții, în cuvintele lor
 - [Pachete](https://www.uslmedia.ro/pachete/): prețuri și întrebări frecvente
 - [Drepturi de autor](https://www.uslmedia.ro/drepturi-de-autor/): cum arată contractul de cesiune, plata și impozitul
 - [Cere ofertă](https://www.uslmedia.ro/formular/): formular de colaborare

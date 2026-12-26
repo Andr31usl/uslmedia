@@ -19,6 +19,7 @@
 // Folderele de clienți din Portofoliu se regenerează întâi, ca paginile să le copieze.
 import './build-portofoliu.mjs';
 import { sectiuniStudii } from './studii-de-caz.mjs';
+import { paginaRecenzii } from './recenzii.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -95,6 +96,8 @@ const SECTIONS = [
     description:
       'Contactează USL Media pentru conținut video în București. Telefon 0771 300 127, email contact@uslmedia.ro.'
   },
+  // Toate recenziile (tools/recenzii.mjs).
+  paginaRecenzii,
   // Câte o pagină pe client, la /rezultate/<client>/ (tools/studii-de-caz.mjs).
   ...sectiuniStudii
 ];
@@ -298,7 +301,7 @@ ${section.parinte ? `        { "@type": "ListItem", "position": 2, "name": ${JSO
     }
     </script>${section.schema ? `
     <script type="application/ld+json">
-${JSON.stringify(section.schema, null, 2)}
+${JSON.stringify(typeof section.schema === 'function' ? section.schema(src) : section.schema, null, 2)}
     </script>` : ''}
 `;
   html = replaceOnce(html, /(\r?\n\s*<\/head>)/, `${breadcrumb}$1`, '</head>');
