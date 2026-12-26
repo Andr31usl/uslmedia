@@ -418,8 +418,8 @@
         if (py <= top && f.y >= top - 0.5) {
           if (p.h[b] < s.pmax) {
             // Se depune încet (Andrei, 20 dec 2026), dar un pic mai repede (26 dec):
-            // 0.35 -> 0.4, plus fulgii în plus = cam 1,5x.
-            var add = (0.7 + f.r * 0.45) * 0.4;
+            // 0.35 -> 0.4, apoi 0.8 (tot 26 dec, seara: „mai repede”).
+            var add = (0.7 + f.r * 0.45) * 0.8;
             p.h[b] = Math.min(s.pmax, p.h[b] + add);
             if (b > 0) p.h[b - 1] = Math.min(s.pmax, p.h[b - 1] + add * 0.3);
             if (b < p.n - 1) p.h[b + 1] = Math.min(s.pmax, p.h[b + 1] + add * 0.3);
@@ -564,6 +564,12 @@
         }
         g.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
         g.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y + 1.5);
+        // Înapoi pe marginea elementului: închisă direct, baza tăia oblic peste
+        // buton când capetele stăteau la înălțimi diferite pe colțul rotunjit.
+        for (var cb = c1; cb >= c0; cb--) {
+          var bx = sf.l + (cb + 0.5) * cw, by = sy(sf, bx);
+          if (by !== null) g.lineTo(bx, by + 1.5);
+        }
         g.closePath();
         g.fill();
         c0 = c1 + 1;
