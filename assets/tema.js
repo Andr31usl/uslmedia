@@ -4,8 +4,8 @@
  * <html> înainte să se deseneze ceva, ca pagina să nu clipească din negru în alb.
  * Orice element cu [data-tema-btn] schimbă tema la apăsare.
  * Alegerea ține doar cât umbli prin site (Andrei, 26 dec 2026): pe telefon
- * fiecare secțiune e o pagină nouă, deci trece prin sessionStorage. La o vizită
- * nouă sau la reîncărcare site-ul pornește iar pe negru, cu zăpadă. Graficele și zăpada ascultă evenimentul „usl:tema”,
+ * fiecare secțiune e o pagină nouă, deci trece prin sessionStorage. Rămâne și la
+ * reîncărcare; la o vizită nouă site-ul pornește iar pe negru, cu zăpadă. Graficele și zăpada ascultă evenimentul „usl:tema”,
  * fiindcă își desenează singure culorile.
  */
 (function () {
@@ -15,13 +15,12 @@
   // Ce s-a salvat pe vremea când alegerea se ținea minte.
   try { localStorage.removeItem('usl-tema'); localStorage.removeItem('zapada-oprita'); } catch (e) {}
 
-  // Continuăm vizita doar dacă vii dintr-o pagină a site-ului sau cu „înapoi”.
+  // Continuăm vizita doar dacă vii dintr-o pagină a site-ului, cu „înapoi” sau prin reîncărcare.
   // Tot aici se uită și zăpada oprită (zapada.js citește „usl-zapada”).
   var KEY = 'usl-tema';
   function aceeasiVizita() {
     var n = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-    if (n && n.type === 'reload') return false;
-    if (n && n.type === 'back_forward') return true;
+    if (n && (n.type === 'reload' || n.type === 'back_forward')) return true;
     return document.referrer.indexOf(location.origin + '/') === 0;
   }
   function dinVizita() {
