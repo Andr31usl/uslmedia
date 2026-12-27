@@ -58,10 +58,16 @@ const REZULTATE = {
 
   tiktok: {
     cont: 'lapaninotecauniversitate',
-    // Vizualizările fiecărui clip de pe profil (toate cele 8), 24 oct.
-    clipuri: [720, 656, 863, 438, 7589, 1633, 1144, 1046],
-    aprecieri: 497,
-    urmaritori: 37
+    // Vizualizările fiecărui clip de pe profil (toate cele 8, de la cel mai nou:
+    // 24 oct → 2 oct), citite pe 27 dec 2026. Pe 24 oct totalul era 14.089,
+    // iar de atunci nu s-a mai postat nimic. TikTok rotunjește ce trece de
+    // 10.000 („11.9K”), deci totalul și topul se afișează cu „~”, la sute.
+    // Dacă se schimbă, se schimbă și „Am înțeles ce merge” din index.html.
+    clipuri: [3707, 924, 949, 538, 11900, 1791, 1195, 1091],
+    rotunjit: true,
+    citit: '27 decembrie 2026',
+    aprecieri: 716,
+    urmaritori: 98
   },
 
   // ─── ALȚI CLIENȚI: doar postările făcute de USL MEDIA ───
@@ -195,13 +201,14 @@ const REZULTATE = {
   var tt = REZULTATE.tiktok;
   var reels = ig.formate.filter(function (f) { return f.nume === 'Reels'; })[0];
   var rounded = ig.evolutie.filter(function (p) { return p.rotunjit; });
+  function ttCifra(v) { return tt.rotunjit ? '~' + fmt.format(Math.round(v / 100) * 100) : v; }
   var CALC = {
     reels: reels ? reels.vizualizari : 0,
     reelsProcent: reels ? Math.round(reels.vizualizari / ig.vizualizari * 100) : 0,
     masuratori: ig.evolutie.length,
     tiktokClipuri: tt.clipuri.length,
-    tiktokVizualizari: tt.clipuri.reduce(function (s, v) { return s + v; }, 0),
-    tiktokTop: Math.max.apply(null, tt.clipuri),
+    tiktokVizualizari: ttCifra(tt.clipuri.reduce(function (s, v) { return s + v; }, 0)),
+    tiktokTop: ttCifra(Math.max.apply(null, tt.clipuri)),
     notaRotunjire: rounded.length
       ? ' Pe ' + rounded.map(function (p) { return p.data; }).join(', ') +
         ' Instagram afișează valoarea rotunjită (' + rounded.map(function (p) { return fmtDec.format(p.vizualizari / 1000) + 'K'; }).join(', ') + ').'
