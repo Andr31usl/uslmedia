@@ -7,6 +7,10 @@
  * deci cifrele nu pot să difere între pagini. Dacă se schimbă cifrele, se
  * schimbă și în textele de mai jos.
  *
+ * `card`: cifra, textul și descrierea pozei de pe cardul din „Alte studii de caz”.
+ * Poza e assets/postere/studii/<slug>.jpg, 640×640, decupată dintr-un clip al
+ * clientului: un om, deasupra subtitrării.
+ *
  * Reguli: doar cifre care sunt și pe /rezultate/. Fără citate, păreri ale
  * clientului sau efecte asupra vânzărilor pe care nu le avem.
  */
@@ -23,6 +27,7 @@ const PRET = {
 const STUDII = [
   {
     slug: 'la-paninoteca',
+    card: ['26.860', 'de vizualizări în primele 20 de zile', 'Un tânăr filmat în Piața Universității'],
     client: 'La Paninoteca',
     folder: 'la-paninoteca',
     title: 'La Paninoteca: 26.860 de vizualizări în 20 de zile | USL Media',
@@ -51,6 +56,7 @@ const STUDII = [
   },
   {
     slug: 'corks-cozy-bar',
+    card: ['33.346', 'de vizualizări pe TikTok în 18 zile', 'Seară de degustare la barul Corks'],
     client: 'Corks Cozy Bar',
     folder: 'corks',
     bloc: 'corks',
@@ -80,6 +86,7 @@ const STUDII = [
   },
   {
     slug: 'la-rosa',
+    card: ['×3,9', 'mai multe vizualizări pe lună', 'Specialista La Rosa ține în mână o cremă'],
     client: 'La Rosa',
     folder: 'la-rosa',
     bloc: 'laRosa',
@@ -109,6 +116,7 @@ const STUDII = [
   },
   {
     slug: 'herta-bio-apicole',
+    card: ['28.721', 'de vizualizări cu clipuri despre miere', 'Producătorul Herța arată un borcan cu produse apicole'],
     client: 'Herța Bio Apicole',
     folder: 'herta-bio-apicole',
     bloc: 'herta',
@@ -223,10 +231,18 @@ ${intrebari.map(([q, a], i) => `          <details class="faq-item"${i ? '' : ' 
 
       <section class="studiu-altele">
         <h2 class="studiu-h2">Alte studii de caz</h2>
-        <ul>
-${altele.map((x) => `          <li><a href="/rezultate/${x.slug}/">${x.h1.replace(/<[^>]+>/g, '')}</a></li>`).join('\n')}
-          <li><a href="/rezultate/">Toate rezultatele</a></li>
-        </ul>
+        <div class="studiu-carduri">
+${altele.map((x) => `          <a class="studiu-card" href="/rezultate/${x.slug}/">
+            <span class="studiu-card-poza"><img src="/assets/postere/studii/${x.slug}.jpg" alt="${x.card[2]}" width="640" height="640" loading="lazy" decoding="async"></span>
+            <span class="studiu-card-text">
+              <span class="studiu-card-client">${x.client}</span>
+              <span class="studiu-card-cifra">${x.card[0]}</span>
+              <span class="studiu-card-nota">${x.card[1]}</span>
+              <span class="studiu-card-link">Vezi cum →</span>
+            </span>
+          </a>`).join('\n')}
+        </div>
+        <p class="rez-studiu"><a class="client-detail-link" href="/rezultate/">Toate rezultatele →</a></p>
       </section>
     </div>
 `;

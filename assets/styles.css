@@ -5858,6 +5858,36 @@ html[data-tema="light"] .pkg .pkg-badge.b-pop {
 .studiu .faq { max-width: none; margin-top: 0; }
 .studiu-masurat { margin: 2rem 0 3.5rem; font-size: 0.88rem; line-height: 1.65; color: rgba(var(--cerneala),0.78); }
 .studiu-altele { margin-top: 4rem; }
+/* „Alte studii de caz”: carduri cu un om din clipurile clientului și cifra mare
+   (Andrei, 29 dec 2026), în loc de o listă de linkuri. Pe telefon poza stă în
+   stânga, ca trei carduri să nu ocupe trei ecrane. */
+.studiu-carduri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.studiu-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: var(--navy-card); border: 1px solid var(--border); color: var(--white); text-decoration: none; transition: border-color 350ms ease, transform 350ms ease; }
+.studiu-card-poza { display: block; aspect-ratio: 1; overflow: hidden; }
+.studiu-card-poza img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms cubic-bezier(0.22,1,0.36,1); }
+.studiu-card-text { display: flex; flex-direction: column; flex: 1; padding: 1.15rem 1.25rem 1.25rem; }
+.studiu-card-client { font-weight: 600; font-size: 0.95rem; }
+.studiu-card-cifra { margin-top: 0.35rem; font-family: 'Rubik', sans-serif; font-weight: 900; font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.05; letter-spacing: -0.02em; }
+.studiu-card-nota { margin-top: 0.3rem; font-size: 0.95rem; line-height: 1.4; }
+.studiu-card-link { margin-top: auto; padding-top: 0.9rem; font-weight: 600; font-size: 0.95rem; }
+.studiu-card:focus-visible { outline: 2px solid #2251E0; outline-offset: 3px; }
+@media (hover: hover) {
+  .studiu-card:hover { border-color: #2251E0; transform: translateY(-3px); }
+  .studiu-card:hover img { transform: scale(1.05); }
+}
+@media (max-width: 700px) {
+  .studiu-carduri { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .studiu-card { flex-direction: row; border-radius: 16px; }
+  .studiu-card-poza { flex: 0 0 42%; aspect-ratio: auto; min-height: 168px; position: relative; }
+  .studiu-card-poza img { position: absolute; inset: 0; }
+  .studiu-card-text { padding: 0.95rem 1rem; }
+  .studiu-card-nota { font-size: 0.88rem; }
+  .studiu-card-link { padding-top: 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studiu-card, .studiu-card-poza img { transition: none; }
+  .studiu-card:hover, .studiu-card:hover img { transform: none; }
+}
 .studiu-altele ul { list-style: none; margin: 0; padding: 0; }
 .studiu-altele li { border-top: 1px solid rgba(var(--cerneala),0.12); }
 .studiu-altele li:last-child { border-bottom: 1px solid rgba(var(--cerneala),0.12); }
