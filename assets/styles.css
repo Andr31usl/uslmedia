@@ -4105,6 +4105,8 @@ html.js [data-reveal].in-view {
   gap: 1rem;
   margin-bottom: 1.25rem;
 }
+/* Trei carduri (La Rosa, fără aprecieri din 29 dec 2026). */
+.rez-kpis-3 { grid-template-columns: repeat(3, 1fr); }
 .rez-kpi {
   position: relative;
   background: var(--navy-card);
@@ -4229,7 +4231,7 @@ html.js [data-reveal].in-view {
   margin-bottom: 3.5rem;
 }
 .rez-tt .rez-platform { margin-bottom: 1rem; }
-.rez-tt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+.rez-tt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
 .rez-tt-stat { border-left: 2px solid rgba(var(--tenta),calc(0.45 * var(--contur))); padding: 0.15rem 0 0.15rem 0.85rem; min-width: 0; }
 .rez-tt-num {
   font-family: 'Rubik', sans-serif;
@@ -4300,10 +4302,15 @@ html.js [data-reveal].in-view {
   .rez-wrap { padding-left: 5rem; padding-right: 5rem; }
 }
 @media (max-width: 900px) {
-  .rez-kpis { grid-template-columns: repeat(2, 1fr); }
+  .rez-kpis:not(.rez-kpis-3) { grid-template-columns: repeat(2, 1fr); }
   .rez-charts { grid-template-columns: minmax(0, 1fr); }
   .rez-steps-grid { grid-template-columns: 1fr; }
+}
+/* Pe telefon cele trei cifre stau una lată sus și două dedesubt, nu cu un loc gol. */
+@media (max-width: 600px) {
+  .rez-kpis-3 { grid-template-columns: repeat(2, 1fr); }
   .rez-tt-grid { grid-template-columns: repeat(2, 1fr); row-gap: 1.1rem; }
+  .rez-kpis-3 > :first-child, .rez-tt-grid > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 768px) {
   .rez-wrap { padding: 2rem 1.25rem 4rem; }
@@ -4321,7 +4328,7 @@ html.js [data-reveal].in-view {
 }
 /* Sub 340px cardurile nu mai încap câte două fără să se taie cifrele. */
 @media (max-width: 340px) {
-  .rez-kpis { grid-template-columns: 1fr; }
+  .rez-kpis, .rez-kpis:not(.rez-kpis-3) { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rez-kpi, .rez-split-fill { transition: none; }

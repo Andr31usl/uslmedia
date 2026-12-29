@@ -66,7 +66,6 @@ const REZULTATE = {
     clipuri: [3707, 924, 949, 538, 11900, 1791, 1195, 1091],
     rotunjit: true,
     citit: '27 decembrie 2026',
-    aprecieri: 716,
     urmaritori: 98
   },
 
@@ -103,8 +102,6 @@ const REZULTATE = {
     laRosa: {
       vizualizari: 24154,
       postari: 38,
-      aprecieri: 573,
-      comentarii: 64,
       lunar: {
         titlu: 'Vizualizări pe lună',
         unitate: 'vizualizări pe lună',
