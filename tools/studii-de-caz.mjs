@@ -62,31 +62,31 @@ const STUDII = [
     bloc: 'corks',
     title: 'Corks Cozy Bar: 33.346 de vizualizări pe TikTok în 18 zile | USL Media',
     description:
-      'Studiu de caz: 51 de clipuri scurte și 33.346 de vizualizări pe TikTok în primele 18 zile, pentru Corks Cozy Bar din București.',
+      'Studiu de caz: cum au ajuns serile dintr-un bar din București pe TikTok. De la zero la 33.346 de vizualizări în primele 18 zile, pentru Corks Cozy Bar.',
     h1: 'Corks Cozy Bar: <strong>33.346 de vizualizări</strong> pe TikTok în 18 zile',
-    lead: 'Corks Cozy Bar este un bar de vinuri din București. Pentru contul de TikTok @corks_bts am postat 51 de clipuri scurte între 28 noiembrie și 15 decembrie 2026, câte 3 pe zi. Au strâns 33.346 de vizualizări, în medie 654 pe clip.',
+    lead: 'Corks Cozy Bar este un bar de vinuri din București, cu degustări, muzică live și seri tematice. Pe TikTok nu se vedea nimic din ele. Între 28 noiembrie și 15 decembrie 2026 am postat zilnic pe contul @corks_bts, iar clipurile au strâns 33.346 de vizualizări.',
     fapte: [
       ['Client', 'Corks Cozy Bar, bar de vinuri în București'],
       ['Perioadă', '28 noiembrie – 15 decembrie 2026, primele 18 zile'],
       ['Platformă', 'TikTok, contul @corks_bts'],
-      ['Ritm', '51 de clipuri, câte 3 pe zi'],
+      ['Ritm', 'Clipuri noi în fiecare zi'],
       ['Ce am făcut', 'Filmare la evenimentele din bar, montaj și programarea postărilor']
     ],
     pasi: [
       ['Am filmat serile din bar', 'Degustări, muzică live și seri tematice, filmate așa cum se întâmplă, cu atmosfera locului.'],
       ['Din câteva seri, zeci de clipuri', 'Materialul strâns la evenimente l-am împărțit în clipuri scurte, fiecare cu o singură idee.'],
-      ['Postare constantă', 'Câte 3 clipuri pe zi, programate din timp. Vizualizările au crescut constant, nu dintr-un singur clip viral: cel mai văzut are 864.']
+      ['Postare constantă', 'Clipuri noi în fiecare zi, programate din timp. Vizualizările au crescut constant, nu dintr-un singur clip viral.']
     ],
     clipuri: ['restaurant-corks', 'corks-degustare-seara', 'corks-degustare-recap', 'corks-seara-greceasca'],
     masurat: 'Cifrele sunt din TikTok, citite pentru clipurile postate până pe 15 decembrie 2026. Arată cât a fost văzut conținutul, nu câte rezervări a adus.',
     intrebari: [
-      ['Câte clipuri se pot face dintr-un eveniment?', 'Depinde de cât durează și de ce se întâmplă. La Corks, din serile filmate am postat 51 de clipuri în primele 18 zile, câte 3 pe zi.'],
-      ['E nevoie de un clip viral ca să crească un cont?', 'Nu neapărat. La Corks, cel mai văzut clip are 864 de vizualizări, dar cele 51 de clipuri au strâns împreună 33.346.']
+      ['Câte clipuri se pot face dintr-un eveniment?', 'Depinde de cât durează și de ce se întâmplă. La Corks, câteva seri filmate au ajuns pentru clipuri noi în fiecare zi, timp de 18 zile.'],
+      ['E nevoie de un clip viral ca să crească un cont?', 'Nu neapărat. La Corks, cele 33.346 de vizualizări s-au adunat din clipuri postate zilnic, nu dintr-unul singur.']
     ]
   },
   {
     slug: 'la-rosa',
-    card: ['×3,9', 'mai multe vizualizări pe lună', 'Specialista La Rosa ține în mână o cremă'],
+    card: ['×3,9', 'mai multe vizualizări pe lună', 'Femeie în halat alb, cu o cremă La Rosa în mână'],
     client: 'La Rosa',
     folder: 'la-rosa',
     bloc: 'laRosa',
@@ -157,11 +157,19 @@ function intre(html, start, end, ce) {
 function cifre(src, s) {
   const rez = src.slice(src.indexOf('id="page-rezultate"'));
   if (!s.bloc) return '      ' + intre(rez, '<h3 class="rez-platform">', '<div class="rez-steps">', 'cifrele La Paninoteca').trimEnd();
+  // Problema și rezolvarea vin separat, sus (vezi caz()).
   const bloc = intre(rez, `<div class="rez-client" data-rez-client="${s.bloc}">`, '\n      </div>\n', `cifrele ${s.client}`) + '\n      </div>';
   // Numele și perioada sunt deja în titlul paginii, iar linkul ar duce tot aici.
   return '      ' + bloc
     .replace(/\s*<div class="rez-client-head">[\s\S]*?<\/div>/, '')
+    .replace(/\s*<!-- Problema[\s\S]*?<!-- \/rez-caz -->/, '')
     .replace(/\s*<p class="rez-studiu">[\s\S]*?<\/p>/, '');
+}
+
+/** Blocul Problema / Rezolvarea / înainte și acum, din secțiunea Rezultate. */
+function caz(src, s) {
+  const bloc = intre(src, `<div class="rez-caz" data-rez-caz="${s.bloc || 'laPaninoteca'}">`, '<!-- /rez-caz -->', `problema ${s.client}`);
+  return '      ' + bloc.replace(/<(\/?)h4/g, '<$1h2');
 }
 
 function sectiune(src, s) {
@@ -185,14 +193,9 @@ function sectiune(src, s) {
         <p class="studiu-lead anim anim-3">${s.lead}</p>
       </div>
 
-      <h2 class="studiu-h2">Pe scurt</h2>
-      <table class="dda-calcul studiu-fapte">
-        <tbody>
-${s.fapte.map(([k, v]) => `          <tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('\n')}
-        </tbody>
-      </table>
+${caz(src, s)}
 
-      <h2 class="studiu-h2">Rezultatele</h2>
+      <h2 class="studiu-h2">Cifrele</h2>
 ${cifre(src, s)}
 
       <div class="rez-steps">
@@ -211,6 +214,13 @@ ${s.pasi.map(([t, p], i) => `          <div class="rez-step">
 ${clipuri.join('\n')}
       </div>
       <p class="rez-studiu"><a class="client-detail-link" href="/portofoliu/#client=${s.folder}">Vezi toate materialele pentru ${s.client} →</a></p>
+
+      <h2 class="studiu-h2">Pe scurt</h2>
+      <table class="dda-calcul studiu-fapte">
+        <tbody>
+${s.fapte.map(([k, v]) => `          <tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('\n')}
+        </tbody>
+      </table>
 
       <section class="faq">
         <h2 class="studiu-h2">Întrebări</h2>

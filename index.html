@@ -254,8 +254,8 @@
          urmeaza sa intre animat, si o facem din primul cadru desenat, fara
          sa clipeasca. Fara JS pagina ramane vizibila ca pana acum. -->
     <script>document.documentElement.classList.add('js');</script>
-    <script src="/assets/tema.js?v=17df1729"></script>
-    <link rel="stylesheet" href="/assets/styles.css?v=17df1729">
+    <script src="/assets/tema.js?v=56373a25"></script>
+    <link rel="stylesheet" href="/assets/styles.css?v=56373a25">
 </head>
 <body>
 
@@ -2582,6 +2582,35 @@
         <p class="rez-context anim anim-3">Primul clip a fost postat pe <span data-rez="start">2 octombrie 2026</span>. Până atunci, contul de Instagram avea practic zero vizualizări. Cifrele de mai jos sunt luate direct din Instagram Insights.</p>
       </div>
 
+      <!-- Problema, rezolvarea și cifrele înainte/acum. Le copiază și studiul de caz. -->
+      <div class="rez-caz" data-rez-caz="laPaninoteca">
+        <div class="rez-caz-parte">
+          <h4 class="rez-caz-eticheta">Problema</h4>
+          <p class="rez-caz-titlu">Pe Instagram <span class="nr">nu-i</span> vedea aproape nimeni</p>
+          <p class="rez-caz-text">Sunt la Universitate, una dintre cele mai circulate zone din București. Pe Instagram însă aveau aproape zero vizualizări, iar contul de TikTok era nou.</p>
+        </div>
+        <div class="rez-caz-parte">
+          <h4 class="rez-caz-eticheta">Rezolvarea</h4>
+          <p class="rez-caz-titlu">Am ieșit cu sandvișul în stradă</p>
+          <p class="rez-caz-text">Nu am filmat meniul, ci oameni din piață care gustă și spun ce cred. Pe TikTok, clipurile cu prepararea au rămas sub 1.100 de vizualizări, iar cel cu elevii a ajuns la aproape 12.000.</p>
+        </div>
+        <div class="rez-caz-rezultat">
+          <h4 class="rez-caz-eticheta">Rezultatul</h4>
+          <div class="rez-caz-randuri">
+            <div class="rez-caz-rand">
+              <p class="rez-caz-ce">Vizualizări pe Instagram, în 20 de zile</p>
+              <p class="rez-caz-inainte"><span>Înainte</span> aproape 0</p>
+              <p class="rez-caz-acum"><span>Acum</span> <span data-rez="instagram.vizualizari">26.860</span></p>
+            </div>
+            <div class="rez-caz-rand">
+              <p class="rez-caz-ce">Vizualizări pe TikTok, cu 8 clipuri</p>
+              <p class="rez-caz-inainte"><span>Înainte</span> 0</p>
+              <p class="rez-caz-acum"><span>Acum</span> <span data-rez="calc.tiktokVizualizari">~22.100</span></p>
+            </div>
+          </div>
+        </div>
+      </div><!-- /rez-caz -->
+
       <!-- Toate cifrele vin din obiectul REZULTATE, în assets/rezultate.js.
            Valorile scrise aici sunt doar textul de rezervă fără JS. -->
       <h3 class="rez-platform">
@@ -2708,6 +2737,39 @@
           <h3 class="rez-client-name">La Rosa</h3>
           <p class="rez-sub">Instagram și TikTok · 7 noiembrie – 15 decembrie 2026 · doar clipurile și caruselele făcute de mine</p>
         </div>
+        <!-- Problema, rezolvarea și cifrele înainte/acum. Le copiază și studiul de caz. -->
+        <div class="rez-caz" data-rez-caz="laRosa">
+          <div class="rez-caz-parte">
+            <h4 class="rez-caz-eticheta">Problema</h4>
+            <p class="rez-caz-titlu">Postau, dar puțini vedeau</p>
+            <p class="rez-caz-text">O postare pe Instagram aduna, în medie, 324 de vizualizări. Iar la un săpun natural, diferența nu se vede din prima: trebuie să <span class="nr">ți-o</span> explice cineva.</p>
+          </div>
+          <div class="rez-caz-parte">
+            <h4 class="rez-caz-eticheta">Rezolvarea</h4>
+            <p class="rez-caz-titlu">Am pornit de la greșelile pe care le facem toți</p>
+            <p class="rez-caz-text">„Ți-ai ales crema după miros”, „fața cremei e reclamă”. Clipurile încep cu ce greșești când alegi o cremă și răspund pe loc, în fața camerei. Caruselele duc explicația mai departe.</p>
+          </div>
+          <div class="rez-caz-rezultat">
+            <h4 class="rez-caz-eticheta">Rezultatul</h4>
+            <div class="rez-caz-randuri">
+              <div class="rez-caz-rand">
+                <p class="rez-caz-ce">Vizualizări pe lună</p>
+                <p class="rez-caz-inainte"><span>Înainte</span> 4.795</p>
+                <p class="rez-caz-acum"><span>Acum</span> 18.580</p>
+              </div>
+              <div class="rez-caz-rand">
+                <p class="rez-caz-ce">Pe o postare, Instagram</p>
+                <p class="rez-caz-inainte"><span>Înainte</span> 324</p>
+                <p class="rez-caz-acum"><span>Acum</span> 796</p>
+              </div>
+              <div class="rez-caz-rand">
+                <p class="rez-caz-ce">Pe o postare, TikTok</p>
+                <p class="rez-caz-inainte"><span>Înainte</span> 683</p>
+                <p class="rez-caz-acum"><span>Acum</span> 1.008</p>
+              </div>
+            </div>
+          </div>
+        </div><!-- /rez-caz -->
         <div class="rez-kpis rez-kpis-3">
           <div class="rez-kpi rez-kpi-accent">
             <div class="rez-kpi-label">Vizualizări</div>
@@ -2755,6 +2817,39 @@
           <h3 class="rez-client-name">Herța Bio Apicole</h3>
           <p class="rez-sub">Facebook, Instagram și YouTube · 9 noiembrie – 16 decembrie 2026 · doar clipurile și caruselele făcute de mine</p>
         </div>
+        <!-- Problema, rezolvarea și cifrele înainte/acum. Le copiază și studiul de caz. -->
+        <div class="rez-caz" data-rez-caz="herta">
+          <div class="rez-caz-parte">
+            <h4 class="rez-caz-eticheta">Problema</h4>
+            <p class="rez-caz-titlu">Oamenii nu știu cum recunosc mierea bună</p>
+            <p class="rez-caz-text">Dacă se cristalizează, pare stricată. Dacă e ieftină, nu știi dacă e falsă. Herța face miere ecologică, dar cine nu știe diferența nu are de ce <span class="nr">s-o</span> aleagă.</p>
+          </div>
+          <div class="rez-caz-parte">
+            <h4 class="rez-caz-eticheta">Rezolvarea</h4>
+            <p class="rez-caz-titlu">O întrebare pe clip, cu răspuns de la producător</p>
+            <p class="rez-caz-text">Cum descoperi mierea falsă, de ce se cristalizează, dacă expiră. Răspunde chiar producătorul, în fața camerei. Clipul despre mierea falsă a ajuns singur la 6.440 de vizualizări.</p>
+          </div>
+          <div class="rez-caz-rezultat">
+            <h4 class="rez-caz-eticheta">Rezultatul, față de restul paginii</h4>
+            <div class="rez-caz-randuri">
+              <div class="rez-caz-rand">
+                <p class="rez-caz-ce">Pe un clip, YouTube</p>
+                <p class="rez-caz-inainte"><span>Alte clipuri</span> 258</p>
+                <p class="rez-caz-acum"><span>Clipurile mele</span> 483</p>
+              </div>
+              <div class="rez-caz-rand">
+                <p class="rez-caz-ce">Pe un clip, Facebook</p>
+                <p class="rez-caz-inainte"><span>Alte clipuri</span> 425</p>
+                <p class="rez-caz-acum"><span>Clipurile mele</span> 592</p>
+              </div>
+              <div class="rez-caz-rand">
+                <p class="rez-caz-ce">Pe un clip, Instagram</p>
+                <p class="rez-caz-inainte"><span>Alte clipuri</span> 96</p>
+                <p class="rez-caz-acum"><span>Clipurile mele</span> 148</p>
+              </div>
+            </div>
+          </div>
+        </div><!-- /rez-caz -->
         <div class="rez-kpis">
           <div class="rez-kpi rez-kpi-accent">
             <div class="rez-kpi-label">Vizualizări</div>
@@ -2807,28 +2902,34 @@
           <h3 class="rez-client-name">Corks Cozy Bar</h3>
           <p class="rez-sub">TikTok @corks_bts · 28 noiembrie – 15 decembrie 2026 · primele 18 zile</p>
         </div>
-        <div class="rez-kpis">
-          <div class="rez-kpi rez-kpi-accent">
-            <div class="rez-kpi-label">Vizualizări</div>
-            <div class="rez-kpi-now" data-rez-num="clienti.corks.vizualizari">33.346</div>
-            <div class="rez-kpi-note">în 18 zile</div>
+        <!-- Problema, rezolvarea și cifrele înainte/acum. Le copiază și studiul de caz. -->
+        <div class="rez-caz" data-rez-caz="corks">
+          <div class="rez-caz-parte">
+            <h4 class="rez-caz-eticheta">Problema</h4>
+            <p class="rez-caz-titlu">Ce se întâmpla în bar rămânea în bar</p>
+            <p class="rez-caz-text">Au degustări, muzică live și seri tematice, dar contul de TikTok pornea de la zero. Dacă nu ai fost în seara aceea, nu aveai cum să vezi ce ai pierdut.</p>
           </div>
-          <div class="rez-kpi">
-            <div class="rez-kpi-label">Clipuri postate</div>
-            <div class="rez-kpi-now" data-rez-num="clienti.corks.postari">51</div>
-            <div class="rez-kpi-note">câte 3 pe zi</div>
+          <div class="rez-caz-parte">
+            <h4 class="rez-caz-eticheta">Rezolvarea</h4>
+            <p class="rez-caz-titlu">O seară filmată, clipuri pentru multe zile</p>
+            <p class="rez-caz-text">Am filmat serile așa cum se întâmplă și <span class="nr">le-am</span> împărțit în clipuri scurte, fiecare cu o singură idee. Le-am programat din timp, ca pagina să aibă ceva nou în fiecare zi.</p>
           </div>
-          <div class="rez-kpi">
-            <div class="rez-kpi-label">Medie pe clip</div>
-            <div class="rez-kpi-now" data-rez-num="clienti.corks.medieClip">654</div>
-            <div class="rez-kpi-note">vizualizări</div>
+          <div class="rez-caz-rezultat">
+            <h4 class="rez-caz-eticheta">Rezultatul</h4>
+            <div class="rez-caz-randuri">
+              <div class="rez-caz-rand">
+                <p class="rez-caz-ce">Vizualizări pe TikTok, în 18 zile</p>
+                <p class="rez-caz-inainte"><span>Înainte</span> 0</p>
+                <p class="rez-caz-acum"><span>Acum</span> <span data-rez="clienti.corks.vizualizari">33.346</span></p>
+              </div>
+              <div class="rez-caz-rand">
+                <p class="rez-caz-ce">Clipuri noi pe cont</p>
+                <p class="rez-caz-inainte"><span>Înainte</span> niciunul</p>
+                <p class="rez-caz-acum"><span>Acum</span> în fiecare zi</p>
+              </div>
+            </div>
           </div>
-          <div class="rez-kpi">
-            <div class="rez-kpi-label">Cel mai văzut clip</div>
-            <div class="rez-kpi-now" data-rez-num="clienti.corks.topClip">864</div>
-            <div class="rez-kpi-note">vizualizări</div>
-          </div>
-        </div>
+        </div><!-- /rez-caz -->
         <div class="rez-charts rez-charts-even">
           <div class="rez-chart-card">
             <div class="rez-chart-head">
@@ -3244,9 +3345,9 @@
 
 </div>
 
-<script src="/assets/app.js?v=17df1729" defer></script>
-<script src="/assets/rezultate.js?v=17df1729" defer></script>
-<script src="/assets/zapada.js?v=17df1729" defer></script>
+<script src="/assets/app.js?v=56373a25" defer></script>
+<script src="/assets/rezultate.js?v=56373a25" defer></script>
+<script src="/assets/zapada.js?v=56373a25" defer></script>
 
 <!-- MODAL VIDEO – în afara page-wrapper, nu e afectat de blur -->
 <div class="video-modal-overlay" id="videoModalOverlay">

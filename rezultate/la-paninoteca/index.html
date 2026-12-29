@@ -254,8 +254,8 @@
          urmeaza sa intre animat, si o facem din primul cadru desenat, fara
          sa clipeasca. Fara JS pagina ramane vizibila ca pana acum. -->
     <script>document.documentElement.classList.add('js');</script>
-    <script src="/assets/tema.js?v=17df1729"></script>
-    <link rel="stylesheet" href="/assets/styles.css?v=17df1729">
+    <script src="/assets/tema.js?v=56373a25"></script>
+    <link rel="stylesheet" href="/assets/styles.css?v=56373a25">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -392,18 +392,35 @@
         <p class="studiu-lead anim anim-3">La Paninoteca este un sandwich shop din București. Am postat primul clip pe 2 octombrie 2026, iar în 20 de zile contul de Instagram a ajuns la 26.860 de vizualizări și 8.327 de conturi atinse. Reels-urile au adus 97% din ele. Pe TikTok, cele 8 clipuri au trecut de 22.000 de vizualizări.</p>
       </div>
 
-      <h2 class="studiu-h2">Pe scurt</h2>
-      <table class="dda-calcul studiu-fapte">
-        <tbody>
-          <tr><th scope="row">Client</th><td>La Paninoteca, sandwich shop în București</td></tr>
-          <tr><th scope="row">Perioadă</th><td>2 – 22 octombrie 2026, primele 20 de zile</td></tr>
-          <tr><th scope="row">Platforme</th><td>Instagram și TikTok</td></tr>
-          <tr><th scope="row">Punct de plecare</th><td>Aproape zero vizualizări pe Instagram, cont nou pe TikTok</td></tr>
-          <tr><th scope="row">Ce am făcut</th><td>Clipuri filmate la locație și pe stradă, montate vertical pentru ambele platforme</td></tr>
-        </tbody>
-      </table>
+      <div class="rez-caz" data-rez-caz="laPaninoteca">
+        <div class="rez-caz-parte">
+          <h2 class="rez-caz-eticheta">Problema</h2>
+          <p class="rez-caz-titlu">Pe Instagram <span class="nr">nu-i</span> vedea aproape nimeni</p>
+          <p class="rez-caz-text">Sunt la Universitate, una dintre cele mai circulate zone din București. Pe Instagram însă aveau aproape zero vizualizări, iar contul de TikTok era nou.</p>
+        </div>
+        <div class="rez-caz-parte">
+          <h2 class="rez-caz-eticheta">Rezolvarea</h2>
+          <p class="rez-caz-titlu">Am ieșit cu sandvișul în stradă</p>
+          <p class="rez-caz-text">Nu am filmat meniul, ci oameni din piață care gustă și spun ce cred. Pe TikTok, clipurile cu prepararea au rămas sub 1.100 de vizualizări, iar cel cu elevii a ajuns la aproape 12.000.</p>
+        </div>
+        <div class="rez-caz-rezultat">
+          <h2 class="rez-caz-eticheta">Rezultatul</h2>
+          <div class="rez-caz-randuri">
+            <div class="rez-caz-rand">
+              <p class="rez-caz-ce">Vizualizări pe Instagram, în 20 de zile</p>
+              <p class="rez-caz-inainte"><span>Înainte</span> aproape 0</p>
+              <p class="rez-caz-acum"><span>Acum</span> <span data-rez="instagram.vizualizari">26.860</span></p>
+            </div>
+            <div class="rez-caz-rand">
+              <p class="rez-caz-ce">Vizualizări pe TikTok, cu 8 clipuri</p>
+              <p class="rez-caz-inainte"><span>Înainte</span> 0</p>
+              <p class="rez-caz-acum"><span>Acum</span> <span data-rez="calc.tiktokVizualizari">~22.100</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-      <h2 class="studiu-h2">Rezultatele</h2>
+      <h2 class="studiu-h2">Cifrele</h2>
       <h3 class="rez-platform">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
         Instagram <small>@<span data-rez="instagram.cont">paninoteca_bucuresti</span> · ultimele 30 de zile (<span data-rez="instagram.interval">23 sep – 22 oct</span>)</small>
@@ -580,6 +597,17 @@
       </div>
       <p class="rez-studiu"><a class="client-detail-link" href="/portofoliu/#client=la-paninoteca">Vezi toate materialele pentru La Paninoteca →</a></p>
 
+      <h2 class="studiu-h2">Pe scurt</h2>
+      <table class="dda-calcul studiu-fapte">
+        <tbody>
+          <tr><th scope="row">Client</th><td>La Paninoteca, sandwich shop în București</td></tr>
+          <tr><th scope="row">Perioadă</th><td>2 – 22 octombrie 2026, primele 20 de zile</td></tr>
+          <tr><th scope="row">Platforme</th><td>Instagram și TikTok</td></tr>
+          <tr><th scope="row">Punct de plecare</th><td>Aproape zero vizualizări pe Instagram, cont nou pe TikTok</td></tr>
+          <tr><th scope="row">Ce am făcut</th><td>Clipuri filmate la locație și pe stradă, montate vertical pentru ambele platforme</td></tr>
+        </tbody>
+      </table>
+
       <section class="faq">
         <h2 class="studiu-h2">Întrebări</h2>
         <div class="faq-list">
@@ -618,7 +646,7 @@
             </span>
           </a>
           <a class="studiu-card" href="/rezultate/la-rosa/">
-            <span class="studiu-card-poza"><img src="/assets/postere/studii/la-rosa.jpg" alt="Specialista La Rosa ține în mână o cremă" width="640" height="640" loading="lazy" decoding="async"></span>
+            <span class="studiu-card-poza"><img src="/assets/postere/studii/la-rosa.jpg" alt="Femeie în halat alb, cu o cremă La Rosa în mână" width="640" height="640" loading="lazy" decoding="async"></span>
             <span class="studiu-card-text">
               <span class="studiu-card-client">La Rosa</span>
               <span class="studiu-card-cifra">×3,9</span>
@@ -693,9 +721,9 @@
   </div>
 </div>
 
-<script src="/assets/app.js?v=17df1729" defer></script>
-<script src="/assets/rezultate.js?v=17df1729" defer></script>
-<script src="/assets/zapada.js?v=17df1729" defer></script>
+<script src="/assets/app.js?v=56373a25" defer></script>
+<script src="/assets/rezultate.js?v=56373a25" defer></script>
+<script src="/assets/zapada.js?v=56373a25" defer></script>
 
 <!-- MODAL VIDEO – în afara page-wrapper, nu e afectat de blur -->
 <div class="video-modal-overlay" id="videoModalOverlay">

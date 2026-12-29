@@ -79,9 +79,6 @@ const REZULTATE = {
     // TikTok @corks_bts, analiza din 17 dec 2026 (cifre la 15 dec).
     corks: {
       vizualizari: 33346,
-      postari: 51,
-      medieClip: 654,
-      topClip: 864,
       // Vizualizările clipurilor, adunate după data postării (20 + 21 + 10 clipuri):
       // 13.364 + 14.398 + 5.584 = 33.346.
       crestere: {
