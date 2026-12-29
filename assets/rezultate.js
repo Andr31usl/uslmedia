@@ -87,13 +87,6 @@ const REZULTATE = {
         etichete: ['până pe 4 dec', 'până pe 11 dec', 'până pe 15 dec'],
         inainteDupa: true,
         serii: [{ nume: 'Vizualizări', valori: [13364, 27762, 33346] }]
-      },
-      // O etichetă scrisă ca listă apare pe mai multe rânduri sub bară.
-      top: {
-        titlu: 'Cele mai văzute 5 clipuri',
-        unitate: 'vizualizări',
-        etichete: [['Nu trebuie', 'să fii expert'], 'Yamas!', ['Rocky', 'Patel'], ['Aromă de', 'brioșă'], ['POV: ai', 'venit singur']],
-        serii: [{ nume: 'Vizualizări', valori: [864, 803, 785, 776, 768] }]
       }
     },
     laRosa: {

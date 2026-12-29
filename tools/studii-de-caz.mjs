@@ -9,7 +9,8 @@
  *
  * `card`: cifra, textul și descrierea pozei de pe cardul din „Alte studii de caz”.
  * Poza e assets/postere/studii/<slug>.jpg, 640×640, decupată dintr-un clip al
- * clientului: un om, deasupra subtitrării.
+ * clientului: un om, deasupra subtitrării. La Paninoteca și Corks au sigla în
+ * loc de poză (Andrei, 29 dec 2026): al patrulea element din `card`.
  *
  * Reguli: doar cifre care sunt și pe /rezultate/. Fără citate, păreri ale
  * clientului sau efecte asupra vânzărilor pe care nu le avem.
@@ -27,7 +28,7 @@ const PRET = {
 const STUDII = [
   {
     slug: 'la-paninoteca',
-    card: ['26.860', 'de vizualizări în primele 20 de zile', 'Un tânăr filmat în Piața Universității'],
+    card: ['26.860', 'de vizualizări în primele 20 de zile', 'Sigla La Paninoteca', '/assets/clienti/la-paninoteca.png'],
     client: 'La Paninoteca',
     folder: 'la-paninoteca',
     title: 'La Paninoteca: 26.860 de vizualizări în 20 de zile | USL Media',
@@ -56,7 +57,7 @@ const STUDII = [
   },
   {
     slug: 'corks-cozy-bar',
-    card: ['33.346', 'de vizualizări pe TikTok în 18 zile', 'Seară de degustare la barul Corks'],
+    card: ['33.346', 'de vizualizări pe TikTok în 18 zile', 'Sigla Corks Cozy Bar', '/assets/clienti/corks.png'],
     client: 'Corks Cozy Bar',
     folder: 'corks',
     bloc: 'corks',
@@ -166,6 +167,14 @@ function cifre(src, s) {
     .replace(/\s*<p class="rez-studiu">[\s\S]*?<\/p>/, '');
 }
 
+/** Poza de pe card: sigla clientului, dacă e dată, altfel cadrul din clip. */
+function pozaCard(x) {
+  const [, , alt, sigla] = x.card;
+  return sigla
+    ? `<span class="studiu-card-poza studiu-card-sigla"><img src="${sigla}" alt="${alt}" loading="lazy" decoding="async"></span>`
+    : `<span class="studiu-card-poza"><img src="/assets/postere/studii/${x.slug}.jpg" alt="${alt}" width="640" height="640" loading="lazy" decoding="async"></span>`;
+}
+
 /** Blocul Problema / Rezolvarea / înainte și acum, din secțiunea Rezultate. */
 function caz(src, s) {
   const bloc = intre(src, `<div class="rez-caz" data-rez-caz="${s.bloc || 'laPaninoteca'}">`, '<!-- /rez-caz -->', `problema ${s.client}`);
@@ -243,7 +252,7 @@ ${intrebari.map(([q, a], i) => `          <details class="faq-item"${i ? '' : ' 
         <h2 class="studiu-h2">Alte studii de caz</h2>
         <div class="studiu-carduri">
 ${altele.map((x) => `          <a class="studiu-card" href="/rezultate/${x.slug}/">
-            <span class="studiu-card-poza"><img src="/assets/postere/studii/${x.slug}.jpg" alt="${x.card[2]}" width="640" height="640" loading="lazy" decoding="async"></span>
+            ${pozaCard(x)}
             <span class="studiu-card-text">
               <span class="studiu-card-client">${x.client}</span>
               <span class="studiu-card-cifra">${x.card[0]}</span>

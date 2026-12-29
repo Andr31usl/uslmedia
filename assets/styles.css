@@ -4370,6 +4370,7 @@ html.js [data-reveal].in-view {
   margin: 0 0 0.3rem;
 }
 .rez-charts-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.rez-charts-unu { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 900px) {
   .rez-charts-even { grid-template-columns: minmax(0, 1fr); }
 }
@@ -5888,6 +5889,9 @@ html[data-tema="light"] .pkg .pkg-badge.b-pop {
 .studiu-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: var(--navy-card); border: 1px solid var(--border); color: var(--white); text-decoration: none; transition: border-color 350ms ease, transform 350ms ease; }
 .studiu-card-poza { display: block; aspect-ratio: 1; overflow: hidden; }
 .studiu-card-poza img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms cubic-bezier(0.22,1,0.36,1); }
+/* Sigla rămâne pe negru și pe tema deschisă, ca în banda cu clienți. */
+.studiu-card-sigla { display: grid; place-items: center; background: #000; }
+.studiu-card-sigla img { width: auto; height: auto; max-width: min(62%, 248px); max-height: 66%; object-fit: contain; }
 .studiu-card-text { display: flex; flex-direction: column; flex: 1; padding: 1.15rem 1.25rem 1.25rem; }
 .studiu-card-client { font-weight: 600; font-size: 0.95rem; }
 .studiu-card-cifra { margin-top: 0.35rem; font-family: 'Rubik', sans-serif; font-weight: 900; font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.05; letter-spacing: -0.02em; }
@@ -5902,7 +5906,8 @@ html[data-tema="light"] .pkg .pkg-badge.b-pop {
   .studiu-carduri { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
   .studiu-card { flex-direction: row; border-radius: 16px; }
   .studiu-card-poza { flex: 0 0 42%; aspect-ratio: auto; min-height: 168px; position: relative; }
-  .studiu-card-poza img { position: absolute; inset: 0; }
+  .studiu-card-poza:not(.studiu-card-sigla) img { position: absolute; inset: 0; }
+  .studiu-card-sigla img { max-width: 76%; }
   .studiu-card-text { padding: 0.95rem 1rem; }
   .studiu-card-nota { font-size: 0.88rem; }
   .studiu-card-link { padding-top: 0.6rem; }
