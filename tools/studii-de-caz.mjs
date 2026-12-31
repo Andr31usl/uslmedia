@@ -49,9 +49,9 @@ const STUDII = [
       ['Un filmat, două platforme', 'Același material l-am adaptat pentru Instagram și pentru TikTok, unde cele 8 clipuri au trecut de 22.000 de vizualizări.']
     ],
     clipuri: ['paninoteca-provocarea-20-secunde', 'paninoteca-elevii-gusta', 'paninoteca-parerea-clientilor', 'paninoteca-piadina-pregatita'],
-    masurat: 'Cifrele de Instagram sunt din Instagram Insights, pe ultimele 30 de zile, citite pe 22 octombrie 2026. Cele de TikTok sunt de pe profil, din 27 decembrie 2026; peste 10.000, TikTok le afișează rotunjit. Arată cât a fost văzut conținutul, nu câte vânzări a adus.',
+    masurat: 'Cifrele de Instagram sunt din Instagram Insights, pe ultimele 30 de zile, citite pe 22 octombrie 2026. Cele de TikTok sunt de pe profil, din 31 decembrie 2026; peste 10.000, TikTok le afișează rotunjit. Arată cât a fost văzut conținutul, nu câte vânzări a adus.',
     intrebari: [
-      ['Ce fel de clipuri merg pentru un restaurant sau un sandwich shop?', 'Pentru La Paninoteca au mers cel mai bine clipurile cu oameni reali, filmate pe stradă, cu produsul în mână. Pe TikTok, clipul în care elevii gustă și spun ce cred a ajuns singur la aproape 12.000 de vizualizări.'],
+      ['Ce fel de clipuri merg pentru un restaurant sau un sandwich shop?', 'Pentru La Paninoteca au mers cel mai bine clipurile cu oameni reali, filmate pe stradă, cu produsul în mână. Pe TikTok, clipul în care elevii gustă și spun ce cred a trecut singur de 12.000 de vizualizări.'],
       ['În cât timp se văd rezultatele?', 'La Paninoteca a crescut, pe totalul de 30 de zile, de la 5.999 de vizualizări pe 5 octombrie la 26.860 pe 22 octombrie. Fiecare cont evoluează altfel, așa că nu promit aceeași cifră.']
     ]
   },

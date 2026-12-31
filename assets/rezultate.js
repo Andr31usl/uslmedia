@@ -59,14 +59,14 @@ const REZULTATE = {
   tiktok: {
     cont: 'lapaninotecauniversitate',
     // Vizualizările fiecărui clip de pe profil (toate cele 8, de la cel mai nou:
-    // 24 oct → 2 oct), citite pe 27 dec 2026. Pe 24 oct totalul era 14.089,
+    // 24 oct → 2 oct), citite pe 31 dec 2026. Pe 24 oct totalul era 14.089,
     // iar de atunci nu s-a mai postat nimic. TikTok rotunjește ce trece de
-    // 10.000 („11.9K”), deci totalul și topul se afișează cu „~”, la sute.
+    // 10.000 („12.3K”), deci totalul și topul se afișează cu „~”, la sute.
     // Dacă se schimbă, se schimbă și „Am înțeles ce merge” din index.html.
-    clipuri: [3707, 924, 949, 538, 11900, 1791, 1195, 1091],
+    clipuri: [3836, 930, 952, 540, 12300, 1792, 1196, 1092],
     rotunjit: true,
-    citit: '27 decembrie 2026',
-    urmaritori: 98
+    citit: '31 decembrie 2026',
+    urmaritori: 124
   },
 
   // ─── ALȚI CLIENȚI: doar postările făcute de USL MEDIA ───
